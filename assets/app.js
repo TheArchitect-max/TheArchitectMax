@@ -221,7 +221,7 @@
         t('. Which evidence is available for the proposed first test? My intended use is ', ' beoordelen. Welke onderbouwing is beschikbaar voor de voorgestelde eerste proef? Ik denk aan ');
     }
   }
-  if (one('.study-list,.combo-list,.review-list,.continuity-items,.audience')) {
+  if (one('.study-list,.combo-list,.review-list,.identity-list,.continuity-items,.audience')) {
     const keep = () => {
       for (const a of document.querySelectorAll('.lang a')) a.hash = location.hash;
     };
