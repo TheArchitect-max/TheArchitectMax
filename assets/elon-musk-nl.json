@@ -81,7 +81,7 @@
     {
       "company": "Neuralink",
       "question": "Wat bewijst een signaal?",
-      "context": "Neuralink beschrijft een geïmplanteerde interface die zenuwsignalen gebruikt om een bedoelde computerhandeling te herkennen. De voorbeelden hier gaan over de grenzen van interpretatie in een computermodel.",
+      "context": "Neuralink beschrijft een geïmplanteerde interface die zenuwsignalen gebruikt om een bedoelde computerhandeling te herkennen. In mijn voorbeelden onderzoek ik de grenzen van interpretatie in een computermodel.",
       "proposal": [
         "Kunnen twee verschillende voorgeschiedenissen dezelfde waarneming opleveren, ook als je de proef herhaalt?",
         "Laat onafhankelijke onderzoekers een afgebakende vraag onderzoeken met kunstmatige signalen. Leg vast welke conclusies overeind blijven bij een andere verklaring en wanneer meerdere antwoorden mogelijk blijven."
@@ -217,7 +217,7 @@
       "stage": "Software",
       "question": "Een team heeft een model op twee manieren aangepast. Welke oefenvoorbeelden en testresultaten rechtvaardigen de keuze van één versie voor de volgende proef?",
       "test": "Laat een tweede onderzoeker de studie met de vroege versie herhalen, een onderbroken training hervatten en nagaan hoe de aanpassing de keuze beïnvloedde.",
-      "scope": "Eerdere proeven met grafische processors gelden uitsluitend voor de onderzochte versie. Aanpassingen van derden moeten nog onafhankelijk worden getoetst.",
+      "scope": "Eerdere proeven met grafische processors gelden uitsluitend voor de onderzochte versie. Aanpassingen van derden vragen nog om een onafhankelijke toets.",
       "project": "collection/thalia/",
       "related": [
         "thalia",

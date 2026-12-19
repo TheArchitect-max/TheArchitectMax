@@ -81,7 +81,7 @@
     {
       "company": "Neuralink",
       "question": "What can a signal establish?",
-      "context": "Neuralink describes an implanted interface that uses neural signals to interpret intended computer actions. Our examples concern the limits of interpretation in a computer model.",
+      "context": "Neuralink describes an implanted interface that uses neural signals to interpret intended computer actions. In my examples, I examine the limits of interpretation in a computer model.",
       "proposal": [
         "Can two distinct histories produce the same observation, even when the experiment is repeated?",
         "Invite independent researchers to compare a narrow computational question on synthetic signals. Record which conclusions survive an alternative explanation and when the evidence leaves several answers open."
