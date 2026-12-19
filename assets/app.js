@@ -30,7 +30,7 @@
    if(id>=1&&id<=37&&![4,8,11,12,18,20,22,24].includes(id)){
       const path=[10,13,15,28,29,30,31,32,33,34,35].includes(id)?'ebooks':'about/philosophy';
       const target=new URL(path+'/index.html',document.querySelector('header .brand').href);
-      target.hash=oldRef;if(extra)target.searchParams.set('lang',opt);
+      target.hash=[13,31,33].includes(id)?'writing':oldRef;if(extra)target.searchParams.set('lang',opt);
       location.replace(target);return;
    }
  }
