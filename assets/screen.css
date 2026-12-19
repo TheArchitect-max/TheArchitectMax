@@ -511,3 +511,41 @@ label.input input:focus-visible{outline:0;box-shadow:none}
 .heritage-table th {color:var(--gold);font-weight:500}
 .heritage-table td {color:var(--ivory)}
 @media(max-width:720px){.heritage-table table{min-width:0}.heritage-table table,.heritage-table tbody,.heritage-table tr,.heritage-table td,.heritage-table th{display:block;width:100%}.heritage-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.heritage-table tbody tr{padding:10px 8px;border-bottom:1px solid var(--rule)}.heritage-table tbody th,.heritage-table tbody td{border-bottom:0;padding:4px 8px}.heritage-table tbody td:before{display:block;color:var(--muted);font-size:.8rem;margin-bottom:4px}.heritage-table tbody td:nth-of-type(1):before{content:attr(data-heading)}.heritage-table tbody td:nth-of-type(2):before{content:attr(data-heading)}}
+
+/* Reading room */
+.library, .books-sub{border-top:1px solid var(--rule);padding:clamp(2rem,4vw,4rem) 0}
+.shelves .intro{min-height:0;padding-bottom:clamp(2rem,5vw,5rem)}
+.shelves .intro .actions{gap:.65rem 1.7rem;flex-wrap:wrap;margin:1.55rem 0}
+.library .finder{margin-top:1.8rem}
+.library h2,.books-sub h2{font:400 clamp(2.1rem,4.1vw,3.8rem)/1.07 var(--serif);letter-spacing:-.025em}
+.volumes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3rem clamp(1.3rem,3vw,3.4rem);margin:1rem 0 2.4rem}
+.volume{min-width:0;scroll-margin-top:6rem;overflow-wrap:anywhere}
+.volume:target{outline:1px solid var(--gold);outline-offset:.62rem}
+.volume h3{font:400 clamp(1.23rem,1.72vw,1.6rem)/1.22 var(--serif);color:var(--ivory);margin-top:.25rem;text-wrap:pretty}
+.volume small,.shelf-notes small{font:500 .68rem/1.35 system-ui;color:var(--gold);letter-spacing:.13em;text-transform:uppercase}
+.jacket{aspect-ratio:2/3;background:#0d0a07;position:relative;margin:0 0 .92rem;box-shadow:0 11px 20px #0007}
+.jacket img,.exlibris{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.exlibris{display:flex;align-items:center;justify-content:center;gap:.22em;background:linear-gradient(145deg,#321b15,#100b07);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-12px;font:italic 3rem var(--serif);color:var(--gold)}
+.books-sub>p{max-width:62ch;font:400 1.3rem/1.6 var(--serif);margin:1.1rem 0 2.4rem}
+.shelf-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:0 4vw;margin:1.5rem 0;padding:0;list-style:none}
+.shelf-notes li{display:flex;align-items:baseline;gap:1.1rem;border-top:1px solid var(--rule);padding:1rem 0;font:400 1.24rem/1.3 var(--serif)}
+.shelf-notes small{flex:none}
+.shelf-notes li:target{background:var(--wine)}
+.langpick{position:relative;display:flex;align-items:center;gap:3px;min-height:44px;color:var(--gold);cursor:pointer}
+.langpick svg{width:1.15rem;height:1.15rem}
+.langpick select{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer}
+.langpick:hover,.langpick:focus-within{color:var(--ivory);outline:1px solid var(--gold);outline-offset:3px}
+.edition-message{color:var(--mute);font:400 .78rem/1.55 system-ui;letter-spacing:.01em;padding-top:.85rem}
+.edition-message a{margin-inline-start:.55rem}
+html[data-reading] main,html[data-reading] footer{overflow-wrap:anywhere}
+html[data-reading] .major{gap:1.2rem}
+html[data-reading] .bar{gap:.75rem}
+html[data-reading] .bar .major a{white-space:normal}
+html[data-reading] .tools{gap:1rem}
+html[data-reading] .tabs{flex-wrap:wrap}
+html[data-reading] .bar .allmenu summary span{display:none}
+@media(max-width:1120px){html[data-reading] .major{display:none}}
+@media(max-width:950px){.volumes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.volumes{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1rem}.volume h3{font-size:1.17rem}.volume small{font-size:.62rem}.shelf-notes li{font-size:1.1rem}.library .finder{grid-template-columns:minmax(0,1fr)}.shelves .intro .actions{gap:1rem}.shelves .introtext{max-width:100%}}
+@media(max-width:510px){.bar .tools,html[data-reading] .bar .tools{gap:9px}.lang{gap:7px}.langpick{min-width:21px}.bar .brand{gap:6px}.langpick b{display:none}}
+@media(max-width:380px){.bar .monogram{display:none}.bar .brand{font-size:1.02rem}.bar .tools,html[data-reading] .bar .tools{gap:6px}.bar .lang{gap:5px}}
