@@ -468,3 +468,32 @@ label.input input:focus-visible{outline:0;box-shadow:none}
   #copy-address,#copy-status,.study-index {display:none!important}
   .case-row,.study-route {break-inside:avoid}
 }
+
+/* Earlier portfolio sections, in the same reading collection. */
+.continuity-home {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 8%}
+.continuity-home>div {border-top:1px solid var(--rule);padding:24px 0}
+.continuity-home h2 {font-size:clamp(1.7rem,3vw,2.55rem);margin-bottom:12px}
+.continuity-home p,.continuity-intro {line-height:1.75;max-width:72ch;margin-bottom:16px}
+.continuity-case h3 {font-size:clamp(1.38rem,2.6vw,1.96rem);overflow-wrap:anywhere}
+.continuity-case .case-links {margin:12px 0}
+.continuity-case .more {display:inline-block;margin-top:8px}
+.continuity-case .study-notes {margin-top:8px}
+.alias-list {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.94rem;padding:10px 0}
+.continuity-items {padding-inline-start:1.25rem}
+.continuity-items li {margin:10px 0;line-height:1.65}
+.examples>summary {color:var(--gold);cursor:pointer}
+.review-record {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:7%;border-top:1px solid var(--rule);padding:24px 0;align-items:start}
+.review-record h3 {margin-bottom:6px;overflow-wrap:anywhere}
+.review-record h3 a {color:var(--ivory)}
+.review-record p {font-size:0.94rem;line-height:1.65;overflow-wrap:anywhere}
+.review-record strong {color:var(--gold);display:block;margin-bottom:8px;font-weight:500}
+.review-record .case-links {margin-top:12px}
+.continuity-case:target,.review-record:target {border-top-color:var(--gold);background:linear-gradient(180deg,#c9a4680d,transparent)}
+@media(max-width:850px) {
+  .continuity-home,.review-record {grid-template-columns:minmax(0,1fr);gap:18px}
+  .continuity-home>div {padding:20px 0}
+}
+@media print {
+ .continuity-case,.review-record {break-inside:avoid}
+}
+.continuity-context {margin:24px 0;align-items:center}

@@ -149,7 +149,7 @@
  if(print)print.onclick=()=>window.print();
 })();
 
-/* Add the two entries to earlier pages without rewriting the archived articles. */
+/* Add the supplementary entries to earlier pages without rewriting the archived articles. */
 (() => {
   'use strict';
   const one = (selector,root=document) => root.querySelector(selector);
@@ -159,7 +159,10 @@
   const directory = one('.directory'), foot = one('.footline nav');
   for (const [anchor,route,label] of [
     ['applications/strategic-fit','applications/elon-musk','Elon Musk'],
-    ['services/professional-services','contribution',t('Voluntary Bitcoin contribution','Vrijwillige bitcoinbijdrage')]
+    ['services/professional-services','contribution',t('Voluntary Bitcoin contribution','Vrijwillige bitcoinbijdrage')],
+    ['services/professional-services','services/enterprise-edition','The Architect Enterprise Edition'],
+    ['assurance/assurance','assurance/portfolio-evaluation',t('Portfolio evaluation','Portfoliobeoordeling')],
+    ['assurance/evidence','assurance/source-review',t('Project source review','Bronstatus per project')]
   ]) {
     const url = new URL(route+'/index.html',home.href);
     const links = node => Array.from(node.querySelectorAll('a[href]'));
@@ -180,6 +183,32 @@
       foot.appendChild(link);
     }
   }
+  const relative = location.pathname.slice(new URL(home.href).pathname.replace(/index[.]html$/,'').length);
+  const match = relative.match(/^collection\/([a-z0-9-]+)\/(?:factsheet\/)?(?:index[.]html)?$/);
+  let guide = one('aside.guide');
+  const facts = one('main .sheet .after'), heading = one('main h1');
+  if (match && !guide && facts && heading && one('.project-tabs')) {
+    guide=document.createElement('nav');
+    guide.className='case-links continuity-context';
+    guide.setAttribute('aria-label',t('Project review','Projectbeoordeling'));
+    facts.after(guide);
+  }
+  if (match && guide && heading && one('.project-tabs')) {
+    const name=match[1];
+    const make = (route,label,hash) => {
+      const a=document.createElement('a');
+      const u=new URL(route+'/index.html',home.href);
+      if (hash) {u.searchParams.set('q',name);u.hash=hash;}
+      a.href=u.href;
+      a.className=guide.classList.contains('guide')?'panelink':'more';
+      a.textContent=label;
+      guide.appendChild(a);
+    };
+    make('assurance/portfolio-evaluation',t('Portfolio evaluation','Portfoliobeoordeling'),'records');
+    make('assurance/source-review',t('Project source review','Bronstatus per project'),'records');
+    make('applications/connections',t('Search related combinations','Zoek verwante combinaties'),'study-links');
+    make('contact/dossier',t('Review material','Stukken ter beoordeling'),'');
+  }
   const query = new URLSearchParams(location.search);
   const subject = one('#enquiry input'), message = one('#enquiry textarea');
   if (subject && message && !subject.value && !message.value) {
@@ -192,13 +221,13 @@
         t('. Which evidence is available for the proposed first test? My intended use is ', ' beoordelen. Welke onderbouwing is beschikbaar voor de voorgestelde eerste proef? Ik denk aan ');
     }
   }
-  if (one('.study-list')) {
+  if (one('.study-list,.combo-list,.review-list,.continuity-items,.audience')) {
     const keep = () => {
       for (const a of document.querySelectorAll('.lang a')) a.hash = location.hash;
     };
     keep();
-    one('.browse').addEventListener('change',keep);
-    one('.browse').addEventListener('input',keep);
+    one('.browse')?.addEventListener('change',keep);
+    one('.browse')?.addEventListener('input',keep);
     window.addEventListener('hashchange',keep);
   }
   const address = one('#bitcoin-address'), copy = one('#copy-address'), status = one('#copy-status');
