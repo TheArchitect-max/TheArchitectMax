@@ -312,3 +312,17 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
   .tam-music-panel li button {padding-block: .35rem}
 }
 @media print {.tam-music {display:none}}
+
+.tam-music-heading { flex-wrap:wrap; padding-bottom:.2rem }
+.tam-music .tam-music-night {
+  display:flex; flex:1 0 100%; justify-content:flex-start; gap:.45rem;
+  padding:.2rem .25rem .4rem 0; min-height:2.1rem; text-align:left;
+  color:#efd9b6; letter-spacing:0; font-size:.84rem; line-height:1.35;
+}
+.tam-music-night svg {flex:none; color:#d5b57d}
+.tam-music-night small {margin:0 0 0 auto; max-width:42%; text-align:right; line-height:1.25}
+.tam-music-night[aria-pressed=true] span {color:#ebc074}
+@media (max-width:360px) {
+  .tam-music .tam-music-night {font-size:.77rem; gap:.3rem}
+  .tam-music-night small {font-size:.68rem}
+}
