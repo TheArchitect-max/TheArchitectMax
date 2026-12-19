@@ -1,0 +1,518 @@
+{
+  "language": "nl",
+  "title": "Elon Musk en zes onderzoeksvragen",
+  "editor": "TheArchitectMax",
+  "note": "De versies horen bij de oorspronkelijke selectie. Een sterretje markeert afzonderlijk werk in ontwikkeling. Controleer de actuele versie en de onderbouwing voordat je op een resultaat vertrouwt.",
+  "studies": [
+    {
+      "company": "SpaceX · xAI / Grok",
+      "question": "Wat blijft er na een herstart over?",
+      "context": "Grok kan redeneren, verschillende soorten invoer interpreteren en hulpmiddelen aanroepen. Op 2 februari 2026 maakte SpaceX de overname van xAI bekend.",
+      "proposal": [
+        "Kan een tweede team een onderbroken experiment hervatten en uitleggen wie voor elke beslissing toestemming gaf?",
+        "Geef beide teams dezelfde toegestane taak. Laat het tweede team uit eerdere keuzes afleiden welk werk het kan hergebruiken, welke middelen het mag inzetten en wanneer opnieuw toestemming nodig is."
+      ],
+      "limits": "Deze proeven tonen geen algemene intelligentie of voorsprong op Grok aan. Een koppeling met Grok en toegang tot bedrijfsmodellen, infrastructuur of trainingsgegevens vallen erbuiten.",
+      "review": [
+        "Vergelijk kwaliteit, reactietijd, gebruik van middelen en herstel met de huidige werkwijze.",
+        "Leg versie, afhankelijkheden, herkomst van modellen en bevoegdheden vast. Probeer een fout te herhalen.",
+        "Maak aparte afspraken over rechten en koppelingen. Beoordeel de uitkomst vóór ingebruikname."
+      ],
+      "sources": [
+        "https://spacexsi.com/news/xai-joins-spacex",
+        "https://docs.grok.com/overview"
+      ]
+    },
+    {
+      "company": "Tesla",
+      "question": "Wanneer mist een model een storing?",
+      "context": "Tesla beschrijft hoe ingenieurs waarneming en planning bij voertuigen en robots onderzoeken. Een model dat gemiddeld goed presteert, kan toch een zeldzame gebeurtenis missen.",
+      "proposal": [
+        "Brengt een onafhankelijke vergelijking een fout aan het licht die de gebruikelijke proef mist?",
+        "Speel een vrijgegeven sensormeting opnieuw af in een afgeschermde proef. Verander telkens één omstandigheid. Kan een tweede beoordelaar het verschil terugvoeren op één waarneming?"
+      ],
+      "limits": "De studies leveren geen onderdeel voor FSD of Optimus. Ze sturen geen voertuig of robot aan en zijn niet gecertificeerd voor functionele veiligheid.",
+      "review": [
+        "Kies een proef over waarneming, aanpassing, telemetrie of machineconditie en leg de bestaande werkwijze vast.",
+        "Toets de gegevenskwaliteit, onzekerheid, herhaalbaarheid, foutdekking en het herstel. Bewaar ook negatieve uitkomsten.",
+        "Beoordeel de hardwarekoppeling, veiligheid en operationele acceptatie apart vóór een fysieke proef."
+      ],
+      "sources": [
+        "https://www.tesla.com/SI"
+      ]
+    },
+    {
+      "company": "SpaceX",
+      "question": "Welke aanname verandert een missieplan?",
+      "context": "SpaceX beschrijft lanceringen, bemande ruimtevaart en de ambities van het Starship-programma. Bij een eerste ontwerpbespreking kunnen twee waarnemingen elkaar tegenspreken.",
+      "proposal": [
+        "Kan een andere ingenieur de redenering achter een vroege missieplanning reconstrueren?",
+        "Kies één waarneming, vervoersconcept of ontwerpeis. Volg het effect op het plan en laat een onafhankelijke beoordelaar de berekening herhalen. Een vliegtuigstudie vraagt om eigen referentiegevallen."
+      ],
+      "limits": "Een koppeling met Starship, raketvoortstuwing, lanceerapparatuur en kwalificatie voor vluchten vallen buiten de studie. Elektrisch vliegen is een aparte onderzoekslijn.",
+      "review": [
+        "Spreek een afgebakende vraag af en kies onafhankelijke referentiegevallen voor het beoogde gebruik.",
+        "Controleer eenheden, fysieke aannames, onzekerheid en herhaalbaarheid aan de hand van een onafhankelijk model.",
+        "Leg bronversie, rechten op het geheel en de onderdelen, uitgesloten hardware en acceptatiebewijs vast."
+      ],
+      "sources": [
+        "https://www.spacex.com/vehicles/starship/"
+      ]
+    },
+    {
+      "company": "Starlink · SpaceX",
+      "question": "Wie is nog steeds offline?",
+      "context": "In een technische publicatie volgt Starlink de vertraging van berichten in een satellietnetwerk. De gekozen route, de planning en de wachtrijen bepalen samen de reistijd.",
+      "proposal": [
+        "Als verschillende verbindingen tegelijk uitvallen, welke herstelkeuze maakt de dienst als eerste weer bruikbaar?",
+        "Werk met een toegestaan netwerkschema en nagebootste storingen. Vergelijk het moment waarop mensen weer verbinding hebben met het moment waarop ze hun onderbroken werk kunnen hervatten."
+      ],
+      "limits": "De studie bestuurt geen satellieten en levert geen radiomodel, routekoppeling of geijkte voorspelling voor Starlink. De historische publicatie geeft geen garantie over de huidige dienstverlening.",
+      "review": [
+        "Leg netwerkindeling, belasting en mogelijke storingspunten vast. Meet de uitgangssituatie.",
+        "Herhaal elke storing onder dezelfde beperkingen. Vergelijk reparaties, hervatte sessies en de samenhang van opgeslagen werk.",
+        "Vraag vóór invoering om toegestane koppelingen, representatieve metingen en bewijs uit het specifieke netwerk."
+      ],
+      "sources": [
+        "https://www.spacex.com/vehicles/starship/",
+        "https://starlink.com/public-files/StarlinkLatency.pdf"
+      ]
+    },
+    {
+      "company": "Neuralink",
+      "question": "Wat bewijst een signaal?",
+      "context": "Neuralink beschrijft een geïmplanteerde interface die zenuwsignalen gebruikt om een bedoelde computerhandeling te herkennen. De voorbeelden hier gaan over de grenzen van interpretatie in een computermodel.",
+      "proposal": [
+        "Kunnen twee verschillende voorgeschiedenissen dezelfde waarneming opleveren, ook als je de proef herhaalt?",
+        "Laat onafhankelijke onderzoekers een afgebakende vraag onderzoeken met kunstmatige signalen. Leg vast welke conclusies overeind blijven bij een andere verklaring en wanneer meerdere antwoorden mogelijk blijven."
+      ],
+      "limits": "Hiermee zijn geen biologische gelijkwaardigheid, compatibiliteit met implantaat of decoder, klinische werking, voordeel voor patiënten of medische goedkeuring aangetoond.",
+      "review": [
+        "Laat vakdeskundigen de vraag, vergelijkingsmodellen en toegestaan niet-klinisch materiaal kiezen.",
+        "Herhaal de uitgangsproef, varieer de aannames, noteer negatieve resultaten en controleer de gebruiksrechten.",
+        "Onderzoek met biologisch materiaal, mensen of medische hulpmiddelen en klinisch onderzoek vereisen een apart programma, eigen bewijs en goedkeuringen."
+      ],
+      "sources": [
+        "https://neuralink.com/technology/"
+      ]
+    },
+    {
+      "company": "The Boring Company",
+      "question": "Wanneer moet een machine stoppen?",
+      "context": "The Boring Company beschrijft de tunnelboormachines van Prufrock en het vervoerssysteem Loop. Een onderhoudsbesluit kan gevolgen hebben voor zowel de ploeg bij de machine als de reizigers op het perron.",
+      "proposal": [
+        "Kan een onafhankelijke beoordeling een afwijkende meetwaarde onderscheiden van een storing die om een andere planning vraagt?",
+        "Leg de materiaalgegevens naast een nagebootste machinestoring. Vergelijk twee onderhoudsplannen en volg voor elk plan de gevolgen voor de rest van het werk."
+      ],
+      "limits": "Tunnelontwerp, bodemdetectie, aansturing van Prufrock en operationeel gebruik van Loop vallen erbuiten. De studies geven geen civieltechnische goedkeuring of veiligheidsverklaring.",
+      "review": [
+        "Kies een toegestaan praktijkgeval met representatieve gegevens, beperkingen en referentie-uitkomsten.",
+        "Vergelijk herkomst, foutduiding, uitvoerbaarheid en onzekerheid met de bestaande beoordeling.",
+        "Behandel veldmetingen en fysieke aansturing apart. Leg rechten en veiligheidseisen vast vóór een praktijkproef."
+      ],
+      "sources": [
+        "https://www.boringcompany.com/prufrock",
+        "https://www.boringcompany.com/loop"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sophia",
+      "title": "Hoe een vroege keuze doorwerkt",
+      "company": "SpaceX · xAI / Grok",
+      "edition": "0.4.6",
+      "stage": "Software",
+      "question": "Halverwege een simulatie veranderen de spelregels. Welke eerdere keuzes sturen de volgende beslissing nog en hoe ver kan het systeem zich aanpassen?",
+      "test": "Laat het systeem na een tweede opdracht de eerste taak herhalen. Noteer wat het onthield, vergat en terughaalde en controleer welke processen mochten deelnemen.",
+      "scope": "De proef bestrijkt een kleine reeks beslissingen. Algemene intelligentie en veilige afscherming van onbekende software zijn hiermee niet aangetoond.",
+      "project": "collection/sophia/",
+      "related": [
+        "sophia",
+        "iona",
+        "noa"
+      ]
+    },
+    {
+      "name": "Freya",
+      "title": "Een rekentaak voortzetten",
+      "company": "SpaceX · xAI / Grok",
+      "edition": "0.19.0 / 0.24.0*",
+      "stage": "Software",
+      "question": "Een lange berekening moet na uitval ergens verder kunnen. Welke computers mogen het werk overnemen en hoeveel capaciteit moet daarvoor vrij blijven?",
+      "test": "Meet op goedgekeurde apparatuur hoeveel tijd de keuze van een computer en het hervatten van de taak vergen. Leg resultaten voor één apparaat apart vast.",
+      "scope": "Beoordeel de bestaande en de nieuwe versie afzonderlijk. Herstel tussen twee computers, samenwerking van grafische processors en het isoleren van storingen in de praktijk vragen nog onderzoek.",
+      "project": "collection/freya/",
+      "related": [
+        "mia",
+        "freya"
+      ]
+    },
+    {
+      "name": "Mnemosyne",
+      "title": "Wat een team destijds wist",
+      "company": "SpaceX · xAI / Grok",
+      "edition": "2.35 WP5 / WP6*",
+      "stage": "Software",
+      "question": "Reconstrueer het besluit om een softwarewijziging te aanvaarden. Wie beriep zich op een eerder geval en welk bewijs van herstel was die dag beschikbaar?",
+      "test": "Kies een dossier dat je mag inzien. Controleer wie na een onderbreking de relevante stukken kan terugvinden en of duidelijk is welke toen nog geldig waren.",
+      "scope": "Een vastgelegde goedkeuring geeft op zichzelf geen bevoegdheid om een werkend systeem te wijzigen. Uitvoering door een externe dienstverlener valt buiten dit onderzoek.",
+      "project": "collection/mnemosyne/",
+      "related": [
+        "mnemosyne",
+        "keira",
+        "elena"
+      ]
+    },
+    {
+      "name": "Eleanor",
+      "title": "Een tweede deskundig oordeel",
+      "company": "SpaceX · xAI / Grok",
+      "edition": "2.1.0",
+      "stage": "Software",
+      "question": "Twee deskundigen lezen dezelfde tekening en komen tot verschillende conclusies. Welke waarneming ondersteunt elk oordeel en waar lopen hun redeneringen uiteen?",
+      "test": "Kies gevallen waarover een onafhankelijke groep al een oordeel heeft gegeven. Herhaal de beoordeling en ga na of elk antwoord het bewijs vermeldt en verschillen van inzicht verklaart.",
+      "scope": "Beoordeel de geteste versie en de voorgestelde wijzigingen afzonderlijk. Hoe ze presteren ten opzichte van de eigen modellen van het team is nog onbekend.",
+      "project": "collection/eleanor/",
+      "related": [
+        "dorothy",
+        "eleanor"
+      ]
+    },
+    {
+      "name": "Mia",
+      "title": "Een lang manuscript redigeren",
+      "company": "SpaceX · xAI / Grok",
+      "edition": "0.1.7rc26*",
+      "stage": "Prototype",
+      "question": "Een schrijver herziet één hoofdstuk op een eenvoudige computer. Blijven eerdere redactionele keuzes bewaard en stopt het werk op de gekozen momenten voor controle?",
+      "test": "Onderbreek de revisie, open het manuscript opnieuw en beoordeel de gewijzigde passages. Meet tijd en geheugengebruik met modellen en diensten die de schrijver mag gebruiken.",
+      "scope": "Deze versie is nog in ontwikkeling. Voor dagelijks gebruik en voor elke externe dienst is een afzonderlijke beoordeling nodig.",
+      "project": "collection/mia/",
+      "related": [
+        "mia",
+        "freya"
+      ]
+    },
+    {
+      "name": "Victoria",
+      "title": "Wie de wijziging goedkeurde",
+      "company": "SpaceX · xAI / Grok",
+      "edition": "0.1.0",
+      "stage": "Software",
+      "question": "Een redacteur staat een correctie op één pagina toe. Kan een controleur de uitgevoerde wijziging herleiden tot die precieze toestemming?",
+      "test": "Herhaal een toegestaan en een geweigerd verzoek. Vergelijk de registraties en bepaal welke handelingen een voorgestelde koppeling precies zou toelaten.",
+      "scope": "De proef richt zich op de controle van bevoegdheden. Er is geen koppeling met Grok of met operationele bedrijfssystemen.",
+      "project": "collection/victoria/",
+      "related": [
+        "valeria",
+        "victoria"
+      ]
+    },
+    {
+      "name": "Thalia",
+      "title": "Wat een model kon leren",
+      "company": "Tesla",
+      "edition": "5.8.0-alpha.1",
+      "stage": "Software",
+      "question": "Een team heeft een model op twee manieren aangepast. Welke oefenvoorbeelden en testresultaten rechtvaardigen de keuze van één versie voor de volgende proef?",
+      "test": "Laat een tweede onderzoeker de studie met de vroege versie herhalen, een onderbroken training hervatten en nagaan hoe de aanpassing de keuze beïnvloedde.",
+      "scope": "Eerdere proeven met grafische processors gelden uitsluitend voor de onderzochte versie. Aanpassingen van derden moeten nog onafhankelijk worden getoetst.",
+      "project": "collection/thalia/",
+      "related": [
+        "thalia",
+        "ada",
+        "kira"
+      ]
+    },
+    {
+      "name": "Shannon",
+      "title": "Een onderzoek herhalen",
+      "company": "Tesla",
+      "edition": "1.23.0",
+      "stage": "Software",
+      "question": "Twee sensoren leggen dezelfde gebeurtenis met verschillende tussenpozen vast. Kan een onderzoeker de metingen in de tijd uitlijnen en elke stap herleiden tot de oorspronkelijke reeks?",
+      "test": "Kies opnamen met gangbare meetfrequenties. Laat enkele metingen weg, herhaal de analyse en vergelijk het teruggevonden tijdstip met dat van een bekende gebeurtenis.",
+      "scope": "De proef gebruikt aangeleverde opnamen. Metingen met rechtstreeks aangesloten instrumenten en gebruik in voertuigen vragen elk een eigen beoordeling.",
+      "project": "collection/shannon/",
+      "related": [
+        "shannon",
+        "fauna"
+      ]
+    },
+    {
+      "name": "Ariadne",
+      "title": "De neveneffecten van bescherming",
+      "company": "Tesla",
+      "edition": "1.9.1 / 1.10.0*",
+      "stage": "Software",
+      "question": "In een simulatie valt een dienst gedeeltelijk uit. Als een beheerder extra capaciteit vrijmaakt om die dienst te beschermen, wanneer begint een andere dienst dan te haperen?",
+      "test": "Stem een goedgekeurd scenario af op de gemeten belasting. Verdeel de resterende capaciteit op verschillende manieren en vermeld welke reacties uit de simulatie komen.",
+      "scope": "Voor een werkelijke dienst zijn afstemming op de eigen omgeving, tests van alle onderlinge afhankelijkheden en een apart besluit over ingebruikname nodig.",
+      "project": "collection/ariadne/",
+      "related": [
+        "ingrid",
+        "ariadne",
+        "nora"
+      ]
+    },
+    {
+      "name": "Viola",
+      "title": "Overeenstemming tussen metingen",
+      "company": "Tesla",
+      "edition": "40.0.0 WP5 / 41.0.0 WP6*",
+      "stage": "Software",
+      "question": "Een camera en een tweede instrument geven een verschillend beeld van dezelfde scène. Kan een onderzoeker beide metingen herleiden tot de bron en bepalen welke conclusies het bewijs draagt?",
+      "test": "Herhaal de vergelijking onder vastgelegde omstandigheden, ook bij slecht zicht. Meet de onzekerheid aan de hand van representatieve referentiegegevens en laat een ander team de uitkomsten toetsen.",
+      "scope": "De onafhankelijke wetenschappelijke vergelijking staat nog open. Prestaties in een voertuig en eventuele overeenkomsten met biologische waarneming vragen afzonderlijk onderzoek.",
+      "project": "collection/viola/",
+      "related": [
+        "viola",
+        "lena",
+        "helena"
+      ]
+    },
+    {
+      "name": "Artemis",
+      "title": "Meetinstrumenten vergelijken",
+      "company": "Tesla",
+      "edition": "1.8.0 / 1.8.1*",
+      "stage": "Software",
+      "question": "Speel de metingen van verschillende instrumenten opnieuw af. Hoeveel vertrouwen kan een beheerder in het digitale model stellen als een meting te laat binnenkomt?",
+      "test": "Bied na een onderbreking metingen dubbel en in afwijkende volgorde aan. Controleer of verouderde gegevens het model wijzigen en vergelijk de uitkomst met een afgesproken fysieke referentie.",
+      "scope": "Beoordeel de bestaande versie en de voorgestelde verbeteringen afzonderlijk. De betrouwbaarheid op de fysieke installatie en in het dagelijks gebruik vraagt verder onderzoek.",
+      "project": "collection/artemis/",
+      "related": [
+        "talia",
+        "artemis",
+        "rhea"
+      ]
+    },
+    {
+      "name": "Rhea",
+      "title": "De levensduur van een machine",
+      "company": "Tesla",
+      "edition": "0.2.0",
+      "stage": "Software",
+      "question": "Twee onderhoudsmodellen adviseren om dezelfde machine op een ander moment te vervangen. Welke schatting past het best bij de staat van de machine en het werk dat nog wacht?",
+      "test": "Vergelijk eerdere voorspellingen met onderhoudsgegevens. Tel de valse meldingen en ga na hoe vaak de werkelijke levensduur binnen de voorspelde grenzen viel toen de gebruiksomstandigheden veranderden.",
+      "scope": "Hoe nauwkeurig de voorspellingen zijn, moet per type machine blijken. Een onderhoudsteam heeft hiervoor representatieve gegevens en vooraf afgesproken beoordelingscriteria nodig.",
+      "project": "collection/rhea/",
+      "related": [
+        "talia",
+        "artemis",
+        "rhea"
+      ]
+    },
+    {
+      "name": "Celeste",
+      "title": "Een vluchtplan na een storing",
+      "company": "SpaceX",
+      "edition": "2.9.0",
+      "stage": "Software",
+      "question": "Laat op twee gesimuleerde vliegroutes dezelfde storing optreden. Volg onderweg de acculading, de temperatuur en de beslissingen van het systeem.",
+      "test": "Vergelijk de vlucht- en energiemodellen met afgesproken referentiegevallen. Hoe sterk hangt de voorkeur voor een route af van de aangenomen accutemperatuur?",
+      "scope": "De studie betreft simulaties van elektrische vliegtuigen. De geldigheid van deze modellen voor de voortstuwing van raketten of ruimtevaartuigen is onbewezen.",
+      "project": "collection/celeste/",
+      "related": [
+        "lucia",
+        "amelia",
+        "celeste"
+      ]
+    },
+    {
+      "name": "Stella",
+      "title": "Twee verslagen van dezelfde hemel",
+      "company": "SpaceX",
+      "edition": "0.6.11",
+      "stage": "Prototype",
+      "question": "Reconstrueer een waarneming vanuit verschillende gezichtspunten. Houd bij de vergelijking steeds de positie van elke waarnemer en de onzekerheid van elke meting in beeld.",
+      "test": "Laat een tweede team de kalibratie en de zichtlijnen controleren. Vergelijk de oorspronkelijke en de experimentele versie met dezelfde waarnemingen van verschillende instrumenten.",
+      "scope": "Het onderzoek betreft waarneming en interpretatie. De nauwkeurigheid in het veld vraagt nog om toetsing. Vluchtbesturing en missieleiding vallen buiten de opzet.",
+      "project": "collection/stella/",
+      "related": [
+        "stella",
+        "pallas"
+      ]
+    },
+    {
+      "name": "Amelia",
+      "title": "Een elektrisch vliegtuig besturen",
+      "company": "SpaceX",
+      "edition": "0.2.0 / 0.10.0*",
+      "stage": "Prototype",
+      "question": "Stel dat een elektrisch vliegtuig anders reageert op de besturing. Wat zou dat betekenen voor het energieverbruik tijdens een manoeuvre?",
+      "test": "Toets de simulatie aan onafhankelijke vluchtgegevens. Ga na welke modelonderdelen de auteur zelf ontwikkelde en welke bruikbaar zijn voor een vervolgstudie.",
+      "scope": "De uitkomsten gelden voor gesimuleerde elektrische vluchten. Geschiktheid voor een echt vliegtuig, een raket of een ruimtevaartuig zoals Starship is nog onbewezen.",
+      "project": "collection/amelia/",
+      "related": [
+        "lucia",
+        "amelia",
+        "celeste"
+      ]
+    },
+    {
+      "name": "Astrid",
+      "title": "Vracht op weg naar de maan",
+      "company": "SpaceX",
+      "edition": "0.1.0.dev0 / 0.2*",
+      "stage": "Prototype",
+      "question": "Vergelijk lanceeropties en routes tussen de aarde en de maan. Bij welke aannames over vracht en planning zou de keuze op een andere route vallen?",
+      "test": "Volg de routekeuze terug naar de oorspronkelijke vervoersstudies. Houd het losse concept over bijtanken en vertrek buiten deze vergelijking.",
+      "scope": "Leg voor de vervoersmodule en het overkoepelende project afzonderlijk vast wat de overdracht omvat en welke rechten meegaan. De samenwerking van beide delen en de geschiktheid voor vluchten zijn nog onbewezen.",
+      "project": "collection/astrid/",
+      "related": [
+        "luna",
+        "astrid"
+      ]
+    },
+    {
+      "name": "Hestia",
+      "title": "Van eis naar ontwerptaak",
+      "company": "SpaceX",
+      "edition": "0.1.0 / 0.5.0*",
+      "stage": "Prototype",
+      "question": "Neem één missiedoel als uitgangspunt. Welke eisen, taken en onderlinge afhankelijkheden zou een ontwerpteam moeten beoordelen?",
+      "test": "Volg een eis door het werkplan tot een taak vastloopt. Laat een onafhankelijke beoordelaar nagaan of het team het doel nog kan halen.",
+      "scope": "Een beoordelingslabel legt een oordeel vast in een lokaal planningsprototype. Het geldt niet als wetenschappelijke of operationele certificering. De overdrachtsdocumentatie is nog onvolledig.",
+      "project": "collection/hestia/",
+      "related": [
+        "hestia",
+        "diana"
+      ]
+    },
+    {
+      "name": "Elara",
+      "title": "Een verbinding herstellen",
+      "company": "Starlink · SpaceX",
+      "edition": "3.10 / S03A*",
+      "stage": "Software",
+      "question": "Vergelijk herstelplannen als meerdere verbindingen tegelijk uitvallen. Hoe beïnvloedt onzekerheid over de schade de volgorde waarin mensen weer verbinding krijgen?",
+      "test": "Toets het gebruikelijke herstelplan en de alternatieven aan een aangeleverde netwerkkaart. Neem ook gedeeltelijke uitval en een situatie zonder extra herstelcapaciteit mee.",
+      "scope": "Het model is nog niet afgestemd op het satellietnetwerk van Starlink. Een volgorde die in de ene simulatie goed werkt, kan in een andere slecht uitpakken.",
+      "project": "collection/elara/",
+      "related": [
+        "elara",
+        "nadia"
+      ]
+    },
+    {
+      "name": "Ingrid",
+      "title": "Rekenwerk verdelen",
+      "company": "Starlink · SpaceX",
+      "edition": "0.11.0",
+      "stage": "Prototype",
+      "question": "Een computer verliest het contact met de groep en meldt zich later opnieuw. Welke taken mag hij hervatten en hoelang blijft de toestemming geldig?",
+      "test": "Laat twee computers in een afgescheiden proefomgeving elkaars identiteit controleren. Onderbreek de periodieke statusberichten en probeer het werk te hervatten nadat de toestemming is verlopen.",
+      "scope": "Proeven op één computer laten het gedrag op machines op afstand, gespecialiseerde processoren, satellietnetwerken en externe rekendiensten nog open.",
+      "project": "collection/ingrid/",
+      "related": [
+        "ingrid",
+        "ariadne",
+        "nora"
+      ]
+    },
+    {
+      "name": "Elena",
+      "title": "Verder na een onderbreking",
+      "company": "Starlink · SpaceX",
+      "edition": "2.5.1",
+      "stage": "Software",
+      "question": "Reconstrueer een onderbreking aan de hand van tegenstrijdige verslagen. Is nog te achterhalen wie elke wijziging aanbracht en vanaf welk punt het werk verder kan?",
+      "test": "Speel het voorval opnieuw af met een verouderde vermelding, een dubbele gebeurtenis en strijdige gegevens. Toets de herstelde toestand aan vooraf afgesproken criteria.",
+      "scope": "De proef onderzoekt of de vastgelegde geschiedenis intact blijft. Een koppeling met de besturing van een operationeel telecomnetwerk vraagt afzonderlijk werk.",
+      "project": "collection/elena/",
+      "related": [
+        "mnemosyne",
+        "keira",
+        "elena"
+      ]
+    },
+    {
+      "name": "Iona",
+      "title": "Een onvolmaakt signaal lezen",
+      "company": "Neuralink",
+      "edition": "P3t R19 / R20*",
+      "stage": "Software",
+      "question": "Verander één kenmerk van een kunstmatig signaal. Trekt een model van neurale activiteit dezelfde conclusie als de waarneming minder betrouwbaar wordt?",
+      "test": "Herhaal de simulatie met een onafhankelijk model. De beoordeling omvat uitsluitend beschrijvingen van opnamen. De ruwe opnamen vallen buiten de afgesproken reikwijdte.",
+      "scope": "Uit deze proeven valt geen gelijkwaardigheid met biologische signalen, geschiktheid voor implantaten of klinisch voordeel af te leiden.",
+      "project": "collection/iona/",
+      "related": [
+        "sophia",
+        "iona",
+        "noa"
+      ]
+    },
+    {
+      "name": "Eve",
+      "title": "De invloed van eerdere invoer",
+      "company": "Neuralink",
+      "edition": "18.3 / 18.4*",
+      "stage": "Prototype",
+      "question": "Bied een gesimuleerd neuraal netwerk tweemaal hetzelfde patroon aan. Wat vertelt de tweede reactie over leren en kortetermijngeheugen?",
+      "test": "Herhaal de proef met de onderzoekscode. Vergelijk de uitkomst met eerdere testverslagen en leg vast welke waarnemingen bij welke versie horen.",
+      "scope": "De huidige proef en het eerdere onderzoekspakket hebben elk een eigen geschiedenis. Bij overdracht moet duidelijk zijn op welke versie de afspraken betrekking hebben.",
+      "project": "collection/eve/",
+      "related": []
+    },
+    {
+      "name": "Gaia",
+      "title": "De keuze voor een materiaal",
+      "company": "The Boring Company",
+      "edition": "0.0.23",
+      "stage": "Software",
+      "question": "Herleid een oordeel over materiaal uit de ondergrond tot de verslagen, monsters en waarnemingen waarop de beoordelaar zich baseerde.",
+      "test": "Kies materiaal dat een onafhankelijke specialist heeft geïdentificeerd. Komt een tweede beoordelaar met de gegevens die hij mag inzien tot dezelfde conclusie?",
+      "scope": "De beoordeling betreft de kwaliteit van de aangeleverde onderbouwing. Geologische metingen, fysieke identificatie en detectie tijdens het graven vallen erbuiten.",
+      "project": "collection/gaia/",
+      "related": []
+    },
+    {
+      "name": "Talia",
+      "title": "Een ongewone trilling",
+      "company": "The Boring Company",
+      "edition": "1.0.0",
+      "stage": "Software",
+      "question": "Boots een verandering in de trillingen van een draaiende machine na. Welke aanwijzingen uit de gebruiksgeschiedenis helpen een storing van een wisselende belasting te onderscheiden?",
+      "test": "Vergelijk elke gesimuleerde storing met referentiemetingen van hetzelfde type machine. Noteer waar het model afwijkt van de metingen.",
+      "scope": "De nauwkeurigheid van de diagnose in de praktijk is nog onbewezen. De demonstratie heeft geen koppeling met de tunnelboormachine Prufrock.",
+      "project": "collection/talia/",
+      "related": [
+        "talia",
+        "artemis",
+        "rhea"
+      ]
+    },
+    {
+      "name": "Diana",
+      "title": "Plannen binnen de beschikbare middelen",
+      "company": "The Boring Company",
+      "edition": "0.4.0",
+      "stage": "Prototype",
+      "question": "Vergelijk dienstroosters voordat iemand het werk vrijgeeft. Wat gebeurt er met de einddatum als een ploeg uitvalt of een taak op een inspectie moet wachten?",
+      "test": "Begin met een afgesproken werkrooster uit de industrie. Laat een noodzakelijke voorbereiding uitvallen en ga na welke taken met de beschikbare mensen en machines nog uitvoerbaar zijn.",
+      "scope": "Het prototype werkt offline. Voor gebruik tijdens de uitvoering, identiteitscontrole in een productieomgeving en zelfstandig handelen is verdere ontwikkeling nodig.",
+      "project": "collection/diana/",
+      "related": [
+        "hestia",
+        "diana"
+      ]
+    },
+    {
+      "name": "Vespera",
+      "title": "De verdere gevolgen van een wijziging",
+      "company": "The Boring Company",
+      "edition": "0.7.0 Q2-C6 / Q2-C7*",
+      "stage": "Prototype",
+      "question": "Koppel modellen van twee stappen in een industrieel proces. Als de eerste stap vertraging oploopt, wanneer merkt de tweede daar iets van?",
+      "test": "Herhaal de studie in tijdsvolgorde. Welke waarnemingen helpen vertraging te voorspellen, wanneer onthoudt het model zich van een voorspelling en hoe vaak valt de werkelijke vertraging binnen de voorspelde grenzen?",
+      "scope": "Het onderzoeksprototype vraagt nog om kalibratie in het veld, onafhankelijke proeven op echte apparatuur en een toets op overdraagbaarheid. De nauwkeurigheid in andere sectoren staat nog open.",
+      "project": "collection/vespera/",
+      "related": [
+        "vespera",
+        "calliope"
+      ]
+    }
+  ]
+}

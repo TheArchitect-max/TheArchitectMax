@@ -403,3 +403,68 @@ label.input input:focus-visible{outline:0;box-shadow:none}
 @media print{.daynav,.bookends,.adjacent{display:none}}
 #daypick input{min-width:0;max-width:100%;border:1px solid var(--dim);background:var(--panel);border-radius:0}
 #daypick button{border:1px solid transparent;cursor:pointer}
+
+/* Strategic studies and voluntary contribution */
+.musk-intro h1 {font-size:clamp(2.5rem,5vw,4.85rem);line-height:1.04}
+.musk-intro .lead {font:1.12rem/1.7 system-ui,sans-serif}
+.musk-intro .actions,.study-index,.case-links {display:flex;gap:14px 22px;flex-wrap:wrap}
+.musk-intro .actions {margin-top:24px}
+.study-feature {align-items:start}
+.study-feature h2 {font-size:clamp(2rem,3vw,3rem)}
+.study-context,.study-pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%;row-gap:1rem}
+.study-index {margin-top:25px;align-items:center;font-size:.95rem}
+.study-pairs {margin-top:38px;row-gap:46px}
+.study-route,.case-row,.related-study {border-top:1px solid var(--rule);padding:26px 0 0}
+.study-route {display:flex;flex-direction:column;align-items:flex-start}
+.study-route h3 {margin-top:12px}
+.study-route p,.study-context p,.case-row p,.support-address p,.study-route li {line-height:1.75}
+.study-route p,.study-route details,.case-row details {margin-top:14px}
+.study-route .study-question {font:italic 1.48rem/1.38 var(--serif);color:var(--gold)}
+.study-route ol {padding-left:1.35rem}
+.study-route li {margin:10px 0}
+.study-route details,.case-row details {width:100%;margin-bottom:20px}
+.study-route summary,.case-row summary {color:var(--gold);font-size:.92rem;padding:8px 0;width:fit-content}
+.study-route summary:before,.case-row summary:before {content:'+';display:inline-block;width:1.45em}
+.study-route [open]>summary:before,.case-row [open]>summary:before {content:'−'}
+.study-route .more {margin-top:auto}
+.study-notes,.case-links,.case-row h3+span,.support-address #copy-status {color:#bdb09d;font-size:.89rem;line-height:1.7}
+.study-route .study-notes {margin-top:15px}
+.case-row {display:grid;grid-template-columns:1fr 2fr;gap:7%;padding:28px 0 32px;align-items:start}
+.case-row h3 {margin:10px 0 6px}
+.case-row h3 a {color:var(--ivory);text-decoration:none}
+.case-row h3 a:hover {color:var(--gold)}
+.case-row:target,.related-study:target,.study-route:target,.study-sources li:target {border-top-color:var(--gold);background:linear-gradient(180deg,#c9a4680d,transparent)}
+.case-row details {margin:6px 0}
+.case-row details p {margin:10px 0 16px}
+.case-row details strong {display:block;font:normal 1.2rem/1.7 var(--serif);color:var(--gold)}
+.case-links {gap:8px 20px}
+.study-text>section+section {margin-top:32px}
+.study-text h3 {font-size:1.52rem;margin:21px 0 9px;color:var(--gold)}
+.study-sources {padding-left:1.4rem}
+.study-sources li {border-top:1px solid var(--rule);padding-top:16px}
+.study-sources li p {font-size:.95rem}
+#shortlist .browse {margin-bottom:0}
+.support-layout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%}
+.support-address {padding:clamp(18px,3vw,36px);background:var(--panel);border:1px solid var(--rule);min-width:0}
+.support-address p {margin-top:14px}
+.support-address strong {color:var(--gold)}
+#bitcoin-address {padding:.85rem .75rem;resize:none;display:block;width:100%;font:1rem/1.45 ui-monospace,monospace;overflow-wrap:anywhere;word-break:break-all;border-color:var(--accent);border-radius:0;color:var(--ivory);margin:18px 0;background:var(--ink)}
+#copy-status {min-height:2.9em}
+@media(max-width:850px) {
+  .support-layout,.study-context,.study-pairs {grid-template-columns:1fr;gap:26px}
+  .case-row {grid-template-columns:1fr;gap:14px}
+  .study-route {max-width:65ch}
+  .study-feature {grid-template-columns:1fr;gap:35px}
+  .study-feature h2 {margin-block:14px}
+}
+@media(max-width:540px) {
+  .musk-intro h1 {font-size:clamp(1.58rem,7.65vw,2.4rem)}
+  .musk-intro .lead {font-size:1rem}
+  #shortlist .sectionhead {display:grid;justify-items:start}
+  #shortlist .finder>select {width:100%}
+  #bitcoin-address {font-size:.91rem}
+}
+@media print {
+  #copy-address,#copy-status,.study-index {display:none!important}
+  .case-row,.study-route {break-inside:avoid}
+}

@@ -33,6 +33,9 @@
  }
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
  const initial=new URLSearchParams(window.editionQuery||location.search);
+ if ($('.study-list') && !initial.has('group') && initial.has('workstream')) {
+   initial.set('group', initial.get('workstream'));
+ }
  const links=$$('.lang a').map(a=>[a,a.getAttribute('href')]);
  $$('.browse').forEach(box=>{
     const bar=$('.finder',box), field=$('input',bar), menu=$('select',bar), pages=$('.pager',box);
@@ -144,4 +147,74 @@
  }
  const print=$('[data-print]');
  if(print)print.onclick=()=>window.print();
+})();
+
+/* Add the two entries to earlier pages without rewriting the archived articles. */
+(() => {
+  'use strict';
+  const one = (selector,root=document) => root.querySelector(selector);
+  const t = (en,nl) => document.documentElement.lang === 'nl' ? nl : en;
+  const home = one('header a.brand');
+  if (!home) return;
+  const directory = one('.directory'), foot = one('.footline nav');
+  for (const [anchor,route,label] of [
+    ['applications/strategic-fit','applications/elon-musk','Elon Musk'],
+    ['services/professional-services','contribution',t('Voluntary Bitcoin contribution','Vrijwillige bitcoinbijdrage')]
+  ]) {
+    const url = new URL(route+'/index.html',home.href);
+    const links = node => Array.from(node.querySelectorAll('a[href]'));
+    const exists = node => links(node).some(a => a.href === url.href);
+    const original = new URL(anchor+'/index.html',home.href);
+    const ref = directory && links(directory).find(a => a.href === original.href);
+    if (ref && !exists(directory)) {
+      const link = ref.cloneNode(true);
+      link.removeAttribute('aria-current');
+      link.href = url.href;
+      link.firstChild.textContent = label;
+      ref.after(link);
+    }
+    if (foot && !exists(foot)) {
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.textContent = label;
+      foot.appendChild(link);
+    }
+  }
+  const query = new URLSearchParams(location.search);
+  const subject = one('#enquiry input'), message = one('#enquiry textarea');
+  if (subject && message && !subject.value && !message.value) {
+    const project = query.get('project');
+    const names = 'sophia freya mnemosyne eleanor mia victoria thalia shannon ariadne viola artemis rhea celeste stella amelia astrid hestia elara ingrid elena iona eve gaia talia diana vespera'.split(' ');
+    if (names.includes(project)) {
+      const name = project[0].toUpperCase()+project.slice(1);
+      subject.value = name+t(' · Independent review',' · Onafhankelijke beoordeling');
+      message.value = t('I would like to review the current edition of ','Ik wil de actuele versie van ')+name+
+        t('. Which evidence is available for the proposed first test? My intended use is ', ' beoordelen. Welke onderbouwing is beschikbaar voor de voorgestelde eerste proef? Ik denk aan ');
+    }
+  }
+  if (one('.study-list')) {
+    const keep = () => {
+      for (const a of document.querySelectorAll('.lang a')) a.hash = location.hash;
+    };
+    keep();
+    one('.browse').addEventListener('change',keep);
+    one('.browse').addEventListener('input',keep);
+    window.addEventListener('hashchange',keep);
+  }
+  const address = one('#bitcoin-address'), copy = one('#copy-address'), status = one('#copy-status');
+  if (address && copy && status) {
+    copy.addEventListener('click',async () => {
+      try {
+        await navigator.clipboard.writeText(address.defaultValue);
+        status.textContent = t('Address copied. Check the entire address and network in your wallet.',
+          'Adres gekopieerd. Controleer het volledige adres en netwerk in je wallet.');
+      } catch {
+        address.focus();
+        address.select();
+        address.setSelectionRange(0,address.value.length);
+        status.textContent = t('Address selected. Use your device’s copy command, then verify the address in your wallet.',
+          'Adres geselecteerd. Kopieer het met je apparaat en controleer het in je wallet.');
+      }
+    });
+  }
 })();
