@@ -9,12 +9,11 @@
   function installMusic() {
     const script = document.currentScript?.src;
     if (!script || !/^(?:https?|file):/.test(script)) return null;
-    const tracks = [
-      {file:'bach-bwv-1007.mp3', short:'Bach · Cello', name:'J. S. Bach · Prélude', credit:'BWV 1007 · Chris', length:'2:35'},
-      {file:'satie-gymnopedie-1.mp3', short:'Satie · Gymnopédie', name:'Erik Satie · Gymnopédie № 1', credit:'Teknopazzo', length:'3:25'},
-      {file:'bach-bwv-846.mp3', short:'Bach · Piano', name:'J. S. Bach · '+t('Prelude in C major','Prélude in C majeur'), credit:'BWV 846 · Kimiko Ishizaka', length:'2:43'},
-      {file:'chopin-nocturne-9-2.mp3', short:'Chopin · Nocturne', name:'F. Chopin · '+t('Nocturne in E-flat major','Nocturne in Es majeur'), credit:'Op. 9 № 2 · Membeth', length:'3:56'}
-    ];
+    const tracks = [{"file":"bach-bwv-1007.mp3","length":"2:35","en":["Bach · Cello","J. S. Bach · Prélude","BWV 1007 · Chris"],"nl":["Bach · Cello","J. S. Bach · Prélude","BWV 1007 · Chris"]},{"file":"satie-gymnopedie-1.mp3","length":"3:25","en":["Satie · Gymnopédie 1","Erik Satie · Gymnopédie № 1","Teknopazzo"],"nl":["Satie · Gymnopédie 1","Erik Satie · Gymnopédie № 1","Teknopazzo"]},{"file":"bach-bwv-846.mp3","length":"2:43","en":["Bach · BWV 846","J. S. Bach · Prelude in C major","BWV 846 · Kimiko Ishizaka"],"nl":["Bach · BWV 846","J. S. Bach · Prélude in C majeur","BWV 846 · Kimiko Ishizaka"]},{"file":"chopin-nocturne-9-2.mp3","length":"3:56","en":["Chopin · Nocturne","F. Chopin · Nocturne in E-flat major","Op. 9 № 2 · Membeth"],"nl":["Chopin · Nocturne","F. Chopin · Nocturne in Es majeur","Op. 9 № 2 · Membeth"]},{"file":"romanza-espanola.mp3","length":"2:30","en":["Romanza española","Romanza española","Guitar · Alisa Gladyseva"],"nl":["Romanza española","Romanza española","Gitaar · Alisa Gladyseva"]},{"file":"bach-goldberg-aria.mp3","length":"5:00","en":["Bach · Aria","J. S. Bach · Goldberg · Aria","BWV 988 · Kimiko Ishizaka"],"nl":["Bach · Aria","J. S. Bach · Goldberg · Aria","BWV 988 · Kimiko Ishizaka"]},{"file":"albinoni-adagio.mp3","length":"4:18","en":["Albinoni · Adagio","T. Albinoni · Adagio","Op. 9 № 2 · Paul Arden-Taylor"],"nl":["Albinoni · Adagio","T. Albinoni · Adagio","Op. 9 № 2 · Paul Arden-Taylor"]},{"file":"mendelssohn-venetian-gondola-song-op30-6.mp3","length":"3:06","en":["Mendelssohn","F. Mendelssohn · Gondellied","Op. 30 № 6 · Membeth"],"nl":["Mendelssohn","F. Mendelssohn · Gondellied","Op. 30 № 6 · Membeth"]},{"file":"scarlatti-sonata-b-minor-k87.mp3","length":"2:11","en":["Scarlatti · K. 87","D. Scarlatti · Sonata in B minor","K. 87 · Membeth"],"nl":["Scarlatti · K. 87","D. Scarlatti · Sonate in b mineur","K. 87 · Membeth"]},{"file":"bach-bwv-854.mp3","length":"1:45","en":["Bach · BWV 854","J. S. Bach · Prelude in E major","BWV 854 · Kimiko Ishizaka"],"nl":["Bach · BWV 854","J. S. Bach · Prélude in E majeur","BWV 854 · Kimiko Ishizaka"]},{"file":"dvorak-romantic-1.mp3","length":"3:11","en":["Dvořák · Op. 75/1","A. Dvořák · Allegro moderato","Op. 75 № 1 · Regent Hall"],"nl":["Dvořák · Op. 75/1","A. Dvořák · Allegro moderato","Op. 75 № 1 · Regent Hall"]},{"file":"bach-bwv-857-fugue.mp3","length":"3:57","en":["Bach · BWV 857","J. S. Bach · Fugue in F minor","BWV 857 · Kimiko Ishizaka"],"nl":["Bach · BWV 857","J. S. Bach · Fuga in f mineur","BWV 857 · Kimiko Ishizaka"]},{"file":"satie-gymnopedie-3.mp3","length":"2:36","en":["Satie · Gymnopédie 3","Erik Satie · Gymnopédie № 3","Teknopazzo"],"nl":["Satie · Gymnopédie 3","Erik Satie · Gymnopédie № 3","Teknopazzo"]},{"file":"bach-bwv-853.mp3","length":"3:58","en":["Bach · BWV 853","J. S. Bach · Prelude in E-flat minor","BWV 853 · Kimiko Ishizaka"],"nl":["Bach · BWV 853","J. S. Bach · Prélude in es mineur","BWV 853 · Kimiko Ishizaka"]},{"file":"beethoven-pastoral-andante-op28.mp3","length":"7:03","en":["Beethoven · Andante","L. van Beethoven · Andante","Op. 28 · Karine Gilanyan"],"nl":["Beethoven · Andante","L. van Beethoven · Andante","Op. 28 · Karine Gilanyan"]},{"file":"bach-bwv-849.mp3","length":"2:58","en":["Bach · BWV 849","J. S. Bach · Prelude in C-sharp minor","BWV 849 · Kimiko Ishizaka"],"nl":["Bach · BWV 849","J. S. Bach · Prélude in cis mineur","BWV 849 · Kimiko Ishizaka"]},{"file":"scarlatti-sonata-f-minor-k466.mp3","length":"3:20","en":["Scarlatti · K. 466","D. Scarlatti · Sonata in F minor","K. 466 · Membeth"],"nl":["Scarlatti · K. 466","D. Scarlatti · Sonate in f mineur","K. 466 · Membeth"]},{"file":"arbeau-belle-qui-tiens-ma-vie.mp3","length":"0:48","en":["Arbeau · Pavane","T. Arbeau · Belle qui tiens ma vie","Pavane · Membeth"],"nl":["Arbeau · Pavane","T. Arbeau · Belle qui tiens ma vie","Pavane · Membeth"]},{"file":"bach-goldberg-13.mp3","length":"4:14","en":["Bach · Goldberg 13","J. S. Bach · Goldberg · Variation 13","BWV 988 · Kimiko Ishizaka"],"nl":["Bach · Goldberg 13","J. S. Bach · Goldberg · Variatie 13","BWV 988 · Kimiko Ishizaka"]},{"file":"dvorak-romantic-4.mp3","length":"6:44","en":["Dvořák · Op. 75/4","A. Dvořák · Larghetto","Op. 75 № 4 · Regent Hall"],"nl":["Dvořák · Op. 75/4","A. Dvořák · Larghetto","Op. 75 № 4 · Regent Hall"]}].map(row => {
+      const [short,name,credit] = t(row.en,row.nl);
+      return {file:row.file,short,name,credit,length:row.length};
+    });
+    const total = '1:10:16';
     // Keep the original volume, switch and tab position. Earlier bookmarks refer to Bach.
     const storage = 'TAM.bwv1007.v1.';
     const store = key => key === 'time' || key === 'track' ? sessionStorage : localStorage;
@@ -49,6 +48,7 @@
       control('list',listLabel,'M3 5h18v2H3zm0 6h11v2H3zm0 6h11v2H3zm14-7l6 5-6 5z') +
       '<div class="tam-music-panel" id="tam-music-panel" hidden>' +
       '<div class="tam-music-heading"><strong>'+listLabel+'</strong>' +
+      '<span class="tam-music-total">'+tracks.length+' · '+total+'</span>' +
       control('close',t('Close playlist','Afspeellijst sluiten'),'M5 6.4L6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12z') +
       '</div><ol></ol></div><span class="tam-music-notice" role="status"></span>';
     const find = name => box.querySelector('.tam-music-'+name);
@@ -61,8 +61,16 @@
     const items = tracks.map((item,i) => {
       const row = document.createElement('li'), entry = document.createElement('button');
       entry.type = 'button';
-      entry.innerHTML = '<span class="tam-music-number">0'+(i+1)+'</span><span>'+item.name+
-        '<small>'+item.credit+'</small></span><span class="tam-music-length">'+item.length+'</span>';
+      const label = (tag,css,text) => {
+        const node = document.createElement(tag);
+        if (css) node.className = 'tam-music-'+css;
+        node.textContent = text;
+        return node;
+      };
+      const name = label('span','',item.name);
+      name.appendChild(label('small','',item.credit));
+      entry.append(label('span','number',String(i+1).padStart(2,'0')),name,
+        label('span','length',item.length));
       entry.addEventListener('click',() => {
         showList(false);
         list.focus();
@@ -72,10 +80,19 @@
       panel.querySelector('ol').appendChild(row);
       return entry;
     });
+    function focusTrack(i) {
+      const item = items[i];
+      item.focus({preventScroll:true});
+      const r = item.getBoundingClientRect();
+      const top = find('heading').getBoundingClientRect().bottom;
+      const bottom = panel.getBoundingClientRect().bottom - 2;
+      if (r.top < top) panel.scrollTop -= Math.ceil(top-r.top);
+      else if (r.bottom > bottom) panel.scrollTop += Math.ceil(r.bottom-bottom);
+    }
     function showList(open) {
       panel.hidden = !open;
       list.setAttribute('aria-expanded',String(open));
-      if (open) items[index].focus();
+      if (open) focusTrack(index);
     }
     list.addEventListener('click',() => showList(panel.hidden));
     find('close').addEventListener('click',() => { showList(false); list.focus(); });
@@ -88,7 +105,7 @@
       } else if (items.includes(evt.target) && ['ArrowDown','ArrowUp','Home','End'].includes(evt.key)) {
         evt.preventDefault();
         const i = items.indexOf(evt.target), n = items.length;
-        items[evt.key === 'Home' ? 0 : evt.key === 'End' ? n-1 : (i + (evt.key === 'ArrowDown' ? 1 : -1) + n) % n].focus();
+        focusTrack(evt.key === 'Home' ? 0 : evt.key === 'End' ? n-1 : (i + (evt.key === 'ArrowDown' ? 1 : -1) + n) % n);
       }
     });
     function outside(evt) {
@@ -193,6 +210,11 @@
     display(false);
     document.body.appendChild(box);
     document.body.classList.add('tam-has-music');
+    function playlistLink() {
+      if (location.hash === '#afspeellijst' || location.hash === '#playlist') showList(true);
+    }
+    window.addEventListener('hashchange',playlistLink);
+    playlistLink();
     const resume = () => { if (load('enabled') === 'on') play(); };
     window.addEventListener('pagehide',() => { showList(false); pause(); });
     window.addEventListener('pageshow',evt => {

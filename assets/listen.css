@@ -248,7 +248,19 @@
   box-sizing: border-box;
   box-shadow: 0 6px 24px #0007;
 }
+.tam-music-panel {
+  padding-top: 0;
+  max-height: min(28rem, calc(100dvh - 6rem - env(safe-area-inset-bottom)));
+  scrollbar-width: thin;
+  scrollbar-color: #856d46 #100d09;
+  scroll-padding-top: 44px;
+}
+.tam-music-total {font-size: .73rem; letter-spacing: .04em; font-variant-numeric: tabular-nums}
 .tam-music-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #100d09;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -264,7 +276,7 @@
   display: grid;
   width: 100%;
   text-align: left;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0,1fr) auto;
   gap: .65rem;
   padding: .6rem .5rem;
   line-height: 1.4;
@@ -297,7 +309,6 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
 }
 @media (max-height: 390px) {
   .tam-music-panel {padding-block: 0 .25rem}
-  .tam-music-heading {position: sticky;top: 0;background: #100d09}
-  .tam-music-panel li button {padding-block: .35rem;scroll-margin-block-start: 44px}
+  .tam-music-panel li button {padding-block: .35rem}
 }
 @media print {.tam-music {display:none}}
