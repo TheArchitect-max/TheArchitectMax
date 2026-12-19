@@ -165,3 +165,71 @@
   [data-player] .lp-toggle svg {color: ButtonText; border: 1px solid ButtonText}
   [data-say].listening-now {outline: 2px solid Highlight}
 }
+
+/* The music controls stay available while reading long articles. */
+.tam-music {
+  position: fixed;
+  z-index: 20;
+  right: max(1.05rem,env(safe-area-inset-right));
+  bottom: max(1rem,env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .18rem .95rem .18rem .75rem;
+  border: 1px solid #856d46;
+  border-radius: 2rem;
+  color: #efdebc;
+  background: #100d09f5;
+  box-shadow: 0 5px 24px #0007;
+  font: normal 500 .8125rem/1.3 system-ui,sans-serif;
+  letter-spacing: .01em;
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+}
+.tam-music [hidden] {display: none !important}
+.tam-music button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  flex: none;
+  gap: .45rem;
+  padding: 0 .1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  cursor: pointer;
+}
+.tam-music svg {color: #c9a468}
+.tam-music button[aria-pressed=true] svg {fill: #c9a468}
+.tam-music input[type=range] {
+  margin: 0;
+  padding: 0;
+  width: 5.2rem;
+  min-width: 3rem;
+  height: 38px;
+  accent-color: #c9a468;
+  cursor: pointer;
+}
+.tam-music button:hover {color: #fff}
+.tam-music :focus-visible {outline: 2px solid #efdebc;outline-offset: 2px}
+.tam-music-notice:not(:empty) {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + .55rem);
+  background: #100d09;
+  border: 1px solid #856d46;
+  border-radius: .6rem;
+  padding: .6rem .8rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.tam-music-notice:empty {display:none}
+.tam-has-music footer {padding-bottom: calc(5.25rem + env(safe-area-inset-bottom))}
+html:has(.tam-music) {scroll-padding-bottom: 5rem}
+@media (max-width: 600px) {
+  .tam-music {right: max(.65rem,env(safe-area-inset-right));bottom: max(.55rem,env(safe-area-inset-bottom))}
+}
+@media print {.tam-music {display:none}}

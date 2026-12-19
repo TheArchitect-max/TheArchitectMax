@@ -5,6 +5,116 @@
   if (!player) return;
   const nl = document.documentElement.lang.toLowerCase().startsWith('nl');
   const t = (en, dutch) => nl ? dutch : en;
+  // Background music is independent of speech and loads only after opt-in.
+  function installMusic() {
+    const script = document.currentScript?.src;
+    if (!script || !/^(?:https?|file):/.test(script)) return null;
+    const url = new URL('bach-bwv-1007.mp3', script).href;
+    const title = t('Background music','Achtergrondmuziek');
+    const storage = 'TAM.bwv1007.v1.';
+    function load(key) {
+      try { return (key === 'time' ? sessionStorage : localStorage).getItem(storage+key); }
+      catch { return null; }
+    }
+    function save(key, value) {
+      try { (key === 'time' ? sessionStorage : localStorage).setItem(storage+key,String(value)); }
+      catch { /* Playback is independent of storage. */ }
+    }
+    const saved = load('volume');
+    let level = saved && Number.isFinite(+saved) && +saved >= 0 && +saved <= 0.5 ? +saved : 0.12;
+    let track, reading = false, trying = false, request = 0, lastSaved = 0;
+    const box = document.createElement('div');
+    box.className = 'tam-music';
+    box.setAttribute('role','group');
+    box.setAttribute('aria-label',title);
+    box.innerHTML = '<button type="button" class="tam-music-toggle" aria-pressed="false">' +
+      '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="5.8" cy="17.8" rx="3.2" ry="2.6"/><ellipse cx="16.8" cy="15.8" rx="3.2" ry="2.6"/></svg>' +
+      '<span></span></button><input type="range" min="0" max="0.5" step="0.01" class="tam-music-volume">' +
+      '<span class="tam-music-notice" role="status"></span>';
+    const button = box.querySelector('button'), slider = box.querySelector('input');
+    const notice = box.querySelector('[role=status]');
+    slider.setAttribute('aria-label',t('Background music volume','Volume van de achtergrondmuziek'));
+    slider.value = String(level);
+    button.title = 'J. S. Bach · Prélude · BWV 1007 · Chris';
+    function display(playing, message='') {
+      button.setAttribute('aria-pressed',String(playing));
+      button.setAttribute('aria-label',playing ? t('Pause background music','Achtergrondmuziek pauzeren') :
+        t('Play background music','Achtergrondmuziek afspelen'));
+      button.querySelector('span').textContent = playing ? t('Music on','Muziek aan') : t('Music off','Muziek uit');
+      notice.textContent = message;
+    }
+    function mix(speaking) {
+      reading = speaking;
+      if (track) track.volume = reading ? Math.min(level,0.04375,Math.max(0.015,level*0.3125)) : level;
+    }
+    function bookmark() {
+      if (track && !track.error && Number.isFinite(track.duration) && track.readyState > 0) save('time',track.currentTime);
+    }
+    function setup() {
+      track = document.createElement('audio');
+      track.preload = 'none';
+      track.loop = true;
+      track.setAttribute('playsinline','');
+      track.hidden = true;
+      track.addEventListener('loadedmetadata',() => {
+        const at = Number(load('time'));
+        if (at > 0 && at < track.duration - 1) track.currentTime = at;
+      });
+      track.addEventListener('timeupdate',() => {
+        if (Date.now() - lastSaved > 2500) { lastSaved = Date.now(); bookmark(); }
+      });
+      track.addEventListener('pause',() => { if (track.paused) display(false); });
+      track.src = url;
+      box.appendChild(track);
+    }
+    async function play() {
+      const current = ++request;
+      trying = true;
+      try {
+        if (!track) setup();
+        else if (track.error) track.load();
+        mix(reading);
+        await track.play();
+        if (current !== request || track.paused) return;
+        display(true);
+        save('enabled','on');
+      } catch (error) {
+        if (current !== request) return;
+        display(false,error.name === 'NotAllowedError' ?
+          t('Select Music to resume playback.','Kies Muziek om verder te luisteren.') :
+          t('Music unavailable. Try again.','Muziek niet beschikbaar. Probeer opnieuw.'));
+      } finally {
+        if (current === request) trying = false;
+      }
+    }
+    function pause() {
+      ++request;
+      trying = false;
+      bookmark();
+      if (track) track.pause();
+      display(false);
+    }
+    button.addEventListener('click',() => {
+      if (trying || (track && !track.paused)) {
+        pause();
+        save('enabled','off');
+      } else play();
+    });
+    slider.addEventListener('input',() => {
+      level = Number(slider.value);
+      save('volume',level);
+      mix(reading);
+    });
+    display(false);
+    document.body.appendChild(box);
+    document.body.classList.add('tam-has-music');
+    const resume = () => { if (load('enabled') === 'on') play(); };
+    window.addEventListener('pagehide',pause);
+    window.addEventListener('pageshow',e => { if (e.persisted) resume(); });
+    resume();
+    return {box, mix};
+  }
+  const music = installMusic();
   const lang = t('en-GB', 'nl-NL');
   const journal = player.dataset.kind === 'journal';
   const synth = 'SpeechSynthesisUtterance' in window && window.speechSynthesis;
@@ -233,6 +343,7 @@
     render();
   }
   function render() {
+    music?.mix(active);
     const isAudio = recorded();
     const kind = isAudio ? original : browser;
     const label = active ? t('Pause','Pauze') : started ? t('Resume','Hervat') : listen;
@@ -540,7 +651,7 @@
   });
   document.addEventListener('listen:stop',() => stop());
   document.addEventListener('input',evt => {
-    if (started && !player.contains(evt.target)) stop();
+    if (started && !player.contains(evt.target) && !music?.box.contains(evt.target)) stop();
   });
   document.addEventListener('click',evt => {
     if (started && evt.target.closest('.pager button, .finder .clear, .lang a, a[href*="index.html"], a[href^="#/"]')) stop();
