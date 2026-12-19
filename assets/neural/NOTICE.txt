@@ -1,0 +1,148 @@
+TheArchitectMax
+Local narration / Lokaal voorlezen
+
+The built-in voices use speech models on your device. The browser downloads
+the model files and reads the text locally. The recordings used to train
+the models remain with their respective sources.
+
+De ingebouwde stemmen gebruiken spraakmodellen op je apparaat. Je browser
+haalt de modellen op en leest de tekst lokaal voor. De oorspronkelijke
+trainingsopnamen blijven bij de vermelde bronnen.
+
+
+Piper voice models / Piper-spraakmodellen
+
+The rhasspy/piper-voices repository identifies the model collection as MIT.
+The training datasets have their own licences, listed below. The files
+named MODEL_CARD below reproduce the original model cards unaltered.
+
+https://huggingface.co/rhasspy/piper-voices
+https://huggingface.co/rhasspy/piper-voices/tree/f91ed70ea42ea6cd64ed84e69e1d005dade0b9d7
+https://github.com/rhasspy/piper/blob/master/LICENSE.md
+
+For this site, model weights were quantized to 8-bit integers and the
+models were split into smaller files. The browser assembles these files
+for local inference using ONNX Runtime Web. The site uses existing speaker
+profiles. These changes do not imply endorsement by any contributor.
+
+Voor deze website zijn de modelgewichten omgezet naar 8-bits gehele
+getallen. De browser voegt de deelbestanden op je apparaat samen en
+gebruikt de bestaande stemprofielen.
+
+
+English / Engels
+
+en_GB-vctk-medium
+en_GB-vctk-medium-MODEL_CARD.txt
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/vctk/medium
+
+The Piper developers adapted their Hi-Fi TTS base model using 22,050 Hz
+audio derived from the VCTK mic1 recordings.
+
+Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald (2019)
+CSTR VCTK Corpus, version 0.92
+Centre for Speech Technology Research, University of Edinburgh
+CC BY 4.0
+https://doi.org/10.7488/ds/2645
+https://datashare.ed.ac.uk/handle/10283/3443
+
+Base model / Basismodel
+en_US-hifi_tts_92-medium-MODEL_CARD.txt
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/hifi_tts_92/medium
+
+Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg and Yang Zhang (2021)
+Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation
+Reader 92, Cori Samuel. Audiobooks from LibriVox and texts from Project
+Gutenberg. The base model card describes the original audio processing.
+CC BY 4.0
+https://www.openslr.org/109/
+https://arxiv.org/abs/2104.01497
+
+
+Dutch / Nederlands
+
+nl_NL-mls-medium
+nl_NL-mls-medium-MODEL_CARD.txt
+https://huggingface.co/rhasspy/piper-voices/tree/main/nl/nl_NL/mls/medium
+
+The Piper developers trained this model on the Dutch part of
+Multilingual LibriSpeech, derived from LibriVox audiobooks.
+
+Vineel Pratap, Qiantong Xu, Anuroop Sriram, Gabriel Synnaeve
+and Ronan Collobert (2020)
+MLS: A Large-Scale Multilingual Dataset for Speech Research
+CC BY 4.0
+https://www.openslr.org/94/
+
+
+Dataset licences / Licenties van de datasets
+
+The three cited datasets use Creative Commons Attribution 4.0
+International (CC BY 4.0). The complete licence is in CC-BY-4.0.txt.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.txt
+
+
+ONNX Runtime Web
+
+Microsoft ONNX Runtime Web 1.22.0, WebAssembly build
+The WebAssembly binary was split for delivery and is reassembled locally.
+https://www.npmjs.com/package/onnxruntime-web/v/1.22.0
+https://github.com/microsoft/onnxruntime/tree/v1.22.0/js/web
+https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE
+
+The file onnxruntime-ThirdPartyNotices.txt contains the upstream notices.
+Only the optional postal ordering instructions are omitted. The original
+copyright, permission and licence terms are preserved. The complete
+upstream file is available at the following address.
+https://github.com/microsoft/onnxruntime/blob/v1.22.0/ThirdPartyNotices.txt
+
+
+Microsoft ONNX Runtime Web / onnxruntime-LICENSE.txt
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Piper project / piper-LICENSE.txt
+
+MIT License
+
+Copyright (c) 2022 Michael Hansen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

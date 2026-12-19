@@ -247,11 +247,15 @@
   const sourceURL = document.currentScript?.src;
   const localModule = sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('local-speech/synth.js',sourceURL).href : null;
+    ? new URL('neural/synth.js',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
-  const builtin = localModule && Context && window.Worker ? 'builtin:'+lang : '';
-  const builtinLabel = t('Built-in English', 'Ingebouwd Nederlands');
-  const browser = t('Local synthetic voice', 'Lokale kunststem');
+  const builtin = localModule && Context && window.Worker && window.WebAssembly &&
+    window.DecompressionStream ? 'builtin:'+lang : '';
+  const alternative = builtin && builtin + (nl ? ':deep' : ':warm');
+  const internal = key => !!builtin && (key === builtin || key === alternative);
+  const builtinLabel = t('British · Deep', 'Nederlands · Warm');
+  const alternativeLabel = t('British · Warm','Nederlands · Laag');
+  const browser = t('Local voice', 'Lokale stem');
   const original = player.hasAttribute('data-synthetic') ? t('Synthetic recording','Synthetische opname') : t('Recording','Opname');
   const listen = t('Listen', 'Luister');
   const clock = value => Math.floor(value/60) + ':' + String(Math.floor(value%60)).padStart(2,'0');
@@ -307,6 +311,22 @@
     </div>
     <div role="status" class="lp-status"></div>`;
   const el = key => player.querySelector('.lp-'+key);
+  if (builtin) {
+    const samples = document.createElement('p');
+    samples.className = 'lp-note';
+    samples.append(t('Compare the narrators · ', 'Vergelijk de vertellers · '));
+    for (const [file,label] of [['deep', t('Deep','Laag')],['warm',t('Warm','Warm')]]) {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = new URL(lang.slice(0,2)+'-'+file+'.mp3',localModule).href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.onclick = () => { if (active) toggle.click(); };
+      if (file === 'warm') samples.append(' · ');
+      samples.append(link);
+    }
+    el('note').after(samples);
+  }
   const toggle = el('toggle'), mode = el('mode'), speed = el('rate'), bar = player.querySelector('input');
   if (recording) mode.add(new Option(original,'audio'));
   mode.add(new Option(browser,'speech'));
@@ -405,19 +425,31 @@
     } catch { return false; }
   }
   let missingAnswer = false;
+  const george = v => !nl && locale(v)==='en-gb' && /\bgeorge\b/i.test(v.name);
   function defaults() {
     const find = id => voices.find(v => matched(v) === id);
-    const prefer = role => overrides[role] ?? recall('voice.'+role);
-    const saved = role => prefer(role) === builtin && builtin ? builtin : find(prefer(role));
+    const prefer = role => {
+      const old = recall('voice.'+role);
+      // A choice of the retired voice should never hide a newly available George.
+      return overrides[role] ?? recall('narrator.'+role) ?? (old === builtin ? null : old);
+    };
+    const saved = role => internal(prefer(role)) ? prefer(role) : find(prefer(role));
     let a = saved('a'), q = saved('q');
     const requested = prefer('a') ?? (dialogue ? readSetting(inheritedVoice) : null);
     const previous = find(requested);
     missingAnswer = !previous && sameLanguage(requested);
-    if (!dialogue) return {a: a || voices.find(v => likely(v,'a')) || voices[0]};
+    // Only the confirmed, same-language, local inventory is eligible here.
+    const options = voices.filter(v => v !== q && george(v));
+    a ||= options.find(v => /\bmicrosoft\b/i.test(v.name)) || options[0];
     if (!a && previous && previous !== q) a = previous;
-    if (!q && !a) a = voices.find(v => likely(v,'a'));
-    q = q || voices.find(v => v !== a && likely(v,'q')) || voices.find(v => v !== a) || a;
-    a = a || voices.find(v => v !== q && likely(v,'a')) || voices.find(v => v !== q) || q;
+    if (!a && !nl && builtin) {
+      a = voices.find(v => v !== q && enhanced.test(v.name) && likely(v,'a')) || builtin;
+    }
+    a ||= voices.find(v => v !== q && likely(v,'a')) || voices.find(v => v !== q) || q || builtin;
+    if (!dialogue) return {a};
+    if (!q && internal(a)) q = builtin;
+    q ||= voices.find(v => v !== a && likely(v,'q')) || voices.find(v => v !== a)
+          || (nl ? a : builtin || a);
     return {q,a};
   }
   function refreshVoices() {
@@ -431,17 +463,18 @@
         field.add(new Option(v.name+' ('+v.lang+')',matched(v)));
       }
       if (builtin) {
-        const name = role === 'q' ? t('Built-in interviewer','Ingebouwde interviewer') : builtinLabel;
+        const name = role === 'q' ? t('British · Interviewer','Nederlands · Interviewer') : builtinLabel;
         field.add(new Option(name,builtin));
+        if (role === 'a') field.add(new Option(alternativeLabel,alternative));
       }
       if (!field.options.length) field.add(new Option(t('No local voice','Geen lokale stem'),''));
       const choice = chosen[role];
-      field.value = choice && choice !== builtin ? matched(choice) : builtin;
+      field.value = internal(choice) ? choice : choice ? matched(choice) : builtin;
       field.disabled = !field.value;
     }
   }
   function useBuiltIn() {
-    return builtin && roles.some(role => el(role).value === builtin);
+    return builtin && roles.some(role => internal(el(role).value));
   }
   function selectionNotice() {
     if (!missingAnswer) return '';
@@ -456,7 +489,10 @@
   function render() {
     music?.mix(active);
     const isAudio = recorded();
-    const kind = isAudio ? original : useBuiltIn() ? t('Built-in voice','Ingebouwde stem') : browser;
+    const answer = el('a').value;
+    const kind = isAudio ? original : internal(answer)
+      ? (answer === builtin ? builtinLabel : alternativeLabel)
+      : voices.some(v => george(v) && matched(v) === answer) ? 'George' : browser;
     const label = active ? t('Pause','Pauze') : started ? t('Resume','Hervat') : listen;
     if (toggle.dataset.state !== label+kind) {
       toggle.innerHTML = icon(active ? 'pause' : 'play')+'<span>'+label+'</span><span class="lp-kind">'+kind+'</span>';
@@ -472,8 +508,8 @@
     el('retry').hidden = started;
     el('voices').hidden = isAudio;
     const policy = builtin
-      ? t('The built-in voices and local system voices read on this device. No text is sent to a speech service.',
-          'De ingebouwde stemmen en lokale systeemstemmen lezen op dit apparaat voor. Er gaat geen tekst naar een spraakdienst.')
+      ? t('Speech is generated on this device. The built-in voices load about 33 MB on first use. Your text stays here.',
+          'Je apparaat maakt de spraak. De ingebouwde stemmen laden bij het eerste gebruik ongeveer 33 MB. Je tekst blijft hier.')
       : t('Choose a local voice on this device.', 'Kies een lokale stem op dit apparaat.');
     el('note').textContent = isAudio ? '' : policy;
     el('hint').textContent = isAudio && !ready ? t('Transcript only.','Alleen transcript.') :
@@ -513,7 +549,26 @@
     while (index < last && lines[index + 1].at <= audio.currentTime) index++;
     if (position !== index) { position = index; render(); } else updateTime();
   }
-  let context, engine, watchdog;
+  let context, engine, watchdog, prepared;
+  function draft(index, offset) {
+    const line = lines[index];
+    if (!line || !internal(selected[line.role])) return;
+    const parts = line.parts ??= chunks(line.text);
+    const variant = selected[line.role] === alternative ? (nl ? 'deep' : 'warm') : 'base';
+    return {text:parts[offset], lang, role:line.role, rate:Number(speed.value), variant};
+  }
+  function prepare(job) {
+    const key = JSON.stringify(job);
+    if (prepared?.key === key) return prepared.data;
+    const data = engine.synthesize(job);
+    data.catch(() => {}); // Playback reports a failed prefetch when it reaches that part.
+    prepared = {key,data};
+    return data;
+  }
+  function ahead(parts) {
+    const job = part + 1 < parts.length ? draft(position,part+1) : draft(position+1,0);
+    if (job) prepare(job);
+  }
   function cancelSpeech() {
     clearTimeout(watchdog);
     const current = speech;
@@ -531,6 +586,7 @@
     }
   }
   function cancel() {
+    prepared = null;
     token++;
     clearTimeout(timer);
     cancelSpeech();
@@ -613,32 +669,41 @@
       if (objectURL) failed();
     });
   }
-  const segmenter = typeof Intl.Segmenter === 'function' ?
-    new Intl.Segmenter(lang,{granularity:'sentence'}) : null;
   function chunks(text) {
-    let sentences = segmenter ? Array.from(segmenter.segment(text),p => p.segment.trim()) : [text];
-    if (sentences.join(' ') !== text) sentences = [text];
-    const result = [];
-    for (const sentence of sentences) {
-      let chunk = '';
-      for (const word of sentence.split(' ')) {
-        if (chunk && chunk.length + 1 + word.length > 220) {
-          result.push(chunk);
-          chunk = '';
+    const parts = [], limit = 155;
+    const emit = sentence => {
+      while (sentence.length > limit) {
+        const end = Math.min(limit, sentence.length - 36);
+        let cut = sentence.lastIndexOf(' ', end);
+        for (let i = cut; i >= 55; i = sentence.lastIndexOf(' ', i - 1)) {
+          if (/[,;:–—]["'’”»)]*$/.test(sentence.slice(0, i))) { cut = i; break; }
         }
-        chunk += (chunk ? ' ' : '') + word;
+        if (cut < 1) cut = sentence.lastIndexOf(' ', limit);
+        if (cut < 1) cut = /[\uD800-\uDBFF]/.test(sentence[limit - 1]) ? limit - 1 : limit;
+        parts.push(sentence.slice(0, cut));
+        sentence = sentence.slice(cut).trimStart();
       }
-      if (chunk) result.push(chunk);
+      if (sentence) parts.push(sentence);
+    };
+    let start = 0;
+    for (let i = text.indexOf(' '); i >= 0; i = text.indexOf(' ', i + 1)) {
+      const tail = text.slice(Math.max(start, i - 14), i);
+      if (!/[.!?…]["'’”»\])}]*$/.test(tail) || /\b(?:Dr|Mr|Mrs|Ms|Prof|St|e\.g|i\.e|[A-Z])\.$/.test(tail)) continue;
+      if (/[.!?…]["'’”»]$/.test(tail) && /[a-z]/.test(text[i + 1])) continue;
+      emit(text.slice(start, i));
+      start = i + 1;
     }
-    return result;
+    emit(text.slice(start));
+    return parts;
   }
-  // Synthesis is optional and on demand. Only the module, worker and language
-  // dictionary are requested from this site. The text stays inside the browser.
+  // The model, engine and pronunciation data load only for built-in playback.
   function beginContext() {
     if (!context || context.state === 'closed') context = new Context();
     return context.state === 'running' ? Promise.resolve() : context.resume();
   }
   function localFailure() {
+    engine?.dispose();
+    engine = null;
     stop(t('Could not start the built-in voice. Retry or open the transcript.',
            'De ingebouwde stem kon niet starten. Probeer opnieuw of open het transcript.'));
     settingsOpen(true);
@@ -660,16 +725,18 @@
     const job = {builtIn:true};
     speech = job;
     const current = () => token === ticket && speech === job;
-    if (!engine) status(t('Preparing the local voice…','Lokale stem wordt voorbereid…'));
-    watchdog = setTimeout(() => { if (current()) localFailure(); }, 20000);
+    if (!engine) status(t('Preparing the voice on this device · about 33 MB on first use…',
+      'De stem wordt op dit apparaat voorbereid · ongeveer 33 MB bij het eerste gebruik…'));
+    watchdog = setTimeout(() => { if (current()) localFailure(); }, 120000);
     try {
       // Unlock playback in the original click, before a module or data request.
       const [, api] = await Promise.all([beginContext(), engine || import(localModule)]);
       if (!current()) return;
       engine = api;
-      const data = await api.synthesize({text:parts[part], lang, role:line.role,
-        rate:Number(speed.value), pitch:dialogue ? 1 : 0.88});
+      const pending = prepare(draft(position,part));
+      const data = await pending;
       if (!current()) return;
+      if (prepared?.data === pending) prepared = null;
       const buffer = await context.decodeAudioData(data);
       if (!current()) return;
       clearTimeout(watchdog);
@@ -682,6 +749,7 @@
       };
       status(selectionNotice());
       source.start();
+      ahead(parts);
     } catch {
       if (current()) localFailure();
     }
@@ -698,8 +766,11 @@
     // A provider can report an installed voice but still fail on first use.
     // Switch this reading only. Never invoke speech with an implicit voice.
     for (const role of roles) {
-      selected[role] = builtin;
-      el(role).value = builtin;
+      if (role === lines[position].role || (!internal(selected[role]) &&
+          !localVoices().some(v => matched(v) === selected[role]))) {
+        selected[role] = builtin;
+        el(role).value = builtin;
+      }
     }
     missingAnswer = true;
     render();
@@ -712,7 +783,7 @@
       stop(changed); return;
     }
     const parts = line.parts ??= chunks(line.text);
-    if (builtin && selected[line.role] === builtin) {
+    if (internal(selected[line.role])) {
       speakBuiltIn(ticket,line,parts);
       return;
     }
@@ -724,7 +795,7 @@
       utterance.lang = voice.lang;
       utterance.voice = voice;
       utterance.rate = Number(speed.value);
-      utterance.pitch = dialogue ? 1 : 0.78;
+      utterance.pitch = dialogue || george(voice) ? 1 : 0.78;
       utterance.volume = 1;
       const current = () => token === ticket && speech === utterance;
       utterance.onstart = () => { if (current()) clearTimeout(watchdog); };
@@ -764,7 +835,10 @@
       const current = speech;
       beginContext().catch(() => { if (speech === current) localFailure(); });
     } else if (speech) synth.resume();
-    else speak(++token);
+    else {
+      if (useBuiltIn() && !internal(selected[lines[position].role])) beginContext().catch(() => {});
+      speak(++token);
+    }
   }
   function jump(index, seconds) {
     if (recorded() && !ready) return;
@@ -807,7 +881,7 @@
   };
   for (const role of roles) el(role).onchange = () => {
     overrides[role] = el(role).value;
-    remember('voice.'+role,el(role).value);
+    remember('narrator.'+role,el(role).value);
     refreshVoices();
     if (started) jump(position);
     else { status(''); render(); }
@@ -843,7 +917,7 @@
     if (recorded()) return;
     if (started && Object.keys(selected).length) {
       const live = localVoices().map(matched);
-      if (roles.every(role => selected[role] === builtin || live.includes(selected[role]))) return;
+      if (roles.every(role => internal(selected[role]) || live.includes(selected[role]))) return;
       clearTimeout(timer);
       fallback(token);
       return;

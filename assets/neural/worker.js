@@ -1,0 +1,118 @@
+// One local WebAssembly thread. All requests name static files in this directory.
+import * as ort from './ort.wasm.min.mjs';
+ort.env.wasm.numThreads = 1;
+ort.env.wasm.proxy = false;
+ort.env.wasm.wasmPaths = new URL('./',import.meta.url).href;
+ort.env.logLevel = 'error';
+const sampleRate = 22050;
+
+async function asset(name) {
+  const url = new URL(name,import.meta.url);
+  const response = await fetch(url,{mode:'same-origin',credentials:'omit',redirect:'error'});
+  if (!response.ok) throw Error('Unavailable voice data');
+  return response;
+}
+async function loadParts(name,count) {
+  const files = await Promise.all(Array.from({length:count},async (_,i) =>
+    (await asset(name+'-'+i+'.bin')).arrayBuffer()));
+  const bytes = new Uint8Array(files.reduce((n,f)=>n+f.byteLength,0));
+  let offset = 0;
+  for (const f of files) { bytes.set(new Uint8Array(f),offset); offset += f.byteLength; }
+  return bytes;
+}
+// Decode block-scaled weights into a normal float32 ONNX graph in memory.
+function unpack(bytes) {
+  const input = new DataView(bytes.buffer);
+  const u32 = at => input.getUint32(at,true);
+  const size = u32(4), count = u32(8);
+  if (u32(0)!==0x31525650 || size>80000000 || count>10000) throw Error('Invalid model');
+  const output = new Uint8Array(size);
+  const weights = new Int8Array(bytes.buffer);
+  let pos = 12+count*8, written = 0;
+  for (let i=0;i<count;i++) {
+    const dst = u32(12+i*8), n = u32(16+i*8), blocks = Math.ceil(n/64);
+    if (dst<written || n*4>size-dst) throw Error('Invalid weights');
+    output.set(bytes.subarray(pos,pos+dst-written),written);
+    pos += dst-written;
+    const values = new Float32Array(blocks*64);
+    let at = pos+blocks*4;
+    for (let b=0;b<blocks;b++) {
+      const scale = input.getFloat32(pos+b*4,true);
+      for (let j=0;j<64;j++) values[b*64+j] = weights[at++]*scale;
+    }
+    output.set(new Uint8Array(values.buffer,0,n*4),dst);
+    written = dst+n*4;
+    pos = at;
+  }
+  if (size-written !== bytes.length-pos) throw Error('Incomplete model');
+  output.set(bytes.subarray(pos),written);
+  return output;
+}
+async function dictionary(code) {
+  const response = await asset(code+'.bin');
+  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+}
+async function openVoice(code) {
+  const [wasm, model, lexicon] = await Promise.all([
+    loadParts('ort',3), loadParts(code,5), dictionary(code)
+  ]);
+  ort.env.wasm.wasmBinary = wasm.buffer;
+  const session = await ort.InferenceSession.create(unpack(model), {
+    executionProviders:['wasm'], graphOptimizationLevel:'all', enableCpuMemArena:false
+  });
+  return {code,session,lexicon};
+}
+
+function pcm(chunks,volume) {
+  const gap = Math.round(sampleRate * .19);
+  const frames = chunks.reduce((n,v) => n+v.length,0)+gap*(chunks.length-1);
+  const wav = new ArrayBuffer(44+2*frames);
+  const header = new DataView(wav);
+  const u16 = (p,x)=>header.setUint16(p,x,true);
+  const u32 = (p,x)=>header.setUint32(p,x,true);
+  u32(0,0x46464952); u32(4,wav.byteLength-8); u32(8,0x45564157);
+  u32(12,0x20746d66); u32(16,16); u16(20,1); u16(22,1);
+  u32(24,sampleRate); u32(28,2*sampleRate); u16(32,2); u16(34,16);
+  u32(36,0x61746164); u32(40,wav.byteLength-44);
+  const out = new Int16Array(wav,44);
+  let k=0;
+  for (const x of chunks) {
+    let peak = 0, power = 0;
+    for (const v of x) { peak = Math.max(peak,Math.abs(v)); power += v*v; }
+    if (!Number.isFinite(peak) || peak<1e-5) throw Error('Silent result');
+    const gain = Math.min(.9/peak,volume/Math.sqrt(power/x.length))*32767;
+    for (let j=0;j<x.length;j++) out[k++] = x[j]*gain*Math.min(1,j/100,(x.length-1-j)/100);
+    k += gap;
+  }
+  return wav;
+}
+const scalar = n => new ort.Tensor('int64',BigInt64Array.of(BigInt(n)),[1]);
+let voice;
+async function read({text,lang,role,rate,variant}) {
+  const code = lang==='en-GB' ? 'en' : lang==='nl-NL' ? 'nl' : '';
+  if (!code || !Number.isFinite(rate) || rate<.8 || rate>1.3) throw Error('Invalid reading');
+  if (!voice) voice = await openVoice(code);
+  if (voice.code!==code || !Object.hasOwn(voice.lexicon,text)) throw Error('Unknown passage');
+  const question = role==='q';
+  const [sid,length] = code==='en'
+    ? question ? [90,1.08] : variant==='warm' ? [95,1.19] : [10,1.15]
+    : question ? [14,1.05] : variant==='deep' ? [21,1.2] : [36,1.09];
+  const scales = new ort.Tensor('float32',Float32Array.of(.333,length*.9/rate,code==='en'?.5:.333),[3]);
+  const chunks = [];
+  for (const part of voice.lexicon[text]) {
+    const ids = BigInt64Array.from(atob(part),c=>BigInt(c.charCodeAt(0)));
+    const input = new ort.Tensor('int64',ids,[1,ids.length]);
+    const result = await voice.session.run({input,input_lengths:scalar(ids.length),scales,sid:scalar(sid)});
+    chunks.push(result.output.data);
+  }
+  return pcm(chunks,question?.095:.11);
+}
+let current = Promise.resolve();
+self.onmessage = ({data}) => {
+  current = current.then(async () => {
+    try {
+      const wav = await read(data);
+      self.postMessage({id:data.id,wav},[wav]);
+    } catch (e) { self.postMessage({id:data.id,error:String(e.message||e)}); }
+  });
+};
