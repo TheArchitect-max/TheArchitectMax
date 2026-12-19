@@ -111,22 +111,32 @@
       else localStorage.removeItem(preference(key));
     } catch { /* Storage is optional in private windows and local files. */ }
   }
-  function recall(key) {
-    try { return localStorage.getItem(preference(key)); } catch { return null; }
+  function readSetting(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
+  const recall = key => readSetting(preference(key));
+  // Both portfolios share one GitHub Pages origin. Only read the two
+  // existing speech settings. New choices remain scoped by language.
+  const inheritedVoice = 'ta_portfolio_original_answer_voice_v2';
+  const inheritedRate = 'ta_portfolio_narration_rate_v2';
   function setRate() {
     speed.value = recall(mode.value+'.rate') || '';
+    if (!recorded() && !speed.value) {
+      // The select only accepts the supported rates.
+      speed.value = String(Number(readSetting(inheritedRate)));
+    }
     if (!speed.value) speed.value = recorded() ? '1' : '0.9';
   }
   setRate();
   let active = false, started = false, position = 0, speech = null, timer = null, token = 0, part = 0;
   let highlighted, selected = {}, voices = [], ready = false;
   const status = text => { el('status').textContent = text; };
-  const matched = voice => JSON.stringify([voice.voiceURI,voice.name,voice.lang]);
+  const matched = voice => JSON.stringify([voice.voiceURI || '',voice.name || '',voice.lang || '']);
+  const locale = voice => String(voice.lang || '').replace('_','-').toLowerCase();
   function localVoices() {
     try {
       return synth ? synth.getVoices().filter(v => v.localService === true &&
-        v.lang.replace('_','-').split('-')[0].toLowerCase() === lang.slice(0,2)) : [];
+        locale(v).split('-')[0] === lang.slice(0,2)) : [];
     } catch { return []; }
   }
   const rows = lines.map((p,i) => {
@@ -154,29 +164,52 @@
       }
     }
   }
-  // The earlier interview player ranked device voices by name and URI.
-  // These are hints, never evidence of a particular speaker or licence.
+  // Names and URIs are hints only. Prefer two distinct local voices for
+  // dialogue, and use the same answer selection for Journal narration.
   const names = {
     q: /\b(female|zira|samantha|victoria|karen|moira|serena|tessa|ava|allison|susan|hazel|aria|jenny|michelle|emma|olivia|sara|sarah|sophie|sonia|natasha|libby|joanna|amy|linda|heather|fiona|veena|catherine|katherine|anna|amelie|en-us-f|en-gb-f|colette|fenna|lotte|claire)\b/i,
     a: /\b(male|david|mark|guy|ryan|christopher|chris|eric|roger|davis|tony|jason|andrew|brian|thomas|alfie|elliot|ethan|noah|oliver|william|daniel|alex|arthur|fred|ralph|george|james|aaron|bruce|lee|henrik|mads|martin|peter|paul|michael|john|richard|robert|samuel|nathan|adam|jack|liam|owen|benjamin|charles|henry|en-us-m|en-gb-m|stefan|xander|ruben|maarten|frank)\b/i
   };
+  const hints = v => v.name+' '+v.voiceURI;
+  const likely = (v,role) => names[role].test(hints(v)) && !names[role === 'q' ? 'a' : 'q'].test(hints(v));
+  const enhanced = /natural|enhanced|premium|neural/i;
+  const dialogue = interview || journal;
+  function score(v) {
+    const language = locale(v), exact = language === lang.toLowerCase();
+    if (dialogue) {
+      return 8 * exact + 4 * (language === 'en-gb') + 16 * enhanced.test(v.name);
+    }
+    const label = hints(v);
+    return (exact ? 40 : 30) + 18 * enhanced.test(label)
+      + 5 * /microsoft|google|apple/i.test(label)
+      + 100 * names.a.test(label) - 120 * names.q.test(label)
+      + 4 * /en-gb|english.*(uk|united kingdom)/i.test(label+' '+language);
+  }
+  const overrides = {};
+  function defaults() {
+    const find = id => voices.find(v => matched(v) === id);
+    const saved = role => find(overrides[role] ?? recall('voice.'+role));
+    let a = saved('a');
+    if (!dialogue) return {a: a || voices.find(v => likely(v,'a')) || voices[0]};
+    let q = saved('q');
+    const previous = find(readSetting(inheritedVoice));
+    if (!a && previous && previous !== q && !likely(previous,'q')) a = previous;
+    if (!q && !a) a = voices.find(v => likely(v,'a'));
+    q = q || voices.find(v => v !== a && likely(v,'q')) || voices.find(v => v !== a) || a;
+    a = a || voices.find(v => v !== q && likely(v,'a')) || voices.find(v => v !== q) || q;
+    return {q,a};
+  }
   function refreshVoices() {
-    voices = [...new Map(localVoices().map(v => [matched(v),v])).values()];
-    // Choose the narrator first so its default is identical on every page.
-    for (const role of [...roles].reverse()) {
-      const field = el(role), other = role === 'q' ? 'a' : 'q';
-      const hints = v => v.name+' '+v.voiceURI;
-      const score = v => 20 * names[role].test(hints(v)) + 10 * (v.lang === lang)
-        + 4 * /natural|enhanced|neural|premium/i.test(v.name);
-      const ranked = [...voices].sort((a,b) => score(b)-score(a));
-      const suitable = ranked.filter(v => !names[other].test(hints(v)));
-      const first = suitable.find(v => role === 'a' || matched(v) !== el('a').value) ?? suitable[0];
-      const key = selected[role] ?? recall('voice.'+role) ?? (first ? matched(first) : '');
+    voices = [...new Map(localVoices().map(v => [matched(v),v])).values()]
+      .sort((a,b) => score(b)-score(a));
+    const chosen = defaults();
+    for (const role of roles) {
+      const field = el(role);
       field.replaceChildren(new Option(voices.length ? t('Choose voice','Kies een stem') : t('No local voice','Geen lokale stem'),''));
-      for (const v of ranked) {
+      for (const v of voices) {
         field.add(new Option(v.name+' ('+v.lang+')',matched(v)));
       }
-      field.value = voices.some(v => matched(v) === key) ? key : '';
+      field.value = chosen[role] ? matched(chosen[role]) : '';
       field.disabled = !voices.length;
     }
   }
@@ -259,7 +292,6 @@
     part = position = 0;
     if (ready) audio.currentTime = 0;
     selected = {};
-    for (const role of roles) if (el(role).value) selected[role] = el(role).value;
     status(message);
     render();
   }
@@ -330,17 +362,23 @@
       if (objectURL) failed();
     });
   }
+  const segmenter = typeof Intl.Segmenter === 'function' ?
+    new Intl.Segmenter(lang,{granularity:'sentence'}) : null;
   function chunks(text) {
+    let sentences = segmenter ? Array.from(segmenter.segment(text),p => p.segment.trim()) : [text];
+    if (sentences.join(' ') !== text) sentences = [text];
     const result = [];
-    while (text.length > 180) {
-      const sample = text.slice(0,180);
-      const lastBreak = Math.max(...['. ', '? ', '! ', '; ', ', '].map(mark => sample.lastIndexOf(mark)));
-      let end = lastBreak > 72 ? lastBreak+1 : sample.lastIndexOf(' ');
-      if (end < 1) end = /[\ud800-\udbff]$/.test(sample) ? 179 : 180;
-      result.push(text.slice(0,end));
-      text = text.slice(end).trimStart();
+    for (const sentence of sentences) {
+      let chunk = '';
+      for (const word of sentence.split(' ')) {
+        if (chunk && chunk.length + 1 + word.length > 220) {
+          result.push(chunk);
+          chunk = '';
+        }
+        chunk += (chunk ? ' ' : '') + word;
+      }
+      if (chunk) result.push(chunk);
     }
-    if (text) result.push(text);
     return result;
   }
   function speak(ticket) {
@@ -349,7 +387,7 @@
     if (!line.el.getClientRects().length || textOf(line.el).replace(/\s+/gu,' ').trim() !== line.text) {
       stop(changed); return;
     }
-    const parts = chunks(line.text);
+    const parts = line.parts ??= chunks(line.text);
     const voice = localVoices().find(v => matched(v) === selected[line.role]);
     if (!voice) { stop(choose); refreshVoices(); settingsOpen(true); return; }
     const utterance = new SpeechSynthesisUtterance(parts[part]);
@@ -357,7 +395,7 @@
     utterance.lang = voice.lang;
     utterance.voice = voice;
     utterance.rate = Number(speed.value);
-    utterance.pitch = interview || journal ? 1 : 0.78;
+    utterance.pitch = dialogue ? 1 : 0.78;
     utterance.volume = 1;
     const current = () => token === ticket && speech === utterance;
     utterance.onend = () => {
@@ -370,7 +408,8 @@
         position++;
         render();
       }
-      if (active) timer = setTimeout(() => speak(ticket),newBlock ? 350 : 180);
+      const turn = newBlock && (journal || (interview && line.role !== lines[position].role));
+      if (active) timer = setTimeout(() => speak(ticket),turn ? 350 : 180);
     };
     utterance.onerror = () => {
       if (current()) { stop(t('Voice unavailable. Try again.','Stem niet beschikbaar. Probeer opnieuw.')); settingsOpen(true); }
@@ -445,8 +484,9 @@
     initialise();
   };
   for (const role of roles) el(role).onchange = () => {
-    selected[role] = el(role).value;
+    overrides[role] = el(role).value;
     remember('voice.'+role,el(role).value);
+    refreshVoices();
     if (started) jump(position);
   };
   el('controls').setAttribute('aria-controls','listen-options');
