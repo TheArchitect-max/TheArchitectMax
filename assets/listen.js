@@ -186,17 +186,31 @@
       + 4 * /en-gb|english.*(uk|united kingdom)/i.test(label+' '+language);
   }
   const overrides = {};
+  // Do not silently substitute another narrator for an unavailable
+  // answer voice in this language. Ignore preferences for other languages.
+  function sameLanguage(key) {
+    try {
+      const row = JSON.parse(key);
+      return Array.isArray(row) && row.length === 3 && row.every(v => typeof v === 'string') &&
+        locale({lang: row[2]}).split('-')[0] === lang.slice(0,2);
+    } catch { return false; }
+  }
+  let missingAnswer = false;
   function defaults() {
+    missingAnswer = false;
     const find = id => voices.find(v => matched(v) === id);
     const saved = role => find(overrides[role] ?? recall('voice.'+role));
     let a = saved('a');
     if (!dialogue) return {a: a || voices.find(v => likely(v,'a')) || voices[0]};
     let q = saved('q');
-    const previous = find(readSetting(inheritedVoice));
+    const requested = overrides.a ?? recall('voice.a') ?? readSetting(inheritedVoice);
+    const previous = find(requested);
+    missingAnswer = !previous && sameLanguage(requested);
     if (!a && previous && previous !== q && !likely(previous,'q')) a = previous;
     if (!q && !a) a = voices.find(v => likely(v,'a'));
     q = q || voices.find(v => v !== a && likely(v,'q')) || voices.find(v => v !== a) || a;
     a = a || voices.find(v => v !== q && likely(v,'a')) || voices.find(v => v !== q) || q;
+    if (missingAnswer || (journal && a && !saved('a') && likely(a,'q'))) a = null;
     return {q,a};
   }
   function refreshVoices() {
@@ -427,7 +441,9 @@
     if (!recorded()) {
       if (!voices.length) refreshVoices();
       if (!voices.length || roles.some(role => !el(role).value)) {
-        stop(voices.length ? choose : noVoice);
+        const unavailable = t('Saved answer voice unavailable. Choose a local voice or read the transcript.',
+          'De bewaarde antwoordstem is niet beschikbaar. Kies een lokale stem of lees het transcript.');
+        stop(missingAnswer ? unavailable : voices.length ? choose : noVoice);
         settingsOpen(true);
         return;
       }
