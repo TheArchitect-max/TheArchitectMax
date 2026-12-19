@@ -559,3 +559,10 @@ html[data-reading] .bar .allmenu summary span{display:none}
 .manifesto figcaption{font:italic 1rem/1.35 var(--serif);color:var(--gold);text-align:center;margin-top:.7rem}
 .manifestlink{margin:1rem 0 0}
 @media(max-width:680px){.manifesto figure{float:none;margin:1.4rem auto 1.8rem;width:100%}}
+
+/* Author's audiobook; native, opt-in audio controls. */
+.audiobook{scroll-margin-top:6rem}
+.audiobook h3{margin:1rem 0 .4rem;font:400 clamp(1.7rem,3vw,2.4rem)/1.2 var(--serif);color:var(--ivory)}
+.audiobook .audio-meta{font:500 .85rem/1.5 system-ui;color:var(--gold);margin:.4rem 0 1rem}
+.audiobook audio{display:block;width:min(100%,36rem);margin:1.25rem 0;color-scheme:dark}
+.audiobook .actions{margin-top:1rem}
