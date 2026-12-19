@@ -9,10 +9,10 @@
  const original=document.documentElement.lang.slice(0,2);
  const choices={de:'Deutsch',fr:'Français',es:'Español',it:'Italiano'};
  const notices={
- de:['Automatische Übersetzung aus dem Englischen.','Englisches Original'],
- fr:['Traduction automatique de l’anglais.','Original anglais'],
- es:['Traducción automática del inglés.','Original en inglés'],
- it:['Traduzione automatica dall’inglese.','Originale inglese']
+ de:['Aus dem Englischen maschinell übersetzt und mit KI redigiert.','Englisches Original'],
+ fr:['Traduction automatique de l’anglais, révisée avec l’aide de l’IA.','Original anglais'],
+ es:['Traducción automática del inglés revisada con ayuda de IA.','Original en inglés'],
+ it:['Traduzione automatica dall’inglese rivista con l’aiuto dell’IA.','Originale inglese']
  };
  const extra=Object.hasOwn(choices,opt);
  const canon=new URL(nav.querySelector('[hreflang="en-GB"]').href);
@@ -90,7 +90,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261219-literary-r2',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261220-literary-r3',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle)]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.textContent='Translation unavailable. Showing the English original.';
     document.querySelector('main').prepend(msg);
