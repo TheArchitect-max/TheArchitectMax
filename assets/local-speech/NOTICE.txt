@@ -1,0 +1,24 @@
+Local speech synthesis
+
+The unmodified meSpeak 2.0.7 worker (mespeak-core.js) and its language
+definitions (en.json from voices/en/en.json, nl.json from voices/nl.json)
+are distributed under GNU GPL version 3. See License.txt.
+
+meSpeak by Norbert Landsteiner, 2011–2020
+https://www.masswerk.at/mespeak/
+Upstream source and documentation
+https://www.masswerk.at/mespeak/mespeak.zip
+
+Based on speak.js by Alon Zakai and eSpeak by Jonathan Duddington.
+The additional speak.js work by Alon Zakai is copyright Mozilla Foundation.
+https://espeak.sourceforge.net/
+
+C++ source, dictionaries, voice data and Emscripten build instructions
+https://github.com/kripken/speak.js/tree/856ba9053dadcf55d2c04bab103934cfabb4b756
+https://codeload.github.com/kripken/speak.js/zip/856ba9053dadcf55d2c04bab103934cfabb4b756
+See src/emscripten.sh in that archive. The meSpeak distribution above
+provides the modular browser worker and language files used here.
+
+The standalone browser adapter synth.js is provided in source form
+under the same license. No build step is required. Serve these files
+together in the same directory on the same origin. No warranty.

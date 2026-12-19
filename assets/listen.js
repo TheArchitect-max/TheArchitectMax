@@ -5,42 +5,108 @@
   if (!player) return;
   const nl = document.documentElement.lang.toLowerCase().startsWith('nl');
   const t = (en, dutch) => nl ? dutch : en;
-  // Background music is independent of speech and loads only after opt-in.
+  // Background music is independent of speech. Load one track only after opt-in.
   function installMusic() {
     const script = document.currentScript?.src;
     if (!script || !/^(?:https?|file):/.test(script)) return null;
-    const url = new URL('bach-bwv-1007.mp3', script).href;
-    const title = t('Background music','Achtergrondmuziek');
+    const tracks = [
+      {file:'bach-bwv-1007.mp3', short:'Bach · Cello', name:'J. S. Bach · Prélude', credit:'BWV 1007 · Chris', length:'2:35'},
+      {file:'satie-gymnopedie-1.mp3', short:'Satie · Gymnopédie', name:'Erik Satie · Gymnopédie № 1', credit:'Teknopazzo', length:'3:25'},
+      {file:'bach-bwv-846.mp3', short:'Bach · Piano', name:'J. S. Bach · '+t('Prelude in C major','Prélude in C majeur'), credit:'BWV 846 · Kimiko Ishizaka', length:'2:43'},
+      {file:'chopin-nocturne-9-2.mp3', short:'Chopin · Nocturne', name:'F. Chopin · '+t('Nocturne in E-flat major','Nocturne in Es majeur'), credit:'Op. 9 № 2 · Membeth', length:'3:56'}
+    ];
+    // Keep the original volume, switch and tab position. Earlier bookmarks refer to Bach.
     const storage = 'TAM.bwv1007.v1.';
+    const store = key => key === 'time' || key === 'track' ? sessionStorage : localStorage;
     function load(key) {
-      try { return (key === 'time' ? sessionStorage : localStorage).getItem(storage+key); }
-      catch { return null; }
+      try { return store(key).getItem(storage+key); } catch { return null; }
     }
     function save(key, value) {
-      try { (key === 'time' ? sessionStorage : localStorage).setItem(storage+key,String(value)); }
-      catch { /* Playback is independent of storage. */ }
+      try { store(key).setItem(storage+key,String(value)); } catch { /* Optional. */ }
     }
-    const saved = load('volume');
-    let level = saved && Number.isFinite(+saved) && +saved >= 0 && +saved <= 0.5 ? +saved : 0.12;
-    let track, reading = false, trying = false, request = 0, lastSaved = 0;
+    const readLevel = () => {
+      const value = load('volume');
+      return value?.trim() && +value >= 0 && +value <= 0.5 ? +value : 0.12;
+    };
+    const readTrack = () => Math.max(0,tracks.findIndex(item => item.file === load('track')));
+    let level = readLevel(), index = readTrack(), reading = false;
+    let track, request = 0, trying = false, lastSaved = 0, offset = Number(load('time'));
+    const title = t('Background music','Achtergrondmuziek');
+    const listLabel = t('Playlist','Afspeellijst');
     const box = document.createElement('div');
     box.className = 'tam-music';
     box.setAttribute('role','group');
     box.setAttribute('aria-label',title);
-    box.innerHTML = '<button type="button" class="tam-music-toggle" aria-pressed="false">' +
-      '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="5.8" cy="17.8" rx="3.2" ry="2.6"/><ellipse cx="16.8" cy="15.8" rx="3.2" ry="2.6"/></svg>' +
-      '<span></span></button><input type="range" min="0" max="0.5" step="0.01" class="tam-music-volume">' +
-      '<span class="tam-music-notice" role="status"></span>';
-    const button = box.querySelector('button'), slider = box.querySelector('input');
-    const notice = box.querySelector('[role=status]');
+    const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="'+path+'"/></svg>';
+    const control = (key,label,path) => '<button type="button" class="tam-music-'+key+'" title="'+label+'" aria-label="'+label+'">'+icon(path)+'</button>';
+    box.innerHTML =
+      control('prev',t('Previous track','Vorig nummer'),'M5 5h2v14H5zM19 5L8 12l11 7z') +
+      '<button type="button" class="tam-music-toggle" aria-pressed="false">' +
+      icon('M8 5v14l11-7z') + icon('M6 5h4v14H6zm8 0h4v14h-4z') +
+      '<span><span class="tam-music-state"></span><span class="tam-music-name" aria-live="polite"></span></span></button>' +
+      control('next',t('Next track','Volgend nummer'),'M17 5h2v14h-2zM5 5v14l11-7z') +
+      '<input type="range" min="0" max="0.5" step="0.01" class="tam-music-volume">' +
+      control('list',listLabel,'M3 5h18v2H3zm0 6h11v2H3zm0 6h11v2H3zm14-7l6 5-6 5z') +
+      '<div class="tam-music-panel" id="tam-music-panel" hidden>' +
+      '<div class="tam-music-heading"><strong>'+listLabel+'</strong>' +
+      control('close',t('Close playlist','Afspeellijst sluiten'),'M5 6.4L6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12z') +
+      '</div><ol></ol></div><span class="tam-music-notice" role="status"></span>';
+    const find = name => box.querySelector('.tam-music-'+name);
+    const button = find('toggle'), slider = find('volume'), notice = find('notice');
+    const list = find('list'), panel = find('panel');
     slider.setAttribute('aria-label',t('Background music volume','Volume van de achtergrondmuziek'));
     slider.value = String(level);
-    button.title = 'J. S. Bach · Prélude · BWV 1007 · Chris';
+    list.setAttribute('aria-expanded','false');
+    list.setAttribute('aria-controls',panel.id);
+    const items = tracks.map((item,i) => {
+      const row = document.createElement('li'), entry = document.createElement('button');
+      entry.type = 'button';
+      entry.innerHTML = '<span class="tam-music-number">0'+(i+1)+'</span><span>'+item.name+
+        '<small>'+item.credit+'</small></span><span class="tam-music-length">'+item.length+'</span>';
+      entry.addEventListener('click',() => {
+        showList(false);
+        list.focus();
+        select(i,true);
+      });
+      row.appendChild(entry);
+      panel.querySelector('ol').appendChild(row);
+      return entry;
+    });
+    function showList(open) {
+      panel.hidden = !open;
+      list.setAttribute('aria-expanded',String(open));
+      if (open) items[index].focus();
+    }
+    list.addEventListener('click',() => showList(panel.hidden));
+    find('close').addEventListener('click',() => { showList(false); list.focus(); });
+    box.addEventListener('keydown',evt => {
+      if (panel.hidden) return;
+      if (evt.key === 'Escape') {
+        evt.stopPropagation();
+        showList(false);
+        list.focus();
+      } else if (items.includes(evt.target) && ['ArrowDown','ArrowUp','Home','End'].includes(evt.key)) {
+        evt.preventDefault();
+        const i = items.indexOf(evt.target), n = items.length;
+        items[evt.key === 'Home' ? 0 : evt.key === 'End' ? n-1 : (i + (evt.key === 'ArrowDown' ? 1 : -1) + n) % n].focus();
+      }
+    });
+    function outside(evt) {
+      if (!panel.hidden && !box.contains(evt.target)) showList(false);
+    }
+    document.addEventListener('click',outside);
+    document.addEventListener('focusin',outside);
     function display(playing, message='') {
+      const item = tracks[index];
+      const label = playing ? t('Pause background music','Achtergrondmuziek pauzeren') :
+        t('Play background music','Achtergrondmuziek afspelen');
       button.setAttribute('aria-pressed',String(playing));
-      button.setAttribute('aria-label',playing ? t('Pause background music','Achtergrondmuziek pauzeren') :
-        t('Play background music','Achtergrondmuziek afspelen'));
-      button.querySelector('span').textContent = playing ? t('Music on','Muziek aan') : t('Music off','Muziek uit');
+      button.setAttribute('aria-label',label+' · '+item.name);
+      button.title = item.name+' · '+item.credit;
+      find('state').textContent = (playing ? t('Music on','Muziek aan') : t('Music off','Muziek uit'))+' · '+(index+1)+'/'+tracks.length;
+      const name = find('name');
+      if (name.textContent !== item.short) name.textContent = item.short;
+      items.forEach((entry,i) => entry.setAttribute('aria-current',String(i===index)));
       notice.textContent = message;
     }
     function mix(speaking) {
@@ -48,23 +114,24 @@
       if (track) track.volume = reading ? Math.min(level,0.04375,Math.max(0.015,level*0.3125)) : level;
     }
     function bookmark() {
-      if (track && !track.error && Number.isFinite(track.duration) && track.readyState > 0) save('time',track.currentTime);
+      if (track && !track.error && Number.isFinite(track.duration) && track.readyState > 0) {
+        offset = track.currentTime;
+        save('time',offset);
+      }
     }
     function setup() {
       track = document.createElement('audio');
       track.preload = 'none';
-      track.loop = true;
       track.setAttribute('playsinline','');
       track.hidden = true;
       track.addEventListener('loadedmetadata',() => {
-        const at = Number(load('time'));
-        if (at > 0 && at < track.duration - 1) track.currentTime = at;
+        if (offset > 0 && offset < track.duration - 1) track.currentTime = offset;
       });
       track.addEventListener('timeupdate',() => {
         if (Date.now() - lastSaved > 2500) { lastSaved = Date.now(); bookmark(); }
       });
-      track.addEventListener('pause',() => { if (track.paused) display(false); });
-      track.src = url;
+      track.addEventListener('pause',() => { if (track.paused && !trying) display(false); });
+      track.addEventListener('ended',() => { if (track.ended) select(index+1,true); });
       box.appendChild(track);
     }
     async function play() {
@@ -72,6 +139,8 @@
       trying = true;
       try {
         if (!track) setup();
+        const url = new URL(tracks[index].file,script).href;
+        if (track.src !== url) track.src = url;
         else if (track.error) track.load();
         mix(reading);
         await track.play();
@@ -82,7 +151,7 @@
         if (current !== request) return;
         display(false,error.name === 'NotAllowedError' ?
           t('Select Music to resume playback.','Kies Muziek om verder te luisteren.') :
-          t('Music unavailable. Try again.','Muziek niet beschikbaar. Probeer opnieuw.'));
+          t('Music unavailable. Try another track.','Muziek niet beschikbaar. Kies een ander nummer.'));
       } finally {
         if (current === request) trying = false;
       }
@@ -94,8 +163,24 @@
       if (track) track.pause();
       display(false);
     }
+    function select(i, start) {
+      const next = (i+tracks.length)%tracks.length;
+      if (next !== index) {
+        pause();
+        index = next;
+        offset = 0;
+        save('time',0);
+        save('track',tracks[index].file);
+        if (track) { track.removeAttribute('src'); track.load(); }
+        display(false);
+      }
+      if (start) play();
+    }
+    const running = () => trying || (track && !track.paused);
+    find('prev').addEventListener('click',() => select(index-1,running()));
+    find('next').addEventListener('click',() => select(index+1,running()));
     button.addEventListener('click',() => {
-      if (trying || (track && !track.paused)) {
+      if (running()) {
         pause();
         save('enabled','off');
       } else play();
@@ -109,8 +194,16 @@
     document.body.appendChild(box);
     document.body.classList.add('tam-has-music');
     const resume = () => { if (load('enabled') === 'on') play(); };
-    window.addEventListener('pagehide',pause);
-    window.addEventListener('pageshow',e => { if (e.persisted) resume(); });
+    window.addEventListener('pagehide',() => { showList(false); pause(); });
+    window.addEventListener('pageshow',evt => {
+      if (!evt.persisted) return;
+      index = readTrack();
+      offset = Number(load('time'));
+      slider.value = String(level = readLevel());
+      if (track) { track.removeAttribute('src'); track.load(); }
+      display(false);
+      resume();
+    });
     resume();
     return {box, mix};
   }
@@ -150,6 +243,14 @@
   const recording = player.dataset.recording || '';
   const cuesValid = lines.every((p,i) => Number.isFinite(p.at) && (i ? p.at > lines[i - 1].at : p.at === 0));
   const audio = recording && cuesValid ? new Audio() : null;
+  // Only the static Pages build includes the separate local worker and voices.
+  const sourceURL = document.currentScript?.src;
+  const localModule = sourceURL && /^https?:/.test(sourceURL) &&
+    new URL(sourceURL).origin === location.origin
+    ? new URL('local-speech/synth.js',sourceURL).href : null;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  const builtin = localModule && Context && window.Worker ? 'builtin:'+lang : '';
+  const builtinLabel = t('Built-in English', 'Ingebouwd Nederlands');
   const browser = t('Local synthetic voice', 'Lokale kunststem');
   const original = player.hasAttribute('data-synthetic') ? t('Synthetic recording','Synthetische opname') : t('Recording','Opname');
   const listen = t('Listen', 'Luister');
@@ -167,7 +268,6 @@
   const retry = t('Retry', 'Opnieuw proberen');
   const noVoice = t('No local voice is available. You can read the transcript.', 'Er is geen lokale stem. Je kunt het transcript lezen.');
   const choose = t('Choose a voice in listening options.', 'Kies een stem bij de luisteropties.');
-  const noRecording = t('No recording available.', 'Geen opname beschikbaar.');
   const changed = t('The text has changed. Reload this page.','De tekst is gewijzigd. Laad de pagina opnieuw.');
   const transcript = t('Transcript','Transcript');
   const badAudio = t('The recording could not be played.', 'De opname kon niet worden afgespeeld.');
@@ -296,8 +396,7 @@
       + 4 * /en-gb|english.*(uk|united kingdom)/i.test(label+' '+language);
   }
   const overrides = {};
-  // Do not silently substitute another narrator for an unavailable
-  // answer voice in this language. Ignore preferences for other languages.
+  // A stale preference may return later. Preserve it and announce the local substitute.
   function sameLanguage(key) {
     try {
       const row = JSON.parse(key);
@@ -307,20 +406,18 @@
   }
   let missingAnswer = false;
   function defaults() {
-    missingAnswer = false;
     const find = id => voices.find(v => matched(v) === id);
-    const saved = role => find(overrides[role] ?? recall('voice.'+role));
-    let a = saved('a');
-    if (!dialogue) return {a: a || voices.find(v => likely(v,'a')) || voices[0]};
-    let q = saved('q');
-    const requested = overrides.a ?? recall('voice.a') ?? readSetting(inheritedVoice);
+    const prefer = role => overrides[role] ?? recall('voice.'+role);
+    const saved = role => prefer(role) === builtin && builtin ? builtin : find(prefer(role));
+    let a = saved('a'), q = saved('q');
+    const requested = prefer('a') ?? (dialogue ? readSetting(inheritedVoice) : null);
     const previous = find(requested);
     missingAnswer = !previous && sameLanguage(requested);
-    if (!a && previous && previous !== q && !likely(previous,'q')) a = previous;
+    if (!dialogue) return {a: a || voices.find(v => likely(v,'a')) || voices[0]};
+    if (!a && previous && previous !== q) a = previous;
     if (!q && !a) a = voices.find(v => likely(v,'a'));
     q = q || voices.find(v => v !== a && likely(v,'q')) || voices.find(v => v !== a) || a;
     a = a || voices.find(v => v !== q && likely(v,'a')) || voices.find(v => v !== q) || q;
-    if (missingAnswer || (journal && a && !saved('a') && likely(a,'q'))) a = null;
     return {q,a};
   }
   function refreshVoices() {
@@ -329,13 +426,27 @@
     const chosen = defaults();
     for (const role of roles) {
       const field = el(role);
-      field.replaceChildren(new Option(voices.length ? t('Choose voice','Kies een stem') : t('No local voice','Geen lokale stem'),''));
+      field.replaceChildren();
       for (const v of voices) {
         field.add(new Option(v.name+' ('+v.lang+')',matched(v)));
       }
-      field.value = chosen[role] ? matched(chosen[role]) : '';
-      field.disabled = !voices.length;
+      if (builtin) {
+        const name = role === 'q' ? t('Built-in interviewer','Ingebouwde interviewer') : builtinLabel;
+        field.add(new Option(name,builtin));
+      }
+      if (!field.options.length) field.add(new Option(t('No local voice','Geen lokale stem'),''));
+      const choice = chosen[role];
+      field.value = choice && choice !== builtin ? matched(choice) : builtin;
+      field.disabled = !field.value;
     }
+  }
+  function useBuiltIn() {
+    return builtin && roles.some(role => el(role).value === builtin);
+  }
+  function selectionNotice() {
+    if (!missingAnswer) return '';
+    const choice = el('a').selectedOptions[0]?.textContent || '';
+    return t('Saved voice unavailable. Using ', 'Bewaarde stem ontbreekt. Je hoort nu ')+choice+'.';
   }
   function settingsOpen(show) {
     el('settings').hidden = !show;
@@ -345,7 +456,7 @@
   function render() {
     music?.mix(active);
     const isAudio = recorded();
-    const kind = isAudio ? original : browser;
+    const kind = isAudio ? original : useBuiltIn() ? t('Built-in voice','Ingebouwde stem') : browser;
     const label = active ? t('Pause','Pauze') : started ? t('Resume','Hervat') : listen;
     if (toggle.dataset.state !== label+kind) {
       toggle.innerHTML = icon(active ? 'pause' : 'play')+'<span>'+label+'</span><span class="lp-kind">'+kind+'</span>';
@@ -360,11 +471,13 @@
     el('next').disabled = position === last || (isAudio && !ready);
     el('retry').hidden = started;
     el('voices').hidden = isAudio;
-    const policy = t('Only voices marked as local by your browser are offered. Your voice and speed choices stay on this device.',
-      'Alleen stemmen die je browser als lokaal markeert zijn beschikbaar. Je stemkeuze en snelheid blijven op dit apparaat.');
-    el('note').textContent = isAudio ? '' : (recording ? '' : noRecording+' ') + policy;
+    const policy = builtin
+      ? t('The built-in voices and local system voices read on this device. No text is sent to a speech service.',
+          'De ingebouwde stemmen en lokale systeemstemmen lezen op dit apparaat voor. Er gaat geen tekst naar een spraakdienst.')
+      : t('Choose a local voice on this device.', 'Kies een lokale stem op dit apparaat.');
+    el('note').textContent = isAudio ? '' : policy;
     el('hint').textContent = isAudio && !ready ? t('Transcript only.','Alleen transcript.') :
-      (recording ? '' : noRecording+' ') + t('Select a passage to move to it.', 'Kies een passage om erheen te gaan.');
+      t('Select a passage to move to it.', 'Kies een passage om erheen te gaan.');
     rows.forEach((row,i) => {
       row.disabled = isAudio && !ready;
       const code = isAudio && ready ? clock(lines[i].at) : String(i+1).padStart(2,'0');
@@ -400,14 +513,27 @@
     while (index < last && lines[index + 1].at <= audio.currentTime) index++;
     if (position !== index) { position = index; render(); } else updateTime();
   }
-  function cancel() {
-    token++;
-    clearTimeout(timer);
-    if (speech) {
-      speech = null;
+  let context, engine, watchdog;
+  function cancelSpeech() {
+    clearTimeout(watchdog);
+    const current = speech;
+    speech = null;
+    if (!current) return;
+    if (current.builtIn) {
+      if (current.source) {
+        current.source.onended = null;
+        current.source.stop();
+        current.source.disconnect();
+      }
+    } else {
       synth.cancel();
       if (synth.paused) synth.resume();
     }
+  }
+  function cancel() {
+    token++;
+    clearTimeout(timer);
+    cancelSpeech();
     if (audio) audio.pause();
     active = false;
   }
@@ -506,6 +632,79 @@
     }
     return result;
   }
+  // Synthesis is optional and on demand. Only the module, worker and language
+  // dictionary are requested from this site. The text stays inside the browser.
+  function beginContext() {
+    if (!context || context.state === 'closed') context = new Context();
+    return context.state === 'running' ? Promise.resolve() : context.resume();
+  }
+  function localFailure() {
+    stop(t('Could not start the built-in voice. Retry or open the transcript.',
+           'De ingebouwde stem kon niet starten. Probeer opnieuw of open het transcript.'));
+    settingsOpen(true);
+  }
+  function completed(ticket, line, parts) {
+    clearTimeout(watchdog);
+    speech = null;
+    const newBlock = ++part === parts.length;
+    if (newBlock) {
+      part = 0;
+      if (position === last) { stop(); return; }
+      position++;
+      render();
+    }
+    const turn = newBlock && (journal || (interview && line.role !== lines[position].role));
+    if (active) timer = setTimeout(() => speak(ticket),turn ? 350 : 180);
+  }
+  async function speakBuiltIn(ticket, line, parts) {
+    const job = {builtIn:true};
+    speech = job;
+    const current = () => token === ticket && speech === job;
+    if (!engine) status(t('Preparing the local voice…','Lokale stem wordt voorbereid…'));
+    watchdog = setTimeout(() => { if (current()) localFailure(); }, 20000);
+    try {
+      // Unlock playback in the original click, before a module or data request.
+      const [, api] = await Promise.all([beginContext(), engine || import(localModule)]);
+      if (!current()) return;
+      engine = api;
+      const data = await api.synthesize({text:parts[part], lang, role:line.role,
+        rate:Number(speed.value), pitch:dialogue ? 1 : 0.88});
+      if (!current()) return;
+      const buffer = await context.decodeAudioData(data);
+      if (!current()) return;
+      clearTimeout(watchdog);
+      const source = job.source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.onended = () => {
+        source.disconnect();
+        if (current()) completed(ticket,line,parts);
+      };
+      status(selectionNotice());
+      source.start();
+    } catch {
+      if (current()) localFailure();
+    }
+  }
+  function fallback(ticket) {
+    if (ticket !== token) return;
+    cancelSpeech();
+    if (!builtin) {
+      stop(choose);
+      refreshVoices();
+      settingsOpen(true);
+      return;
+    }
+    // A provider can report an installed voice but still fail on first use.
+    // Switch this reading only. Never invoke speech with an implicit voice.
+    for (const role of roles) {
+      selected[role] = builtin;
+      el(role).value = builtin;
+    }
+    missingAnswer = true;
+    render();
+    if (active) speak(ticket);
+  }
   function speak(ticket) {
     if (!active || ticket !== token) return;
     const line = lines[position];
@@ -513,33 +712,29 @@
       stop(changed); return;
     }
     const parts = line.parts ??= chunks(line.text);
+    if (builtin && selected[line.role] === builtin) {
+      speakBuiltIn(ticket,line,parts);
+      return;
+    }
     const voice = localVoices().find(v => matched(v) === selected[line.role]);
-    if (!voice) { stop(choose); refreshVoices(); settingsOpen(true); return; }
-    const utterance = new SpeechSynthesisUtterance(parts[part]);
-    speech = utterance;
-    utterance.lang = voice.lang;
-    utterance.voice = voice;
-    utterance.rate = Number(speed.value);
-    utterance.pitch = dialogue ? 1 : 0.78;
-    utterance.volume = 1;
-    const current = () => token === ticket && speech === utterance;
-    utterance.onend = () => {
-      if (!current()) return;
-      speech = null;
-      const newBlock = ++part === parts.length;
-      if (newBlock) {
-        part = 0;
-        if (position === last) { stop(); return; }
-        position++;
-        render();
-      }
-      const turn = newBlock && (journal || (interview && line.role !== lines[position].role));
-      if (active) timer = setTimeout(() => speak(ticket),turn ? 350 : 180);
-    };
-    utterance.onerror = () => {
-      if (current()) { stop(t('Voice unavailable. Try again.','Stem niet beschikbaar. Probeer opnieuw.')); settingsOpen(true); }
-    };
-    try { synth.speak(utterance); } catch { utterance.onerror(); }
+    if (!voice) return fallback(ticket);
+    try {
+      const utterance = new SpeechSynthesisUtterance(parts[part]);
+      speech = utterance;
+      utterance.lang = voice.lang;
+      utterance.voice = voice;
+      utterance.rate = Number(speed.value);
+      utterance.pitch = dialogue ? 1 : 0.78;
+      utterance.volume = 1;
+      const current = () => token === ticket && speech === utterance;
+      utterance.onstart = () => { if (current()) clearTimeout(watchdog); };
+      utterance.onend = () => { if (current()) completed(ticket,line,parts); };
+      utterance.onerror = () => { if (current()) fallback(ticket); };
+      if (builtin) watchdog = setTimeout(() => {
+        if (active && current()) fallback(ticket);
+      },5500);
+      synth.speak(utterance);
+    } catch { fallback(ticket); }
   }
   function start() {
     const check = passages();
@@ -549,28 +744,25 @@
       return;
     }
     if (recorded() && (!ready || !authorised() || audio.error)) return failed();
-    if (!recorded()) {
-      if (!voices.length) refreshVoices();
-      if (!voices.length || roles.some(role => !el(role).value)) {
-        const unavailable = t('Saved answer voice unavailable. Choose a local voice or read the transcript.',
-          'De bewaarde antwoordstem is niet beschikbaar. Kies een lokale stem of lees het transcript.');
-        stop(missingAnswer ? unavailable : voices.length ? choose : noVoice);
+    if (!recorded() && !speech) {
+      if (!started || !Object.keys(selected).length) refreshVoices();
+      if (roles.some(role => !el(role).value)) {
+        stop(noVoice);
         settingsOpen(true);
         return;
-      }
-      const available = localVoices().map(matched);
-      if (roles.some(role => !available.includes(el(role).value))) {
-        stop(choose); refreshVoices(); settingsOpen(true); return;
       }
       for (const role of roles) selected[role] = el(role).value;
     }
     active = started = true;
-    status('');
+    status(recorded() ? '' : selectionNotice());
     render();
     if (recorded()) {
       audio.playbackRate = Number(speed.value);
       const ticket = ++token;
       audio.play().catch(() => { if (token === ticket && active) { stop(badAudio); settingsOpen(true); } });
+    } else if (speech?.builtIn) {
+      const current = speech;
+      beginContext().catch(() => { if (speech === current) localFailure(); });
     } else if (speech) synth.resume();
     else speak(++token);
   }
@@ -593,7 +785,10 @@
     active = false;
     clearTimeout(timer);
     if (recorded()) audio.pause();
-    else if (speech) synth.pause();
+    else if (speech?.builtIn) {
+      if (speech.source) context.suspend().catch(() => {});
+      else cancelSpeech();
+    } else if (speech) synth.pause();
     render();
   };
   el('stop').onclick = () => stop();
@@ -615,9 +810,13 @@
     remember('voice.'+role,el(role).value);
     refreshVoices();
     if (started) jump(position);
+    else { status(''); render(); }
   };
   el('controls').setAttribute('aria-controls','listen-options');
-  el('controls').onclick = () => settingsOpen(el('settings').hidden);
+  el('controls').onclick = () => {
+    if (!started && !recorded()) refreshVoices();
+    settingsOpen(el('settings').hidden);
+  };
   el('retry').onclick = () => { stop(); initialise(); };
   function showText(show) {
     el('text').hidden = !show;
@@ -640,14 +839,17 @@
       }
     }
   });
-  if (synth) synth.addEventListener('voiceschanged',() => {
+  if (synth) synth.addEventListener?.('voiceschanged',() => {
     if (recorded()) return;
-    if (started) {
+    if (started && Object.keys(selected).length) {
       const live = localVoices().map(matched);
-      if (roles.every(role => live.includes(selected[role]))) return;
-      stop(choose); settingsOpen(true);
+      if (roles.every(role => selected[role] === builtin || live.includes(selected[role]))) return;
+      clearTimeout(timer);
+      fallback(token);
+      return;
     }
     refreshVoices();
+    render();
   });
   document.addEventListener('listen:stop',() => stop());
   document.addEventListener('input',evt => {
@@ -656,7 +858,13 @@
   document.addEventListener('click',evt => {
     if (started && evt.target.closest('.pager button, .finder .clear, .lang a, a[href*="index.html"], a[href^="#/"]')) stop();
   },true);
-  window.addEventListener('pagehide',() => { stop(); discardAudio(); });
+  window.addEventListener('pagehide',() => {
+    stop();
+    discardAudio();
+    engine?.dispose();
+    if (context && context.state !== 'closed') context.close().catch(() => {});
+    context = engine = null;
+  });
   window.addEventListener('pageshow',evt => { if (evt.persisted) initialise(); });
   settingsOpen(false);
   initialise();

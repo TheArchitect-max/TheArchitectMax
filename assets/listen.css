@@ -174,26 +174,24 @@
   bottom: max(1rem,env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
-  gap: .75rem;
-  padding: .18rem .95rem .18rem .75rem;
+  padding: .2rem .42rem;
   border: 1px solid #856d46;
   border-radius: 2rem;
   color: #efdebc;
-  background: #100d09f5;
+  background: #100d09;
   box-shadow: 0 5px 24px #0007;
   font: normal 500 .8125rem/1.3 system-ui,sans-serif;
   letter-spacing: .01em;
-  max-width: calc(100vw - 2rem);
+  width: min(24rem,calc(100vw - 2.2rem));
   box-sizing: border-box;
 }
 .tam-music [hidden] {display: none !important}
 .tam-music button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 42px;
-  flex: none;
-  gap: .45rem;
-  padding: 0 .1rem;
+  min-width: 39px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -202,10 +200,31 @@
   text-transform: none;
   cursor: pointer;
 }
-.tam-music svg {color: #c9a468}
-.tam-music button[aria-pressed=true] svg {fill: #c9a468}
+.tam-music button:hover, .tam-music button[aria-expanded=true] {color: #fff}
+.tam-music :focus-visible {outline: 2px solid #efdebc;outline-offset: -2px;border-radius: .65rem}
+.tam-music svg {color: #c9a468; flex: none}
+.tam-music button:hover svg {color: #fff}
+.tam-music .tam-music-toggle {flex: 1 1 9rem; gap: .55rem; justify-content: flex-start; text-align: left}
+.tam-music-toggle svg {background: #c9a468; border-radius: 50%; width: 30px; height: 30px; padding: 5px}
+.tam-music .tam-music-toggle svg {color: #100d09}
+.tam-music-toggle:hover svg {background: #eee5d6}
+.tam-music-toggle[aria-pressed=true] svg:first-child,
+.tam-music-toggle[aria-pressed=false] svg:nth-child(2) {display: none}
+.tam-music-toggle > span {min-width: 0}
+.tam-music-state, .tam-music-name {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tam-music-state {
+  color: #d3b479;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  margin-bottom: .12rem;
+}
 .tam-music input[type=range] {
-  margin: 0;
+  margin: 0 .35rem;
   padding: 0;
   width: 5.2rem;
   min-width: 3rem;
@@ -213,23 +232,72 @@
   accent-color: #c9a468;
   cursor: pointer;
 }
-.tam-music button:hover {color: #fff}
-.tam-music :focus-visible {outline: 2px solid #efdebc;outline-offset: 2px}
-.tam-music-notice:not(:empty) {
+.tam-music-panel, .tam-music-notice:not(:empty) {
   position: absolute;
   right: 0;
   bottom: calc(100% + .55rem);
   background: #100d09;
   border: 1px solid #856d46;
-  border-radius: .6rem;
-  padding: .6rem .8rem;
+  border-radius: 1rem;
+  padding: .35rem .65rem .6rem;
   width: 100%;
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
+  box-shadow: 0 6px 24px #0007;
 }
-.tam-music-notice:empty {display:none}
+.tam-music-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: .55rem;
+  font-size: .72rem;
+  color: #c9a468;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.tam-music-panel ol {margin: 0; padding: 0; list-style: none}
+.tam-music-panel li {margin: 0; padding: 0; border-top: 1px solid #b99b6b42}
+.tam-music-panel li button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  grid-template-columns: auto 1fr auto;
+  gap: .65rem;
+  padding: .6rem .5rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.tam-music-panel li button[aria-current=true] {background: #c9a4681c; color: #e7c384}
+.tam-music-panel li button:hover {background: #c9a46829}
+.tam-music-panel small {display: block; font-size: .74rem; margin-top: .16rem; color: #baa991}
+.tam-music-number,.tam-music-length {font-size: .74rem; color: #cfb683; font-variant-numeric: tabular-nums}
+.tam-music-notice:not(:empty) {padding: .6rem .8rem}
+.tam-music-notice:empty, .tam-music-panel:not([hidden]) + .tam-music-notice {display: none}
 .tam-has-music footer {padding-bottom: calc(5.25rem + env(safe-area-inset-bottom))}
 html:has(.tam-music) {scroll-padding-bottom: 5rem}
-@media (max-width: 600px) {
-  .tam-music {right: max(.65rem,env(safe-area-inset-right));bottom: max(.55rem,env(safe-area-inset-bottom))}
+@media (max-width: 440px) {
+  .tam-music {
+    right: max(.65rem,env(safe-area-inset-right));
+    bottom: max(.55rem,env(safe-area-inset-bottom));
+    width: calc(100vw - 1.3rem);
+    padding-inline: .24rem;
+  }
+  .tam-music button {min-width: 34px}
+  .tam-music .tam-music-toggle {gap: .35rem}
+  .tam-music input[type=range] {width: 18vw; margin-inline: .1rem}
+  .tam-music-name {font-size: .76rem}
+  .tam-music-state {letter-spacing: 0}
+}
+@media (max-width: 339px) {
+  .tam-music-name {font-size: .71rem;letter-spacing: -.02em}
+  .tam-music input[type=range] {width: 15vw}
+}
+@media (max-height: 390px) {
+  .tam-music-panel {padding-block: 0 .25rem}
+  .tam-music-heading {position: sticky;top: 0;background: #100d09}
+  .tam-music-panel li button {padding-block: .35rem;scroll-margin-block-start: 44px}
 }
 @media print {.tam-music {display:none}}
