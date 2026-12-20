@@ -9,9 +9,9 @@
     const remote = key => dock.querySelector('.tam-music-' + key);
     const playlist = [...dock.querySelectorAll('ol li button')];
     const links = [...section.querySelectorAll('.mc-track')];
-    const player = remote('toggle'), volume = remote('volume'), night = remote('night');
-    if (!player || !night || !volume || !playlist.length || playlist.length !== links.length) return;
-    const deck = get('.mc-deck'), primary = get('.mc-main'), nightAction = get('.mc-switch');
+    const player = remote('toggle'), volume = remote('volume');
+    if (!player || !volume || !playlist.length || playlist.length !== links.length) return;
+    const deck = get('.mc-deck'), primary = get('.mc-main');
     const progress = get('.mc-seek'), level = get('.mc-volume');
     const [play, pause] = [...get('.mc-words').children].map(node => node.textContent);
     const isCurrent = node => node.getAttribute('aria-current') === 'true';
@@ -56,7 +56,6 @@
       const index = playlist.findIndex(isCurrent);
       if (index < 0) return;
       const on = pressed(player);
-      const moon = pressed(night);
       const current = rows[index];
       const title = current.querySelector('.mc-piece').textContent;
       if (selected !== index) {
@@ -74,15 +73,12 @@
         row.setAttribute('aria-label', [playing ? pause : play, row.querySelector('.mc-piece').textContent,
           row.querySelector('small').textContent, row.querySelector('.mc-length').textContent].join(' · '));
       }
-      nightAction.firstElementChild.hidden = moon;
-      nightAction.lastElementChild.hidden = !moon;
       syncLevel();
       clock();
     }
     get('.mc-back').addEventListener('click', () => remote('prev').click());
     get('.mc-forward').addEventListener('click', () => remote('next').click());
     primary.addEventListener('click', () => player.click());
-    nightAction.addEventListener('click', () => activate(night, nightAction));
     progress.addEventListener('input', () => {
       const track = audio();
       if (track && !progress.disabled) track.currentTime = Math.min(track.duration, Number(progress.value));
