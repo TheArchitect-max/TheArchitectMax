@@ -45,10 +45,14 @@
    for(let n=walker.nextNode();n;n=walker.nextNode()){
       if(!n.parentElement.closest('script,style,svg,.lang,[translate=no],code,pre,textarea,#bitcoin-address,figcaption cite,.sources a[rel],.volume h3')&&n.data.trim())queue.push(n);
    }
-   for(const node of queue)node.data=get(node.data);
-   for(const attr of ['alt','aria-label','placeholder','title','data-one','data-unit']){
+   for(const node of queue){
+      if(node.parentElement.classList.contains('issue') && /^Journal [0-9]{1,3}$/.test(node.data)){
+        node.data=get('Journal')+node.data.slice(7);
+      }else node.data=get(node.data);
+   }
+   for(const attr of ['alt','aria-label','placeholder','title','data-one','data-unit','data-heading']){
       for(const node of document.querySelectorAll('['+attr+']')){
-        if(!node.closest('.lang,[translate=no]'))node.setAttribute(attr,get(node.getAttribute(attr)));
+        if(node===nav||!node.closest('.lang,[translate=no]'))node.setAttribute(attr,get(node.getAttribute(attr)));
       }
    }
    document.title=get(document.title);
@@ -90,9 +94,15 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261220-literary-r3',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261220-browser-r4',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle)]).then(data=>start(data.flat())).catch(()=>{
-    const msg=document.createElement('div');msg.className='edition-message wrap';msg.textContent='Translation unavailable. Showing the English original.';
+    const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
+    msg.textContent=({
+      de:'Die Übersetzung ist nicht verfügbar. Sie sehen das englische Original.',
+      fr:'La traduction est indisponible. L’original anglais est affiché.',
+      es:'La traducción no está disponible. Se muestra el original en inglés.',
+      it:'La traduzione non è disponibile. È visualizzato l’originale inglese.'
+    })[opt];
     document.querySelector('main').prepend(msg);
  }).then(picker);
 })();
@@ -140,6 +150,17 @@
  $$('.browse').forEach(box=>{
     const bar=$('.finder',box), field=$('input',bar), menu=$('select',bar), pages=$('.pager',box);
     const all=$$('[data-entry]',box).map(node=>({node,label:norm(node.textContent)}));
+    // Project links identify exact records. Match case studies by their linked projects.
+    const reviews=!!box.querySelector('.review-list'), studies=!!box.querySelector('.combo-list');
+    const byProject=new Map();
+    if(reviews||studies)for(const item of all){
+      const ids=reviews?[item.node.id.replace(/^record-/,'')]:
+        $$('a[href]',item.node).map(a=>new URL(a.href).pathname.match(/\/collection\/([a-z0-9-]+)\/index[.]html$/)?.[1]).filter(Boolean);
+      for(const id of ids){
+        if(!byProject.has(id))byProject.set(id,new Set());
+        byProject.get(id).add(item);
+      }
+    }
     const max=Number(box.dataset.limit);
     let num=Number.parseInt(initial.get('page'),10)||1;
     if(field)field.value=(initial.get('q')||'').slice(0,160);
@@ -150,8 +171,9 @@
     }
     function show(move=false){
       const terms=norm(field?.value||'').split(/\s+/), group=menu?.value;
-      const issueQuery=box.querySelector('.essays') && /^(?:journal\s+)?[0-9]{1,3}$/.test(terms.join(' '));
-      const matches=all.filter(x=>(!group||x.node.dataset.group===group)&&(issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>x.label.includes(w))));
+      const issueQuery=box.querySelector('.essays') && /^(?:(?:journal|diario)\s+)?[0-9]{1,3}$/.test(terms.join(' '));
+      const exact=terms.length===1 && ((reviews&&location.hash==='#records')||(studies&&location.hash==='#study-links')) && byProject.get(terms[0]);
+      const matches=all.filter(x=>(!group||x.node.dataset.group===group)&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>x.label.includes(w))));
       const n=matches.length,total=Math.ceil(n/max);
       if(!move && box.classList.contains('library') && /^#book-\d{3}$/.test(location.hash)){
         const index=matches.findIndex(x=>x.node.id===location.hash.slice(1));
@@ -189,7 +211,7 @@
       if(group)params.set('group',group);
       if(num>1)params.set('page',num);
       const query=params.size?'?'+params:'';
-      for(const [a,base] of links)a.setAttribute('href',base+query);
+      for(const [a,base] of links)a.setAttribute('href',base+query+location.hash);
       if(window.editionState)window.editionState(query);
       else if(location.protocol!=='file:'){
         try{history.replaceState(null,'',location.pathname+query+(window.readingCode?(query?'&':'?')+'lang='+window.readingCode:'')+location.hash);}catch{}
@@ -311,7 +333,8 @@
     };
     make('assurance/portfolio-evaluation',t('Portfolio evaluation','Portfoliobeoordeling'),'records');
     make('assurance/source-review',t('Project source review','Bronstatus per project'),'records');
-    make('applications/connections',t('Search related combinations','Zoek verwante combinaties'),'study-links');
+    const compared='ada alina allegra amelia aria ariadne artemis astrid ava beatrice cadence calliope celeste celine clara clio cora cressida diana dorothy elara eleanor elena elise emmy euterpe eva fauna freya grace harmonia helena hestia hypatia ingrid iona iris isadora jocelyn julia justine keira kira lena livia lucia luna melody mercia mia mila mira mnemosyne nadia noa noelle nora nova octavia ophelia pallas petra rhea sasha scheherazade shannon skye sophia sophie stella talia thalia thea ursula valeria verena verity vespera vesta victoria viola violet vivian vivienne'.split(' ');
+    if(compared.includes(name))make('applications/connections',t('Search related combinations','Zoek verwante combinaties'),'study-links');
     make('contact/dossier',t('Review material','Stukken ter beoordeling'),'');
   }
   const query = new URLSearchParams(location.search);
@@ -326,15 +349,19 @@
         t('. Which evidence is available for the proposed first test? My intended use is ', ' beoordelen. Welke onderbouwing is beschikbaar voor de voorgestelde eerste proef? Ik denk aan ');
     }
   }
-  if (one('.study-list,.combo-list,.review-list,.identity-list,.continuity-items,.audience')) {
-    const keep = () => {
-      for (const a of document.querySelectorAll('.lang a')) a.hash = location.hash;
-    };
-    keep();
-    one('.browse')?.addEventListener('change',keep);
-    one('.browse')?.addEventListener('input',keep);
-    window.addEventListener('hashchange',keep);
-  }
+  // All paired page anchors have identical IDs. Preserve the current fragment on language changes.
+  const keep = () => {
+    for(const a of document.querySelectorAll('.lang a')){
+      a.hash=location.hash;
+      if(subject&&query.has('project')) {
+        const destination=new URL(a.href);
+        destination.searchParams.set('project',query.get('project'));
+        a.href=destination.href;
+      }
+    }
+  };
+  keep();
+  window.addEventListener('hashchange',keep);
   const address = one('#bitcoin-address'), copy = one('#copy-address'), status = one('#copy-status');
   if (address && copy && status) {
     copy.addEventListener('click',async () => {
