@@ -35,6 +35,27 @@
    }
  }
  if(extra&&original!=='en'){location.replace(to(opt));return}
+ // Update shared navigation without changing the archived publication dates of the essays.
+ const homeLink=document.querySelector('header .brand');
+ if(homeLink){
+   const books=new URL('ebooks/index.html',homeLink.href);
+   const music=new URL('music/index.html',homeLink.href);
+   const here=url.pathname.replace(/\/$/,'/index.html')===music.pathname;
+   for(const area of document.querySelectorAll('nav.major,.directory,.footline nav')){
+     const links=Array.from(area.querySelectorAll('a[href]'));
+     const ref=links.find(a=>a.href===books.href);
+     if(!ref||links.some(a=>a.href===music.href))continue;
+     const link=ref.cloneNode(true);
+     link.href=music.href;
+     link.firstChild.textContent=original==='nl'?'Muziek':'Music';
+     if(here)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+     ref.after(link);
+   }
+   const edition=document.querySelector('footer .end span:nth-child(2)');
+   if(edition&&edition.textContent.toLowerCase()==='19 december 2026'){
+     edition.textContent=original==='nl'?'20 december 2026':'20 December 2026';
+   }
+ }
  const clean=s=>s.replace(/\s+/gu,' ').trim();
  const start=(pairs)=>{
    const table=new Map(pairs);
@@ -94,7 +115,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261220-browser-r4',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261220-music-r5',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle)]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
