@@ -314,3 +314,24 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
 @media print {.tam-music {display:none}}
 
 .tam-music-heading { flex-wrap:wrap; padding-bottom:.2rem }
+
+/* Reserve a dedicated strip for playback, without covering text, controls or keyboard focus. */
+@media screen{
+ html:has(body.tam-has-music){height:100%;overflow:hidden}
+ body.tam-has-music{height:calc(100vh - 60px);height:calc(100dvh - 60px - env(safe-area-inset-bottom));overflow-y:auto;scroll-padding-block:1.2rem;overscroll-behavior-y:contain;scrollbar-color:#826941 #100d09}
+ body.tam-has-music:has(dialog[open]){overflow:hidden}
+ .tam-has-music footer{padding-bottom:2rem}
+ .tam-music{bottom:env(safe-area-inset-bottom);right:0;width:100%;height:60px;justify-content:center;border-radius:0;border:0;border-top:1px solid #55432a;box-shadow:none;background:#0d0a07;padding-inline:8px;gap:8px}
+ .tam-music .tam-music-toggle{flex:0 1 173px;min-width:0}
+ .tam-music-panel,.tam-music-notice:not(:empty){width:min(27rem,calc(100vw - 1.5rem));right:50%;transform:translateX(50%)}
+ .tam-music .tam-music-toggle[aria-pressed=false]~.tam-music-volume{display:none}
+ .tam-music .tam-music-toggle[aria-pressed=false]{flex-basis:158px}
+ .tam-music-heading{gap:.3rem}
+}
+@media screen and (max-width:440px){
+ .tam-music{gap:0;padding-inline:4px}
+ .tam-music .tam-music-toggle{flex:1 1 136px;margin-right:2px}
+ .tam-music .tam-music-toggle[aria-pressed=false]{flex:0 1 158px}
+ .tam-music .tam-music-toggle>span{min-width:0}
+ .tam-music button{min-width:36px}
+}

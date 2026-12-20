@@ -128,7 +128,9 @@
       items.forEach((entry,i) => entry.setAttribute('aria-current',String(i===index)));
       notice.textContent = message;
     }
+    document.addEventListener('scene-audio',()=>{pause();save('enabled','off');document.dispatchEvent(new Event('listen:stop'));});
     function mix(speaking) {
+      if(speaking && !reading && running()){pause();save('enabled','off');}
       reading = speaking;
       if (track) {
         const volume = reading ? Math.min(level,0.04375,Math.max(0.015,level*0.3125)) : level;
@@ -161,6 +163,7 @@
       box.appendChild(track);
     }
     async function play() {
+      if(reading)document.dispatchEvent(new Event('listen:stop'));
       const current = ++request;
       trying = true;
       try {
