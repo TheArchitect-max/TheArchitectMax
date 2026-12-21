@@ -653,3 +653,15 @@ html[data-reading] .bar .allmenu summary span{display:none}
  .ex-factsheet.intro.short{padding-block:3mm}.ex-factsheet.intro h1{font-size:22pt;margin:2mm 0}.ex-factsheet.intro .identity,.ex-factsheet.intro .lead{margin:2mm 0;font-size:11pt}
  .ex-note+.facts{margin-top:3mm}.ex-note+.facts dt,.ex-note+.facts dd{font-size:10pt;padding:2.5mm 1mm}.ex-display.intro{display:block}.ex-scene{margin-top:4mm;break-inside:avoid}
 }
+
+/* Links to the public contact profile. */
+.x-intro{margin-top:1.15rem}
+.x-intro .x-profile{font:400 1.32rem/1.35 var(--serif)}
+.x-profile{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;overflow-wrap:anywhere;min-height:44px}
+.x-profile .icon{flex-shrink:0;width:1em}
+.x-next{border-top:1px solid var(--rule);padding-top:.75rem}
+.x-next .ex-meta{display:block}
+.compose .x-next .more{margin:0}
+.ex-contact .x-profile{margin-inline-start:auto;font:500 .94rem/1.5 system-ui,sans-serif}
+@media(max-width:850px){.ex-contact .x-profile{margin-inline-start:0}.ex-contact .ex-meta{flex-basis:100%}}
+@media print{.x-next{display:none}.x-intro .x-profile{color:#111}}

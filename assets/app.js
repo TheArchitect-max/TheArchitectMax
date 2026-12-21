@@ -115,7 +115,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition=20261220-reading-r9',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='more'?'20261221-contact':'20261220-reading-r9'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle)]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -322,7 +322,11 @@
       a.href=proof.href;a.textContent=t.result;
     });
     const contact=el('div','ex-contact');
-    contact.append(link('contact/index.html?project='+id+'#enquiry',t.ask+' '+record.name),el('span','ex-meta',t.local));
+    const profile=el('a','x-profile ex-link','X · @TheArchitectMax');
+    profile.href='https://x.com/TheArchitectMax';
+    profile.target='_blank';profile.rel='noopener noreferrer';profile.referrerPolicy='no-referrer';
+    const arrow=el('span','','↗');arrow.setAttribute('aria-hidden','true');profile.append(arrow);
+    contact.append(link('contact/index.html?project='+id+'#enquiry',t.ask+' '+record.name),el('span','ex-meta',t.local),profile);
     const ref=q('.reviewline',main);if(ref)ref.before(contact);else q('.sheet',main)?.append(contact);
   }
   if(['#evidence','#scene','#enquiry'].includes(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
