@@ -100,10 +100,10 @@
  const path=canon.pathname.split('/en/').pop().split('/');
  let bundle='more';
  if(path[0]==='journal'&&path.length>2)bundle='essay'+path[1][0];
- else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
+ else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r16',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r17',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -126,7 +126,7 @@
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=2612r16',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2612r17',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -267,16 +267,27 @@
       box.append(links);
       for(const o of sels[1-i].options)o.disabled=o.value===id;
     }
-    for(const [i,id] of ['billie','luz'].entries()){
+    const first=query.get('left'), second=query.get('right');
+    const chosen=first!==second&&Object.hasOwn(works,first)&&Object.hasOwn(works,second)?[first,second]:['billie','luz'];
+    for(const [i,id] of chosen.entries()){
       const wrap=el('div','duet-col'), lab=el('label','eyebrow',i?t.brief_sideB:t.brief_sideA);
       const sel=el('select'), card=el('div','brief-card');
       sel.id='pick-'+i;lab.htmlFor=sel.id;card.setAttribute('aria-live','polite');
       for(const s of sorted)sel.add(new Option(works[s].name+' — '+works[s].title,s,false,s===id));
-      sel.addEventListener('change',()=>draw(i));
+      sel.addEventListener('change',()=>{
+        draw(i);
+        const here=new URL(location.href);
+        here.searchParams.set('left',sels[0].value);
+        here.searchParams.set('right',sels[1].value);
+        here.hash='compare';
+        if(here.protocol==='https:'||here.protocol==='http:'){
+          try{history.replaceState(history.state,'',here)}catch{}
+        }
+      });
       sels.push(sel);cards.push(card);wrap.append(lab,sel,card);grid.append(wrap);
     }
     section.append(el('h2','',t.brief_compare),el('p','',t.brief_compare_intro),grid);
-    q('#projects').after(section);draw(0);draw(1);
+    if(q('#compare'))q('#compare').replaceWith(section);else q('#projects').after(section);draw(0);draw(1);
     if(location.hash==='#compare')requestAnimationFrame(()=>section.scrollIntoView());
     return;
   }
