@@ -833,3 +833,13 @@ body .inline-player .tam-music-panel,body .inline-player .tam-music-notice:not(:
 .reading.dialogue .key-points li::marker{color:var(--gold,#bd9a65)}
 .reading.dialogue .legacy-talk{margin-block:2rem}
 .intro .date .revision{display:block;margin-block-start:.32rem}
+
+/* Reading a long project interview */
+.talk-index,.talk-exit{display:flex;flex-wrap:wrap;column-gap:1.55rem;row-gap:.2rem;margin:1.6rem 0}
+.talk-index strong{flex-basis:100%;font-size:.84rem;letter-spacing:.07em;color:var(--gold);font-weight:500}
+.talk-index a,.talk-exit a,.project-pair{display:inline-flex;align-items:center;min-height:44px;padding:.42rem 0;color:var(--gold);line-height:1.4;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:var(--rule)}
+.talk-index a:hover,.talk-exit a:hover,.project-pair:hover{text-decoration-color:currentColor}
+.dialogue .chapter{margin:2.6rem 0 .4rem;padding:1.1rem 0;border-block:1px solid var(--rule);font:500 .9rem/1.5 var(--sans,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+.dialogue .chapter,.dialogue #questions,.dialogue .turn{scroll-margin-block-start:7.5rem}
+.dialogue .project-pair{margin:.75rem 0 0;white-space:normal}
+@media print{.talk-index,.talk-exit,.project-pair{display:none}.dialogue .chapter{break-after:avoid}}
