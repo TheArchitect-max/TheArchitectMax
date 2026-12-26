@@ -49,7 +49,7 @@ function unpack(bytes) {
   return output;
 }
 async function dictionary(code) {
-  const response = await asset(code+'.bin?v='+(code==='nl'?'d3eccb3c3b':'a192e866a2'));
+  const response = await asset(code+'.bin?v='+(code==='nl'?'22f213b44e':'ecd160e529'));
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
 }
 async function openVoice(code) {
