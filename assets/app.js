@@ -103,7 +103,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r17',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r18',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -126,7 +126,7 @@
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=2612r17',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2612r18',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -146,17 +146,11 @@
   }
   function note(id,record){
     const n=el('section','ex-note');n.id='evidence';
-    const title=el('h2','ex-title',t.scope);
-    const category=el('div','ex-sub',id==='elise'?t.failed:id==='elara'?t.replay:t.review);
-    const status=el('p','ex-stamp',stamp(record));
-    const conclusion=say(el('p','ex-observation',record.limit));
-    const links=el('div','ex-links');
+    const left=el('div','ex-basis'),links=el('div','ex-links');
     links.append(link('assurance/portfolio-evaluation/index.html?q='+id+'#records',t.record),link('assurance/source-review/index.html?q='+id+'#records',t.source),link('assurance/evidence/index.html',t.explain));
+    left.append(el('h2','ex-title',t.scope),say(el('p','ex-observation',record.limit)),links);
     const question=el('div','ex-question');
-    question.append(el('h3','ex-title',t.test),el('p','ex-meta',t.basis),say(el('p','ex-observation',record.scene[6])));
-    const left=el('div','ex-basis');
-    left.append(category,title,conclusion,status,links);
-    question.append(el('p','ex-meta',t.brief_editor+' · '+t.today));
+    question.append(el('h3','ex-title',t.brief_pilot),say(el('p','ex-observation',record.scene[6])),el('p','ex-meta',t.brief_metric+' · '+record.metric));
     n.append(left,question);
     return n;
   }
@@ -246,21 +240,15 @@
   }
   const main=q('main'),foot=q('footer .end span:nth-child(2)');
   if(foot)foot.textContent=t.today;
-  const stamp=rec=>['later','study','concept','book','live','tested'].includes(rec.stage)
-    ?t[rec.stage]+' · '+t.brief_editor+' · '+t.today
-    :t.brief_record+' · '+t.date+' · '+t[rec.stage];
   if(path===''){
     const section=el('section','duet');section.id='compare';
     const grid=el('div','duet-grid'), sels=[], cards=[];
     const sorted=Object.keys(works).sort((a,b)=>works[a].name.localeCompare(works[b].name,code));
-    const jump=link('index.html#compare',t.brief_compareLink,'ex-link');
-    jump.href='#compare';
-    q('#projects p').after(jump);
     function draw(i){
       const id=sels[i].value, v=works[id], box=cards[i];
       const links=el('div','ex-links');
       links.append(link(route(id,''),t.brief_go),link(route(id,'factsheet')+'#evidence',t.brief_evidence));
-      box.replaceChildren(el('h3','',v.title),el('p','ex-stamp',stamp(v)));
+      box.replaceChildren(el('h3','',v.title));
       for(const [k,value] of [['target',v.audience],['basis',v.limit],['pilot',v.scene[6]],['metric',v.metric]]){
         box.append(el('h4','eyebrow',t['brief_'+k]),el('p','',value));
       }
@@ -306,7 +294,7 @@
       const id=new URL(item.href).pathname.split('/collection/')[1]?.split('/')[0];
       if(!Object.hasOwn(works,id))return;
       const rec=works[id],kind=rec.scene[0];item.dataset.exKind=kind;item.dataset.exTest=String(['elise','elara','ivy','sasha','amara','chryseis','aria','fides','billie','luz','paloma'].includes(id));
-      q('.qtext',item)?.append(el('small','ex-row',t[kind]+(item.dataset.exTest==='true'?' · '+t.scope:'')));
+      q('.qtext',item)?.append(el('small','ex-row',t[kind]));
     });
   }else if(target&&Object.hasOwn(works,target[2])){
     const id=target[2],record=works[id],type=target[1]==='interviews'?'talk':(target[3]||'profile');
@@ -316,7 +304,7 @@
     const show=link(route(id,'display')+'#scene',t.show);
     const proof=link(route(id,'factsheet')+'#evidence',t.result);
     if(type==='profile'){
-      txt.append(el('p','ex-stamp',stamp(record)));
+      
       tags.append(show,proof);txt.append(tags);
     }else{
       const cover=q('figure.painting',intro);
@@ -456,7 +444,7 @@
       num=Math.min(Math.max(1,total),Math.max(1,num));
       const first=(num-1)*max;
       const shown=new Set(matches.slice(first,first+max));
-      all.forEach(x=>x.node.hidden=!shown.has(x));
+      all.forEach(x=>{const hide=!shown.has(x);if(x.node.hidden!==hide)x.node.hidden=hide;});
       $('.empty',box).hidden=n>0;
       $('.results',box).textContent=(n>max?(first+1)+'–'+Math.min(n,first+max)+t(' of ',' van '):'')+n+' '+(n===1?box.dataset.one:box.dataset.unit);
       pages.replaceChildren();
@@ -586,8 +574,8 @@
       a.textContent=label;
       guide.appendChild(a);
     };
-    if(!one('.ex-note'))make('assurance/portfolio-evaluation',t('Portfolio evaluation','Portfoliobeoordeling'),'records');
-    if(!one('.ex-note'))make('assurance/source-review',t('Project source review','Bronstatus per project'),'records');
+    if(!one('.ex-note'))make('assurance/portfolio-evaluation',t('Project benefits','Projectvoordelen'),'records');
+    if(!one('.ex-note'))make('assurance/source-review',t('Use cases','Toepassingen'),'records');
     const compared='ada alina allegra amelia aria ariadne artemis astrid ava beatrice cadence calliope celeste celine clara clio cora cressida diana dorothy elara eleanor elena elise emmy euterpe eva fauna freya grace harmonia helena hestia hypatia ingrid iona iris isadora jocelyn julia justine keira kira lena livia lucia luna melody mercia mia mila mira mnemosyne nadia noa noelle nora nova octavia ophelia pallas petra rhea sasha scheherazade shannon skye sophia sophie stella talia thalia thea ursula valeria verena verity vespera vesta victoria viola violet vivian vivienne'.split(' ');
     if(compared.includes(name))make('applications/connections',t('Search related combinations','Zoek verwante combinaties'),'study-links');
     make('contact/dossier',t('Review material','Stukken ter beoordeling'),'');
@@ -637,3 +625,63 @@
  if(current&&/^#[a-zA-Z0-9-]+$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
 })();
 };if(window.readingReady)window.readingReady.then(run);else run();})();
+
+/* Directory controls keep native links and disclosure elements available without scripting. */
+(() => {
+ const menu=document.querySelector('header .allmenu');
+ menu?.addEventListener('click',ev=>{
+   if(ev.target.closest('a')){menu.open=false;}
+ });
+ function setup(){
+   const input=document.querySelector('#tree-query');if(!input)return;
+   const clear=document.querySelector('#tree-clear'),summary=document.querySelector('.tree-count');
+   const norm=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[-–'’_]/gu,' ').trim();
+   const select=(e,sel)=>Array.from(e.querySelectorAll(sel));
+   function entry(node,parent=''){
+     const key=parent+' '+norm(node.querySelector(':scope>summary span').textContent);
+     const items=node.classList.contains('sector')?select(node,'.subfield').map(n=>entry(n,key)):select(node,'.leaf').map(a=>({node:a,key:key+' '+norm(a.firstElementChild.textContent+' '+a.lastElementChild.textContent)}));
+     return {node,items,b:node.querySelector(':scope>summary b')};
+   }
+   const tree=select(document,'.sector').map(n=>entry(n));
+   function visit(branch,words){
+     const n=branch.node;
+     const count=branch.items?branch.items.reduce((c,sub)=>c+visit(sub,words),0):Number(words.every(w=>branch.key.includes(w)));
+     n.hidden=!count;
+     if(branch.items){
+       if(n.open!==Boolean(words.length&&count))n.open=Boolean(words.length&&count);
+       if(branch.b.textContent!==String(count))branch.b.textContent=count;
+     }
+     return count;
+   }
+   function search(){
+     const words=norm(input.value).split(/\s+/).filter(Boolean);
+     const count=tree.reduce((n,branch)=>n+visit(branch,words),0);
+     summary.hidden=!words.length;summary.querySelector('b').textContent=count;
+     summary.lastElementChild.hidden=count>0;
+     clear.disabled=!input.value;
+   }
+   input.addEventListener('input',search);
+   clear.addEventListener('click',()=>{input.value='';search();input.focus()});
+   input.addEventListener('keydown',e=>{if(e.key==='Escape'){clear.click();e.preventDefault()}});
+   function reveal(){
+     const target=document.getElementById(location.hash.slice(1));
+     if(!target||!target.matches('.sector,.subfield'))return;
+     target.closest('.sector').open=true;target.open=true;
+     requestAnimationFrame(()=>target.scrollIntoView());
+   }
+   search();reveal();window.addEventListener('hashchange',reveal);
+ }
+ if(window.readingReady)window.readingReady.then(setup);else setup();
+})();
+/* A fragment targeting a sticky header otherwise remains at the current offset. */
+document.querySelectorAll('a[href="#top"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+    event.preventDefault();
+    if(location.hash&&/^https?:$/.test(location.protocol)){
+      try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+    }
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+    document.querySelector('header .brand')?.focus({preventScroll:true});
+  });
+});
