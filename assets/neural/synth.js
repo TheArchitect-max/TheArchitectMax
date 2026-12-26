@@ -11,7 +11,7 @@ export function dispose() {
 
 export function synthesize({text, lang, rate, role, variant = 'base'}) {
   if (!thread) {
-    const current = thread = new Worker(new URL('./worker.js?v=be94c2bc3f',import.meta.url), {type:'module'});
+    const current = thread = new Worker(new URL('./worker.js?v=d81cb1e6bb',import.meta.url), {type:'module'});
     current.onmessage = ({data}) => {
       const job = pending.get(data.id);
       if (!job || thread !== current) return;
