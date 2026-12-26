@@ -33,8 +33,9 @@ header{position:relative;z-index:5;background:var(--ink);border-bottom:1px solid
 .bar,.brand,.major,.tools,.lang,.bar summary,.searchbtn,.footline,.end,.actions,.more,.primary,.panelink,.sectionhead,.after,.trail,.tabs,.pager{display:flex;align-items:center}
 .bar{min-height:84px;gap:clamp(20px,4vw,85px);justify-content:space-between}
 .brand{font:400 clamp(1.35rem,1.9vw,1.78rem)/1 var(--serif);white-space:nowrap;letter-spacing:-.04em;color:var(--ivory);gap:13px;text-decoration:none}
-.monogram{width:47px;aspect-ratio:1.17;position:relative;overflow:hidden;mix-blend-mode:screen;flex-shrink:0}
-.monogram img{position:absolute;width:420%;max-width:none;top:-17%;left:-160%;height:auto}
+/* The transparent 1024 px master has its visible centre at 44.3% of the canvas height. */
+.monogram{display:block;width:52px;aspect-ratio:1.17;position:relative;flex-shrink:0;overflow:hidden}
+.monogram img{position:absolute;width:119%;height:auto;max-width:none;top:50%;left:50%;transform:translate(-50%,-44.3%)}
 .major{gap:clamp(20px,2.7vw,44px)}
 .major,.tools{font-size:.875rem;line-height:1.35}
 .major>a,.bar summary,.searchbtn,.lang a{color:var(--ivory);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -280,7 +281,7 @@ sup{font:500 .68em/1 system-ui}
 @media print{
 :root{color-scheme:light;--ivory:#15110c;--mute:#30291f;--dim:#3a3127;--gold:#644d22;--accent:#5d431b;--panel:white;--rule:#bbb;--ink:white}
 body{background:#fff;font-size:11pt}header,footer,.listen,.tabs,.zoom,.after,.trail,.guide,.contents,.pager,.finder,.signature,.skip,dialog,.more{display:none!important}
-.sheet:before{content:"TheArchitectMax";display:block;font:15pt Georgia,serif;padding-bottom:5mm;border-bottom:1px solid #756555}
+
 .wrap{width:100%}.intro.short,.intro{grid-template-columns:1.2fr 1fr;gap:6mm;padding:9mm 0 5mm}.intro h1,.intro.short h1{font-size:28pt}.intro .identity{font-size:13pt}.intro .lead,.intro.short .lead{font:11pt/1.5 system-ui}.intro .painting img{max-height:60mm}
 .painting figcaption,.painting figcaption small{font-size:8pt}
 .facts{display:grid;grid-template-columns:1fr 3fr;margin:5mm auto}.facts dd,.facts dt{font-size:11pt;line-height:1.5;padding:4mm 1mm;border-bottom:1px solid #bbb}.two{display:block}
@@ -548,7 +549,7 @@ html[data-reading] .bar .allmenu summary span{display:none}
 @media(max-width:950px){.volumes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.volumes{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1rem}.volume h3{font-size:1.17rem}.volume small{font-size:.62rem}.shelf-notes li{font-size:1.1rem}.library .finder{grid-template-columns:minmax(0,1fr)}.shelves .intro .actions{gap:1rem}.shelves .introtext{max-width:100%}}
 @media(max-width:510px){.bar .tools,html[data-reading] .bar .tools{gap:9px}.lang{gap:7px}.langpick{min-width:21px}.bar .brand{gap:6px}.langpick b{display:none}}
-@media(max-width:380px){.bar .monogram{display:none}.bar .brand{font-size:1.02rem}.bar .tools,html[data-reading] .bar .tools{gap:6px}.bar .lang{gap:5px}}
+@media(max-width:380px){.bar .brand{font-size:1.02rem}.bar .tools,html[data-reading] .bar .tools{gap:6px}.bar .lang{gap:5px}}
 
 .manifesto{scroll-margin-top:2rem;display:flow-root;margin:0 0 2.3rem;padding:1.55rem 0 1.15rem;border-block:1px solid var(--rule)}
 .manifesto .kicker{color:var(--gold);margin-bottom:1.1rem}
@@ -794,3 +795,16 @@ body .inline-player .tam-music-panel,body .inline-player .tam-music-notice:not(:
 .projectsearch,.projectsearch input{width:100%;min-width:0}
 @media(max-width:830px){.jump{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.jump .fields{grid-template-columns:minmax(0,1fr)}}
+
+@media print{
+ html body header#top{display:block!important;background:none;border-bottom:1px solid #756555}
+ header#top .bar{min-height:0;padding:0 0 3mm;margin-bottom:3mm}
+ header#top .major,header#top .tools,header#top .bar .major{display:none!important}
+ header#top .brand{color:#15110c;font-size:15pt;gap:3mm;text-decoration:none}
+ header#top .bar .monogram{display:block;width:11mm}
+}
+@media screen and (max-width:350px){
+ html .bar .brand{font-size:.96rem;gap:4px}
+ html .bar .monogram{width:27px}
+ html .bar .tools{gap:5px}
+}
