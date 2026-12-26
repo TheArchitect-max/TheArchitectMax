@@ -808,3 +808,28 @@ body .inline-player .tam-music-panel,body .inline-player .tam-music-notice:not(:
  html .bar .monogram{width:27px}
  html .bar .tools{gap:5px}
 }
+
+.brief,.duet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.6rem,5vw,5rem);row-gap:1.55rem}
+.brief,.duet{border-block:1px solid #c9a46859;padding:clamp(1.25rem,3vw,2.4rem);background:linear-gradient(120deg,#c9a4680b,transparent 65%),#0e0d0b;margin:2.25rem 0 3rem;overflow-wrap:anywhere;scroll-margin-top:6rem}
+.brief p,.duet p{font-size:clamp(1.04rem,1.3vw,1.18rem);line-height:1.6;color:#eee5d6;max-width:70ch;margin:0}
+.brief .eyebrow,.duet .eyebrow{display:block;color:#dabb84;font-size:.81rem;line-height:1.5;letter-spacing:.085em;margin:0 0 .45rem}
+.duet h2{font-size:clamp(1.8rem,3.8vw,3rem);margin:0 0 .65rem}
+.duet-grid{margin-top:2rem}
+.duet-col{min-width:0}
+.duet select{display:block;max-width:100%;width:100%;border:1px solid #c9a46891;border-radius:3px;background-color:#100f0d;color:#f7f5ee;padding:.8rem .55rem;font:inherit;font-size:1.05rem;text-overflow:ellipsis}
+.duet select:focus-visible{outline:2px solid #dabb84;outline-offset:3px}
+.duet h3{margin:1.25rem 0 .5rem;font-size:clamp(1.45rem,2.2vw,2.1rem);line-height:1.15}
+.duet h4.eyebrow{margin-top:1.2rem}
+.duet .ex-stamp{color:#dabb84;font-size:.92rem}
+.duet .ex-links{margin-top:1.5rem}
+#projects p + .ex-link{display:inline-block;margin-top:1rem}
+@media(max-width:720px){.brief,.duet-grid{grid-template-columns:minmax(0,1fr)}.duet-col+.duet-col{border-top:1px solid #c9a46859;padding-top:1.5rem}.brief,.duet{margin-block:1.3rem 2rem;padding-inline:1rem}}
+@media print{.brief,.brief p,.brief .eyebrow,.duet,.duet p,.duet .eyebrow{background:white;color:black}.brief>div,.duet-col{break-inside:avoid}}
+
+.reading.dialogue .key-points{margin-block:1.75rem;padding-inline-start:1.1rem;border-inline-start:2px solid var(--gold,#bd9a65)}
+.reading.dialogue .key-points h2{margin-block:0 .6rem;font-size:1.16em;line-height:1.35}
+.reading.dialogue .key-points ul{margin:0;padding-inline-start:1.15em}
+.reading.dialogue .key-points li{margin-block:.56em}
+.reading.dialogue .key-points li::marker{color:var(--gold,#bd9a65)}
+.reading.dialogue .legacy-talk{margin-block:2rem}
+.intro .date .revision{display:block;margin-block-start:.32rem}
