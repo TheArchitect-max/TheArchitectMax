@@ -324,7 +324,7 @@
   const sourceURL = readerURL;
   const localModule = !window.readingCode && sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=00ea6518fc',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=1188e663b7',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';

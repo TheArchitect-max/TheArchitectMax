@@ -94,7 +94,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r20',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r21',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -117,7 +117,7 @@
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=2612r20',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2612r21',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -686,4 +686,25 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
   }
  };
  if(window.readingReady)window.readingReady.then(localize);else localize();
+})();
+
+/* Copy only the public address printed on this page. */
+(() => {
+ const field = document.getElementById('bitcoin-address');
+ const copy = document.querySelector('[data-copy-btc]');
+ const status = document.querySelector('[data-btc-status]');
+ if (!field || !copy || !status) return;
+ copy.hidden = false;
+ copy.addEventListener('click', async () => {
+   status.textContent = '';
+   try {
+     await navigator.clipboard.writeText(field.value);
+     status.textContent = document.getElementById('btc-done').textContent;
+   } catch {
+     field.focus({preventScroll:true});
+     field.select();
+     field.setSelectionRange(0,field.value.length);
+     status.textContent = document.getElementById('btc-manual').textContent;
+   }
+ });
 })();
