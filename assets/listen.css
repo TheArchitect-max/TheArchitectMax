@@ -315,11 +315,9 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
 
 .tam-music-heading { flex-wrap:wrap; padding-bottom:.2rem }
 
-/* Reserve a dedicated strip for playback, without covering text, controls or keyboard focus. */
+/* The player sits inside the footer. Keep scrolling on the document,
+   including when playback controls are pinned to the viewport. */
 @media screen{
- html:has(body.tam-has-music){height:100%;overflow:hidden}
- body.tam-has-music{height:calc(100vh - 60px);height:calc(100dvh - 60px - env(safe-area-inset-bottom));overflow-y:auto;scroll-padding-block:1.2rem;overscroll-behavior-y:contain;scrollbar-color:#826941 #100d09}
- body.tam-has-music:has(dialog[open]){overflow:hidden}
  .tam-has-music footer{padding-bottom:2rem}
  .tam-music{bottom:env(safe-area-inset-bottom);right:0;width:100%;height:60px;justify-content:center;border-radius:0;border:0;border-top:1px solid #55432a;box-shadow:none;background:#0d0a07;padding-inline:8px;gap:8px}
  .tam-music .tam-music-toggle{flex:0 1 173px;min-width:0}
