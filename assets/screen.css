@@ -1094,3 +1094,9 @@ header#top .directory h2{font-size:1.15rem;overflow-wrap:anywhere}
 @media print{.btc-page button[data-copy-btc],.btc-page [data-btc-status]{display:none}.btc-page .btc-note{color:inherit}}
 @media(min-width:1050px),(min-width:421px) and (max-width:900px){.btc-page #bitcoin-address{height:3.6rem;min-height:3.6rem;overflow:hidden}}
 @media(max-width:420px){.btc-page #bitcoin-address{padding-inline:.25rem;font-size:clamp(.70rem,3.43vw,.9rem);height:3.1rem;min-height:3.1rem;letter-spacing:0}}
+
+/* Keep the nine sections in three equal rows in the wide menu. */
+@media screen and (min-width:871px) {
+ header#top .bar .directory .menu-path:has(a[href*="observatory/index.html"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+header#top .major a[aria-current="page"],.menu-path a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em}
