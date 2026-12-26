@@ -54,3 +54,7 @@
   .mc .mc-description {grid-column:2}
 }
 @media print {.mc-deck,.mc-mark {display:none}.mc-ready .mc-layout {display:block}.mc-track {break-inside:avoid}}
+
+.mc-status:empty {display:none}
+.mc-status {color:var(--ivory);font-size:.93rem;line-height:1.55;margin:1rem 0;overflow-wrap:anywhere}
+.mc .mc-track:focus-visible,.mc .mc-transport button:focus-visible,.mc input[type=range]:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}

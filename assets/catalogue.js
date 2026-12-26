@@ -16,6 +16,14 @@
     const [play, pause] = [...get('.mc-words').children].map(node => node.textContent);
     const isCurrent = node => node.getAttribute('aria-current') === 'true';
     const pressed = node => node.getAttribute('aria-pressed') === 'true';
+    const notice = remote('notice');
+    const status = document.createElement('p');
+    status.className = 'mc-status';
+    status.setAttribute('role','status');
+    deck.appendChild(status);
+    if (notice) new MutationObserver(() => {
+      status.textContent = notice.textContent;
+    }).observe(notice, {childList:true, characterData:true, subtree:true});
     const audio = () => dock.querySelector('audio');
     const timecode = time => Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
     // The original playlist places focus back on its trigger. Retain the visitor's place here.
@@ -38,7 +46,7 @@
     let selected = -1;
     function clock() {
       const track = audio();
-      const ready = track && track.readyState > 0 && Number.isFinite(track.duration) && track.duration > 0;
+      const ready = track && !track.error && track.readyState > 0 && Number.isFinite(track.duration) && track.duration > 0;
       const elapsed = ready ? track.currentTime : 0;
       progress.disabled = !ready;
       progress.max = ready ? String(Math.ceil(track.duration)) : '1';
@@ -51,6 +59,7 @@
     }
     function syncLevel() {
       level.value = String(Math.round(Number(volume.value) * 100));
+      level.setAttribute('aria-valuetext', Math.round(Number(level.value) / Number(level.max) * 100) + '%');
     }
     function sync() {
       const index = playlist.findIndex(isCurrent);
@@ -66,6 +75,7 @@
       }
       primary.classList.toggle('mc-running', on);
       primary.setAttribute('aria-label', (on ? pause : play) + ' · ' + title);
+      primary.setAttribute('aria-pressed', String(on));
       for (const [i, row] of rows.entries()) {
         const playing = i === index && on;
         row.classList.toggle('mc-running', playing);
@@ -81,7 +91,10 @@
     primary.addEventListener('click', () => player.click());
     progress.addEventListener('input', () => {
       const track = audio();
-      if (track && !progress.disabled) track.currentTime = Math.min(track.duration, Number(progress.value));
+      if (track && !progress.disabled) {
+        track.currentTime = Math.min(track.duration, Number(progress.value));
+        clock();
+      }
     });
     level.addEventListener('input', () => {
       volume.value = String(Number(level.value) / 100);
@@ -89,7 +102,7 @@
     });
     volume.addEventListener('input', syncLevel);
     // The audio element is created only on first play. Capture its non-bubbling events.
-    for (const name of ['loadedmetadata','timeupdate','durationchange','emptied','seeked']) {
+    for (const name of ['loadedmetadata','timeupdate','durationchange','emptied','seeked','error']) {
       dock.addEventListener(name, clock, true);
     }
     new MutationObserver(sync).observe(dock, {subtree:true, attributes:true, attributeFilter:['aria-current','aria-pressed']});

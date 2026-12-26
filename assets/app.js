@@ -391,18 +391,23 @@
       const selected=Array.from(menu.options).find(o=>o.value===group||o.text===group);
       if(selected)menu.value=selected.value;
     }
-    function show(move=false){
+    const library=box.classList.contains('library');
+    const bookAnchor=()=>library && /^#book-\d{3}$/.test(location.hash);
+    function show(move=false,followBook=false){
       const terms=norm(field?.value||'').split(/\s+/), group=menu?.value;
       const issueQuery=box.querySelector('.essays') && /^(?:(?:journal|diario)\s+)?[0-9]{1,3}$/.test(terms.join(' '));
       const exact=terms.length===1 && ((reviews&&location.hash==='#records')||(studies&&location.hash==='#study-links')) && byProject.get(terms[0]);
       const view=exhibit?.value;
       const matches=all.filter(x=>(!view||(view==='tests'?x.node.dataset.exTest==='true':x.node.dataset.exKind===view))&&(!group||x.node.dataset.group===group)&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>x.label.includes(w))));
       const n=matches.length,total=Math.ceil(n/max);
-      if(!move && box.classList.contains('library') && /^#book-\d{3}$/.test(location.hash)){
+      if(followBook && bookAnchor()){
         const index=matches.findIndex(x=>x.node.id===location.hash.slice(1));
         if(index>=0)num=Math.floor(index/max)+1;
       }
-      if(move&&box.classList.contains('library')&&location.hash.startsWith('#book-'))history.replaceState(null,'',location.pathname+location.search+'#library');
+      // A filter or page chosen by the visitor supersedes a previously followed book link.
+      if(!followBook&&bookAnchor()&&location.protocol!=='file:'){
+        try{history.replaceState(null,'',location.pathname+location.search+'#library');}catch{}
+      }
       num=Math.min(Math.max(1,total),Math.max(1,num));
       const first=(num-1)*max;
       const shown=new Set(matches.slice(first,first+max));
@@ -454,7 +459,14 @@
       if(menu)menu.value='';if(exhibit)exhibit.value='';
       change();(field||menu)?.focus();
     });
-    bar.hidden=false;show();
+    bar.hidden=false;show(false,true);
+    if(library)window.addEventListener('hashchange',()=>{
+      if(!bookAnchor())return;
+      const book=document.getElementById(location.hash.slice(1));
+      if(!book||!box.contains(book))return;
+      show(false,true);
+      if(!book.hidden)requestAnimationFrame(()=>book.scrollIntoView({block:'start'}));
+    });
  });
  const picker=$('#daypick');
  if(picker){
