@@ -103,7 +103,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612p1',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r16',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -122,11 +122,11 @@
  if(!entry||!home)return;
  const path=location.pathname.replace(/index[.]html$/,'').split(/\/(?:nl|en)\//).pop();
  const target=path.match(/^(collection|interviews)\/([a-z0-9-]+)\/(?:(display|factsheet)\/)?$/);
- if(!(target&&document.querySelector('.project-tabs'))&&!['collection/','contact/'].includes(path))return;
+ if(!(target&&document.querySelector('.project-tabs'))&&!['','collection/','contact/'].includes(path))return;
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=2612p1',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2612r16',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -148,7 +148,7 @@
     const n=el('section','ex-note');n.id='evidence';
     const title=el('h2','ex-title',t.scope);
     const category=el('div','ex-sub',id==='elise'?t.failed:id==='elara'?t.replay:t.review);
-    const status=el('p','ex-stamp',t.register+' · '+t.date+' · '+t[record.stage]);
+    const status=el('p','ex-stamp',stamp(record));
     const conclusion=say(el('p','ex-observation',record.limit));
     const links=el('div','ex-links');
     links.append(link('assurance/portfolio-evaluation/index.html?q='+id+'#records',t.record),link('assurance/source-review/index.html?q='+id+'#records',t.source),link('assurance/evidence/index.html',t.explain));
@@ -156,7 +156,7 @@
     question.append(el('h3','ex-title',t.test),el('p','ex-meta',t.basis),say(el('p','ex-observation',record.scene[6])));
     const left=el('div','ex-basis');
     left.append(category,title,conclusion,status,links);
-    question.append(el('p','ex-meta',t.ed+' '+t.reviewDate));
+    question.append(el('p','ex-meta',t.brief_editor+' · '+t.today));
     n.append(left,question);
     return n;
   }
@@ -246,6 +246,40 @@
   }
   const main=q('main'),foot=q('footer .end span:nth-child(2)');
   if(foot)foot.textContent=t.today;
+  const stamp=rec=>['later','study','concept','book','live','tested'].includes(rec.stage)
+    ?t[rec.stage]+' · '+t.brief_editor+' · '+t.today
+    :t.brief_record+' · '+t.date+' · '+t[rec.stage];
+  if(path===''){
+    const section=el('section','duet');section.id='compare';
+    const grid=el('div','duet-grid'), sels=[], cards=[];
+    const sorted=Object.keys(works).sort((a,b)=>works[a].name.localeCompare(works[b].name,code));
+    const jump=link('index.html#compare',t.brief_compareLink,'ex-link');
+    jump.href='#compare';
+    q('#projects p').after(jump);
+    function draw(i){
+      const id=sels[i].value, v=works[id], box=cards[i];
+      const links=el('div','ex-links');
+      links.append(link(route(id,''),t.brief_go),link(route(id,'factsheet')+'#evidence',t.brief_evidence));
+      box.replaceChildren(el('h3','',v.title),el('p','ex-stamp',stamp(v)));
+      for(const [k,value] of [['target',v.audience],['basis',v.limit],['pilot',v.scene[6]],['metric',v.metric]]){
+        box.append(el('h4','eyebrow',t['brief_'+k]),el('p','',value));
+      }
+      box.append(links);
+      for(const o of sels[1-i].options)o.disabled=o.value===id;
+    }
+    for(const [i,id] of ['billie','luz'].entries()){
+      const wrap=el('div','duet-col'), lab=el('label','eyebrow',i?t.brief_sideB:t.brief_sideA);
+      const sel=el('select'), card=el('div','brief-card');
+      sel.id='pick-'+i;lab.htmlFor=sel.id;card.setAttribute('aria-live','polite');
+      for(const s of sorted)sel.add(new Option(works[s].name+' — '+works[s].title,s,false,s===id));
+      sel.addEventListener('change',()=>draw(i));
+      sels.push(sel);cards.push(card);wrap.append(lab,sel,card);grid.append(wrap);
+    }
+    section.append(el('h2','',t.brief_compare),el('p','',t.brief_compare_intro),grid);
+    q('#projects').after(section);draw(0);draw(1);
+    if(location.hash==='#compare')requestAnimationFrame(()=>section.scrollIntoView());
+    return;
+  }
   if(path==='contact/'){
     const id=query.get('project'),subject=q('#enquiry input'),message=q('#enquiry textarea');
     if(subject&&message&&Object.hasOwn(works,id)&&!subject.value&&!message.value){
@@ -260,7 +294,7 @@
     all('a.projectrow',box).forEach(item=>{
       const id=new URL(item.href).pathname.split('/collection/')[1]?.split('/')[0];
       if(!Object.hasOwn(works,id))return;
-      const rec=works[id],kind=rec.scene[0];item.dataset.exKind=kind;item.dataset.exTest=String(['elise','elara','ivy','sasha','amara','chryseis','aria','fides'].includes(id));
+      const rec=works[id],kind=rec.scene[0];item.dataset.exKind=kind;item.dataset.exTest=String(['elise','elara','ivy','sasha','amara','chryseis','aria','fides','billie','luz','paloma'].includes(id));
       q('.qtext',item)?.append(el('small','ex-row',t[kind]+(item.dataset.exTest==='true'?' · '+t.scope:'')));
     });
   }else if(target&&Object.hasOwn(works,target[2])){
@@ -271,7 +305,7 @@
     const show=link(route(id,'display')+'#scene',t.show);
     const proof=link(route(id,'factsheet')+'#evidence',t.result);
     if(type==='profile'){
-      txt.append(el('p','ex-stamp',t.register+' · '+t.date+' · '+t[record.stage]));
+      txt.append(el('p','ex-stamp',stamp(record)));
       tags.append(show,proof);txt.append(tags);
     }else{
       const cover=q('figure.painting',intro);
