@@ -23,17 +23,8 @@
    dest.hash=location.hash;
    return dest;
  }
- // Resolve former catalogue searches to their new shelf, preserving old bookmarks.
- const oldRef=(url.searchParams.get('q')||'').trim().toUpperCase();
- if(url.pathname.includes('/collection/frameworks/')&&/^FW-0[0-9]{2}$/.test(oldRef)){
-   const id=Number(oldRef.slice(3));
-   if(id>=1&&id<=37&&![4,8,11,12,18,20,22,24].includes(id)){
-      const path=[10,13,15,28,29,30,31,32,33,34,35].includes(id)?'ebooks':'about/philosophy';
-      const target=new URL(path+'/index.html',document.querySelector('header .brand').href);
-      target.hash=[13,31,33].includes(id)?'writing':oldRef;if(extra)target.searchParams.set('lang',opt);
-      location.replace(target);return;
-   }
- }
+ const former=url.pathname.match(/^(.*\/(nl|en)\/)(?:(?:collection\/)?frameworks|about\/development)\/(?:index[.]html)?$/);
+ if(former){location.replace(former[1]+'about/philosophy/index.html'+(extra?'?lang='+opt:''));return}
  if(extra&&original!=='en'){location.replace(to(opt));return}
  const clean=s=>s.replace(/\s+/gu,' ').trim();
  const start=(pairs)=>{
@@ -103,7 +94,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r18',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r19',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -126,7 +117,7 @@
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=2612r18',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2612r19',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -431,7 +422,7 @@
       const issueQuery=box.querySelector('.essays') && /^(?:(?:journal|diario)\s+)?[0-9]{1,3}$/.test(terms.join(' '));
       const exact=terms.length===1 && ((reviews&&location.hash==='#records')||(studies&&location.hash==='#study-links')) && byProject.get(terms[0]);
       const view=exhibit?.value;
-      const matches=all.filter(x=>(!view||(view==='tests'?x.node.dataset.exTest==='true':x.node.dataset.exKind===view))&&(!group||x.node.dataset.group===group)&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>x.label.includes(w))));
+      const matches=all.filter(x=>(!view||(view==='tests'?x.node.dataset.exTest==='true':x.node.dataset.exKind===view))&&(!group||(x.node.dataset.fields ? x.node.dataset.fields.split(" ").includes(group) : x.node.dataset.group===group))&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>x.label.includes(w))));
       const n=matches.length,total=Math.ceil(n/max);
       if(followBook && bookAnchor()){
         const index=matches.findIndex(x=>x.node.id===location.hash.slice(1));
@@ -576,7 +567,7 @@
     };
     if(!one('.ex-note'))make('assurance/portfolio-evaluation',t('Project benefits','Projectvoordelen'),'records');
     if(!one('.ex-note'))make('assurance/source-review',t('Use cases','Toepassingen'),'records');
-    const compared='ada alina allegra amelia aria ariadne artemis astrid ava beatrice cadence calliope celeste celine clara clio cora cressida diana dorothy elara eleanor elena elise emmy euterpe eva fauna freya grace harmonia helena hestia hypatia ingrid iona iris isadora jocelyn julia justine keira kira lena livia lucia luna melody mercia mia mila mira mnemosyne nadia noa noelle nora nova octavia ophelia pallas petra rhea sasha scheherazade shannon skye sophia sophie stella talia thalia thea ursula valeria verena verity vespera vesta victoria viola violet vivian vivienne'.split(' ');
+    const compared='ada agnes aletheia alice alina allegra althea amara amelia ananke anthea aria ariadna ariadne artemis asteria astraea astrid athena atlasia aurelia aurora ava aveline beatrice bellona billie bridget cadence caissa calista calliope caroline cassandra cassia cecilia cecily celeste celine chryseis clara clio clotho cora cordelia cressida dahlia daphne diana diotima dorothy echo elara eleanor elena eleni elise elysia emilie emmy eos erato estelle eudora eulalia eunomia euterpe eva eve fauna fides flora florence freya gaia galatea grace harmonia helena heloise hestia honoria hypatia ines ingrid iona irene iris isadora isolde ivy jocelyn julia justine keira kira lavinia lena leonora lise livia lotte lucia lucinda luna luz lydia mara margot marina maryam matilda maya melisande melody mercia metis mia mila minerva mira mnemosyne nadia noa noelle nora nova nyx octavia ophelia pallas paloma penelope petra petronella phoebe psyche regula rhea rosalind sabina sasha scheherazade selene seraphina serena shannon sibyl simone skye sophia sophie stella talia terra thalia thea themis urania ursula valentina valeria vera verena verity vespera vesta victoria viola violet vivian vivienne'.split(' ');
     if(compared.includes(name))make('applications/connections',t('Search related combinations','Zoek verwante combinaties'),'study-links');
     make('contact/dossier',t('Review material','Stukken ter beoordeling'),'');
   }
@@ -584,7 +575,7 @@
   const subject = one('#enquiry input'), message = one('#enquiry textarea');
   if (subject && message && !subject.value && !message.value) {
     const project = query.get('project');
-    const names = 'sophia freya mnemosyne eleanor mia victoria thalia shannon ariadne viola artemis rhea celeste stella amelia astrid hestia elara ingrid elena iona eve gaia talia diana vespera'.split(' ');
+    const names = 'ada agnes aletheia alice alina allegra althea amara amelia ananke anthea aria ariadna ariadne artemis asteria astraea astrid athena atlasia aurelia aurora ava aveline beatrice bellona billie bridget cadence caissa calista calliope caroline cassandra cassia cecilia cecily celeste celine chryseis clara clio clotho cora cordelia cressida dahlia daphne diana diotima dorothy echo elara eleanor elena eleni elise elysia emilie emmy eos erato estelle eudora eulalia eunomia euterpe eva eve fauna fides flora florence freya gaia galatea grace harmonia helena heloise hestia honoria hypatia ines ingrid iona irene iris isadora isolde ivy jocelyn julia justine keira kira lavinia lena leonora lise livia lotte lucia lucinda luna luz lydia mara margot marina maryam matilda maya melisande melody mercia metis mia mila minerva mira mnemosyne nadia noa noelle nora nova nyx octavia ophelia pallas paloma penelope petra petronella phoebe psyche regula rhea rosalind sabina sasha scheherazade selene seraphina serena shannon sibyl simone skye sophia sophie stella talia terra thalia thea themis urania ursula valentina valeria vera verena verity vespera vesta victoria viola violet vivian vivienne'.split(' ');
     if (names.includes(project)) {
       const name = project[0].toUpperCase()+project.slice(1);
       subject.value = name+t(' · Independent review',' · Onafhankelijke beoordeling');
@@ -685,3 +676,14 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
     document.querySelector('header .brand')?.focus({preventScroll:true});
   });
 });
+
+(() => {
+ const localize = () => {
+  const exportLink=document.querySelector('[data-case-export]');
+  const lang=document.documentElement.lang.slice(0,2);
+  if(exportLink&&['en','nl','de','fr','it','es'].includes(lang)){
+    exportLink.href=new URL('elon-musk-'+lang+'.json',exportLink.href).href;
+  }
+ };
+ if(window.readingReady)window.readingReady.then(localize);else localize();
+})();
