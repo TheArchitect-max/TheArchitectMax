@@ -1,0 +1,106 @@
+[
+  [
+    "A voluntary Bitcoin donation helps fund independent research, prototype development and the publication of findings. The portfolio and Observatory are free to explore.",
+    "Una donación voluntaria en bitcoin ayuda a financiar la investigación independiente, el desarrollo de prototipos y la publicación de resultados. El acceso al catálogo de proyectos y a Observatory es gratuito."
+  ],
+  [
+    "The work you support",
+    "El trabajo que apoyas"
+  ],
+  [
+    "What happens between a successful test and a software release? Explore six practical questions drawn from engineering teams’ published accounts.",
+    "¿Qué ocurre entre una prueba satisfactoria y la entrega del software? Explora seis preguntas prácticas a partir de experiencias publicadas por equipos de desarrollo."
+  ],
+  [
+    "Explore Observatory",
+    "Explorar Observatory"
+  ],
+  [
+    "A project starts with a problem someone needs to solve. Read how each proposal could change a decision at work and how a team could measure the difference.",
+    "Cada proyecto parte de un problema concreto. Descubre qué decisión podría cambiar en el trabajo y cómo podría medir el equipo los efectos de ese cambio."
+  ],
+  [
+    "Read the journal",
+    "Leer el diario"
+  ],
+  [
+    "Observatory · Software research · TheArchitectMax",
+    "Observatory · Investigación sobre software · TheArchitectMax"
+  ],
+  [
+    "Software research",
+    "Investigación sobre software"
+  ],
+  [
+    "The tests passed. Did the team release the version it tested?",
+    "Las pruebas salieron bien. ¿Entregó el equipo la misma versión que puso a prueba?"
+  ],
+  [
+    "Observatory examines how software teams make and document release decisions. The original study draws on 18 articles by engineering teams. New field reports let you compare their experiences with your own.",
+    "Observatory estudia cómo deciden los equipos cuándo publicar una versión de software y cómo documentan esa decisión. El estudio inicial se basa en 18 artículos de equipos de desarrollo. Los nuevos casos permiten comparar sus experiencias con las de tu equipo."
+  ],
+  [
+    "Open Observatory",
+    "Abrir Observatory"
+  ],
+  [
+    "Ongoing research",
+    "Investigación en curso"
+  ],
+  [
+    "Field guide",
+    "Guía práctica"
+  ],
+  [
+    "Publications by quarter",
+    "Publicaciones por trimestre"
+  ],
+  [
+    "Original sources",
+    "Fuentes originales"
+  ],
+  [
+    "Six questions for a release review",
+    "Seis preguntas antes de publicar una versión"
+  ],
+  [
+    "Select a question to open a practical check in Observatory. Select a project name to explore its application here.",
+    "Elige una pregunta para abrir una comprobación práctica en Observatory. Selecciona el nombre del proyecto para conocer su aplicación en este sitio."
+  ],
+  [
+    "Decisions and handovers",
+    "Decisiones y traspasos"
+  ],
+  [
+    "Which version did the reviewer approve?",
+    "¿Qué versión se aprobó?"
+  ],
+  [
+    "What did the team know when it made that decision?",
+    "¿Qué sabía el equipo cuando tomó la decisión?"
+  ],
+  [
+    "Tests and evidence",
+    "Pruebas y evidencias"
+  ],
+  [
+    "Can another team repeat the test and get the same result?",
+    "¿Puede otro equipo repetir la prueba y obtener el mismo resultado?"
+  ],
+  [
+    "Where did each component in this release come from?",
+    "¿De dónde procede cada componente de esta versión?"
+  ],
+  [
+    "Code changes",
+    "Cambios en el código"
+  ],
+  [
+    "Where did the two versions first diverge?",
+    "¿En qué punto empezaron a diferir las dos versiones?"
+  ],
+  [
+    "Does the delivered change match the one that was approved?",
+    "¿Coincide el cambio entregado con el que se aprobó?"
+  ]
+]

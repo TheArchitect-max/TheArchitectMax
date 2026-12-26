@@ -1,0 +1,106 @@
+[
+  [
+    "A voluntary Bitcoin donation helps fund independent research, prototype development and the publication of findings. The portfolio and Observatory are free to explore.",
+    "Mit einer freiwilligen Bitcoin-Spende fördern Sie unabhängige Forschung, die Entwicklung von Prototypen und die Veröffentlichung der Ergebnisse. Das Portfolio und Observatory sind frei zugänglich."
+  ],
+  [
+    "The work you support",
+    "Was Ihre Spende unterstützt"
+  ],
+  [
+    "What happens between a successful test and a software release? Explore six practical questions drawn from engineering teams’ published accounts.",
+    "Was geschieht zwischen einem erfolgreichen Test und der Auslieferung der Software? Sechs Fragen aus der Praxis führen durch veröffentlichte Erfahrungsberichte von Entwicklungsteams."
+  ],
+  [
+    "Explore Observatory",
+    "Observatory erkunden"
+  ],
+  [
+    "A project starts with a problem someone needs to solve. Read how each proposal could change a decision at work and how a team could measure the difference.",
+    "Am Anfang jedes Projekts steht ein konkretes Problem. Lesen Sie, welche Entscheidung im Arbeitsalltag dadurch anders ausfallen könnte und wie ein Team den Unterschied messen kann."
+  ],
+  [
+    "Read the journal",
+    "Zum Journal"
+  ],
+  [
+    "Observatory · Software research · TheArchitectMax",
+    "Observatory · Softwareforschung · TheArchitectMax"
+  ],
+  [
+    "Software research",
+    "Softwareforschung"
+  ],
+  [
+    "The tests passed. Did the team release the version it tested?",
+    "Die Tests waren erfolgreich. Hat das Team auch die getestete Version ausgeliefert?"
+  ],
+  [
+    "Observatory examines how software teams make and document release decisions. The original study draws on 18 articles by engineering teams. New field reports let you compare their experiences with your own.",
+    "Observatory untersucht, wie Softwareteams über eine Freigabe entscheiden und diese Entscheidung festhalten. Die erste Studie stützt sich auf 18 Beiträge von Entwicklungsteams. Anhand neuer Praxisberichte können Sie deren Erfahrungen mit Ihren eigenen vergleichen."
+  ],
+  [
+    "Open Observatory",
+    "Observatory öffnen"
+  ],
+  [
+    "Ongoing research",
+    "Laufende Forschung"
+  ],
+  [
+    "Field guide",
+    "Praxisleitfaden"
+  ],
+  [
+    "Publications by quarter",
+    "Veröffentlichungen nach Quartal"
+  ],
+  [
+    "Original sources",
+    "Originalquellen"
+  ],
+  [
+    "Six questions for a release review",
+    "Sechs Fragen vor der Freigabe"
+  ],
+  [
+    "Select a question to open a practical check in Observatory. Select a project name to explore its application here.",
+    "Wählen Sie eine Frage für einen Praxistest in Observatory. Über den Projektnamen gelangen Sie hier zur Anwendung."
+  ],
+  [
+    "Decisions and handovers",
+    "Entscheidungen und Übergaben"
+  ],
+  [
+    "Which version did the reviewer approve?",
+    "Welche Version wurde freigegeben?"
+  ],
+  [
+    "What did the team know when it made that decision?",
+    "Was wusste das Team zum Zeitpunkt der Entscheidung?"
+  ],
+  [
+    "Tests and evidence",
+    "Tests und Nachweise"
+  ],
+  [
+    "Can another team repeat the test and get the same result?",
+    "Kann ein anderes Team den Test mit demselben Ergebnis wiederholen?"
+  ],
+  [
+    "Where did each component in this release come from?",
+    "Woher stammen die einzelnen Komponenten dieser Version?"
+  ],
+  [
+    "Code changes",
+    "Codeänderungen"
+  ],
+  [
+    "Where did the two versions first diverge?",
+    "An welcher Stelle wichen die beiden Versionen erstmals voneinander ab?"
+  ],
+  [
+    "Does the delivered change match the one that was approved?",
+    "Entspricht die ausgelieferte Änderung der Freigabe?"
+  ]
+]

@@ -1,0 +1,51 @@
+/* Research and voluntary contributions */
+.research-page .btc-page,.observatory-intro,.funded,.research-list,.research-pair{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,6.8rem);align-items:start
+}
+.observatory-intro,.research-page .btc-page{padding:clamp(3.2rem,6vw,6rem) 0}
+.observatory-intro h1,.research-page .btc-page h1{font:400 clamp(2.6rem,5.25vw,5.65rem)/1.07 var(--serif);letter-spacing:-.043em;margin:.32em 0;hyphens:auto}
+.observatory-intro .lead,.research-page .btc-page .lead{font:400 clamp(1.22rem,1.8vw,1.75rem)/1.44 var(--serif);color:var(--ivory);max-width:38ch}
+.observatory-intro .lead{font-size:clamp(1.42rem,2.1vw,2.05rem);line-height:1.26}
+.observatory-intro .description,.funded p,.research-list p{color:#d8cebe;line-height:1.72;max-width:56ch;margin-top:1rem}
+.research-nav {border-top:2px solid var(--gold);background:var(--panel);padding:clamp(1rem,2.4vw,2.5rem)}
+.research-nav h2{margin-bottom:1.2rem}
+.research-nav a,.research-pair a{display:flex;justify-content:space-between;align-items:center;gap:1em;border-top:1px solid var(--rule);min-height:48px;padding:.95rem 0;text-decoration:none}
+.research-nav a,.research-pair .case{font:400 clamp(1.3rem,1.7vw,1.7rem)/1.27 var(--serif);color:var(--ivory)}
+.research-nav a:last-child{padding-bottom:.35rem}
+.research-page a .out{font:400 1.15rem/1 system-ui,sans-serif;color:var(--gold);flex:none}
+.research-page main a:hover,.research-page main a:focus-visible{color:var(--gold);text-decoration:underline}
+.research-page .support-address{background:linear-gradient(125deg,#18130c,var(--panel) 64%)}
+.research-page .support-address #bitcoin-address{width:100%;display:block;border:1px solid #736044;background:var(--ink);color:var(--ivory);resize:none;line-height:1.45}
+.research-page .support-address button[data-copy-btc]{margin-top:.9rem;width:100%}
+.research-page .btc-page [data-btc-status]:empty{min-height:0}
+.support-work,.research-list{border-top:1px solid var(--rule);padding:clamp(2rem,4vw,4rem) 0 clamp(3rem,5vw,5rem)}
+.funded{margin-top:1.5rem}
+.funded h3,.research-pair h3{font-size:clamp(1.8rem,2.7vw,2.65rem);line-height:1.1}
+.funded a{display:inline-flex;align-items:center;gap:.8em;margin-top:.7rem;min-height:46px}
+.research-list{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}
+.research-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4rem}
+.research-pair + .research-pair{margin-top:2.25rem}
+.research-pair h3{grid-column:1/-1;font-size:clamp(1.5rem,2vw,2rem);margin-bottom:1rem}
+.research-pair article{display:flex;flex-direction:column;align-self:stretch}
+.research-pair .case{align-items:flex-start;flex:1}
+.research-pair .out{padding-top:.18em}
+.research-pair .project{font-size:1rem;justify-content:flex-start;gap:.6em;border:0;padding:.35rem 0}
+.research-page main a{overflow-wrap:anywhere}
+@media (max-width:1000px){.research-list{grid-template-columns:minmax(0,1fr)}.research-list p{max-width:62ch}.research-page .btc-page{gap:2rem}}
+@media (max-width:900px){
+ .research-page .btc-page,.observatory-intro{grid-template-columns:minmax(0,1fr);gap:1.55rem;padding-block:2.4rem}
+ .research-page .btc-page .lead{max-width:50ch}
+ .observatory-intro h1,.research-page .btc-page h1{font-size:clamp(2.3rem,10vw,4rem)}
+ .observatory-intro .listen{margin-bottom:0}
+}
+@media(max-width:620px){
+ .funded,.research-pair{grid-template-columns:minmax(0,1fr)}
+ .research-pair .case{padding-bottom:.3rem}
+ .research-pair + .research-pair{margin-top:1.65rem}
+ .research-pair article+article{margin-top:.65rem}
+}
+@media print{.research-page main *{background:white!important;color:black!important}.research-pair,.funded article{break-inside:avoid}}
+.research-page .listen{margin-top:1rem}
+.research-page .support-address button[data-copy-btc]{margin-top:0}
+.research-page .out{display:inline-flex}
+.research-page .research-nav h2,.research-page .support-work h2{font-family:system-ui,sans-serif}

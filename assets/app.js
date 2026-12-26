@@ -1,3 +1,21 @@
+/* The shared portfolio menu and the static links on the main entry pages use the same route. */
+(() => {
+ const home = document.querySelector('header .brand')?.href;
+ if (!home) return;
+ const target = new URL('observatory/index.html', home);
+ for (const nav of document.querySelectorAll('header .major, .directory .menu-path, .footline nav')) {
+   const before = nav.querySelector('a[href*="about/philosophy/"]');
+   let item = nav.querySelector('a[href*="observatory/index.html"]');
+   if (!item && before) {
+     item = document.createElement('a');
+     item.href = target.href;
+     item.textContent = 'Observatory';
+     before.before(item);
+   }
+   if (item && location.pathname.replace(/\/$/,'/index.html') === target.pathname) item.setAttribute('aria-current','page');
+ }
+})();
+
 /* Four pretranslated, same-origin reading editions. The two HTML originals remain usable without scripting. */
 (() => {
  'use strict';
@@ -54,6 +72,13 @@
    document.documentElement.lang=opt;
    document.documentElement.dataset.reading=opt;
    window.readingCode=opt;
+   for (const link of document.querySelectorAll('.observatory-intro a[hreflang], .research-pair a[hreflang]')) {
+     const dest=new URL(link.href);
+     if(dest.origin!=='https://thearchitectmax-observatory.vicodinzanax.chatgpt.site')continue;
+     dest.pathname='/'+opt+'/';
+     link.href=dest.href;
+     link.hreflang=opt;
+   }
    const message=document.createElement('div'), back=document.createElement('a');
    message.className='edition-message wrap';
    const [label,link]=notices[opt];message.textContent=label;
@@ -95,7 +120,9 @@
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
  const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r21',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
- window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
+ const dictionaries=[read('common'),read(bundle),read('update')];
+ if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
+ window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
       de:'Die Übersetzung ist nicht verfügbar. Sie sehen das englische Original.',
