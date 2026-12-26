@@ -35,27 +35,6 @@
    }
  }
  if(extra&&original!=='en'){location.replace(to(opt));return}
- // Update shared navigation without changing the archived publication dates of the essays.
- const homeLink=document.querySelector('header .brand');
- if(homeLink){
-   const books=new URL('ebooks/index.html',homeLink.href);
-   const music=new URL('music/index.html',homeLink.href);
-   const here=url.pathname.replace(/\/$/,'/index.html')===music.pathname;
-   for(const area of document.querySelectorAll('nav.major,.directory,.footline nav')){
-     const links=Array.from(area.querySelectorAll('a[href]'));
-     const ref=links.find(a=>a.href===books.href);
-     if(!ref||links.some(a=>a.href===music.href))continue;
-     const link=ref.cloneNode(true);
-     link.href=music.href;
-     link.firstChild.textContent=original==='nl'?'Muziek':'Music';
-     if(here)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
-     ref.after(link);
-   }
-   const edition=document.querySelector('footer .end span:nth-child(2)');
-   if(edition&&edition.textContent.toLowerCase()==='19 december 2026'){
-     edition.textContent=original==='nl'?'20 december 2026':'20 December 2026';
-   }
- }
  const clean=s=>s.replace(/\s+/gu,' ').trim();
  const start=(pairs)=>{
    const table=new Map(pairs);
@@ -77,6 +56,10 @@
       }
    }
    document.title=get(document.title);
+   const desc=document.querySelector('meta[name=description]');
+   if(desc)desc.content=get(desc.content);
+   const own=document.querySelector('link[rel=canonical]');
+   if(own){const loc=new URL(own.href);loc.searchParams.set('lang',opt);own.href=loc.href;}
    document.documentElement.lang=opt;
    document.documentElement.dataset.reading=opt;
    window.readingCode=opt;
@@ -84,27 +67,32 @@
    message.className='edition-message wrap';
    const [label,link]=notices[opt];message.textContent=label;
    back.href=to('');back.textContent=link;back.dataset.original='';message.appendChild(back);
-   document.querySelector('main').prepend(message);
+   document.querySelector('footer .end').before(message);
    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
  };
  function picker(){
-   const current=window.readingCode;
+   const current=window.readingCode||original;
    const label=document.createElement('label');
    label.className='langpick';
-   const prompt=({en:'More languages',nl:'Meer talen',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua'})[current||original];
+   const prompt=({en:'Language',nl:'Taal',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua'})[current];
+   const short=document.createElement('b'),sel=document.createElement('select');
+   short.setAttribute('aria-hidden','true');
+   short.textContent=current.toUpperCase();
    label.title=prompt;
-   label.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg><b aria-hidden="true"></b>';
-   label.lastChild.textContent=current?.toUpperCase()||'⌄';
-   const sel=document.createElement('select');
+   label.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg>';
    sel.setAttribute('aria-label',prompt);
-   const ph=new Option(prompt,'');ph.disabled=true;sel.add(ph);
-   for(const [code,value] of Object.entries(choices)){
+   for(const [code,value] of Object.entries({nl:'Nederlands',en:'English',...choices})){
      const option=new Option(value,code);option.lang=code;sel.add(option);
    }
-   sel.value=current||'';
-   sel.addEventListener('change',()=>{if(sel.value)location.assign(to(sel.value))});
-   label.appendChild(sel);nav.appendChild(label);
-   window.addEventListener('pageshow',()=>{sel.value=current||''});
+   sel.value=current;
+   sel.addEventListener('change',()=>{
+     const dest=to(Object.hasOwn(choices,sel.value)?sel.value:'');
+     if(sel.value==='nl')dest.pathname=new URL(nav.querySelector('[hreflang="nl"]').href).pathname;
+     location.assign(dest);
+   });
+   label.append(short,sel);nav.append(label);
+   nav.classList.add('ready');
+   window.addEventListener('pageshow',()=>{sel.value=current});
  }
  if(!extra){picker();return}
  const base=new URL('./languages/',script);
@@ -115,8 +103,8 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(path[1][0]<'m'?'1':'2');
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='more'?'20261221-contact':'20261220-reading-r9'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
- window.readingReady=Promise.all([read('common'),read(bundle)]).then(data=>start(data.flat())).catch(()=>{
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612p1',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ window.readingReady=Promise.all([read('common'),read(bundle),read('update')]).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
       de:'Die Übersetzung ist nicht verfügbar. Sie sehen das englische Original.',
@@ -134,11 +122,11 @@
  if(!entry||!home)return;
  const path=location.pathname.replace(/index[.]html$/,'').split(/\/(?:nl|en)\//).pop();
  const target=path.match(/^(collection|interviews)\/([a-z0-9-]+)\/(?:(display|factsheet)\/)?$/);
- if(!(target&&document.querySelector('.project-tabs'))&&!['','collection/','contact/'].includes(path))return;
+ if(!(target&&document.querySelector('.project-tabs'))&&!['collection/','contact/'].includes(path))return;
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=21-12a',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2612p1',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -168,7 +156,7 @@
     question.append(el('h3','ex-title',t.test),el('p','ex-meta',t.basis),say(el('p','ex-observation',record.scene[6])));
     const left=el('div','ex-basis');
     left.append(category,title,conclusion,status,links);
-    question.append(el('p','ex-meta',t.ed+' '+t.today));
+    question.append(el('p','ex-meta',t.ed+' '+t.reviewDate));
     n.append(left,question);
     return n;
   }
@@ -258,14 +246,7 @@
   }
   const main=q('main'),foot=q('footer .end span:nth-child(2)');
   if(foot)foot.textContent=t.today;
-  if(!path){
-    const top=el('section','ex-home');
-    const left=el('div'),right=el('div','ex-home-side'),links=el('div','ex-links');
-    left.append(el('p','ex-sub','Elise · '+t.listen),el('h2','ex-title',t.headline),say(el('p','ex-prose',t.home)));
-    links.append(link(route('elise','display')+'#scene',t.hear),link(route('elise','factsheet')+'#evidence',t.result));
-    right.append(el('p','ex-sub',t.failed),el('p','ex-prose',works.elise.limit),links);
-    top.append(left,right);q('section.selected')?.before(top);
-  }else if(path==='contact/'){
+  if(path==='contact/'){
     const id=query.get('project'),subject=q('#enquiry input'),message=q('#enquiry textarea');
     if(subject&&message&&Object.hasOwn(works,id)&&!subject.value&&!message.value){
       subject.value=works[id].name+' · '+t.test;message.value=works[id].scene[6]+'\n\n'+t.draft+'\n';
@@ -341,6 +322,19 @@
  const $=(s,node=document)=>node.querySelector(s), $$=(s,node=document)=>Array.from(node.querySelectorAll(s));
  const nl=document.documentElement.lang==='nl', t=(a,b)=>nl?b:(window.readWord?window.readWord(a):a);
  const drops=$$('header details');
+ const switches=$$('.switches button');
+ for (const btn of switches)btn.addEventListener('click',()=>{
+   for (const s of switches){
+     s.setAttribute('aria-pressed',String(s===btn));
+     document.getElementById(s.getAttribute('aria-controls')).hidden=s!==btn;
+   }
+   document.dispatchEvent(new Event('listen:stop'));
+   document.dispatchEvent(new Event('feature:change'));
+ });
+ const lookup=$('.projectsearch');
+ if(lookup&&window.readingCode){
+   const code=document.createElement('input');code.type='hidden';code.name='lang';code.value=window.readingCode;lookup.append(code);
+ }
  const close=(exception)=>drops.forEach(d=>{if(d!==exception)d.open=false;});
  drops.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)close(d);}));
  document.addEventListener('click',e=>{if(!e.target.closest('header details'))close();});
@@ -375,7 +369,7 @@
  const links=$$('.lang a').map(a=>[a,a.getAttribute('href')]);
  $$('.browse').forEach(box=>{
     const bar=$('.finder',box), field=$('input',bar), menu=$('select',bar), pages=$('.pager',box);
-    const all=$$('[data-entry]',box).map(node=>({node,label:norm(node.textContent)}));
+    const all=$$('[data-entry]',box).map(node=>({node,label:norm(Array.from(node.childNodes,child=>child.textContent).join(' '))}));
     // Project links identify exact records. Match case studies by their linked projects.
     const reviews=!!box.querySelector('.review-list'), studies=!!box.querySelector('.combo-list');
     const byProject=new Map();
@@ -479,7 +473,7 @@
    picker.addEventListener('submit',e=>{
      e.preventDefault();
      const found=numbers.get(issue.valueAsNumber);
-     if(found && day.value===found.dataset.day)found.click();
+     if(found && day.value===found.dataset.day)location.assign(found.href);
    });
  }
  const draft=$('.compose');
@@ -514,33 +508,6 @@
   const t = (en,nl) => document.documentElement.lang === 'nl' ? nl : (window.readWord?window.readWord(en):en);
   const home = one('header a.brand');
   if (!home) return;
-  const directory = one('.directory'), foot = one('.footline nav');
-  for (const [anchor,route,label] of [
-    ['applications/strategic-fit','applications/elon-musk','Elon Musk'],
-    ['services/professional-services','contribution',t('Voluntary Bitcoin contribution','Vrijwillige bitcoinbijdrage')],
-    ['services/professional-services','services/enterprise-edition','The Architect Enterprise Edition'],
-    ['assurance/assurance','assurance/portfolio-evaluation',t('Portfolio evaluation','Portfoliobeoordeling')],
-    ['assurance/evidence','assurance/source-review',t('Project source review','Bronstatus per project')]
-  ]) {
-    const url = new URL(route+'/index.html',home.href);
-    const links = node => Array.from(node.querySelectorAll('a[href]'));
-    const exists = node => links(node).some(a => a.href === url.href);
-    const original = new URL(anchor+'/index.html',home.href);
-    const ref = directory && links(directory).find(a => a.href === original.href);
-    if (ref && !exists(directory)) {
-      const link = ref.cloneNode(true);
-      link.removeAttribute('aria-current');
-      link.href = url.href;
-      link.firstChild.textContent = label;
-      ref.after(link);
-    }
-    if (foot && !exists(foot)) {
-      const link = document.createElement('a');
-      link.href = url.href;
-      link.textContent = label;
-      foot.appendChild(link);
-    }
-  }
   const relative = location.pathname.slice(new URL(home.href).pathname.replace(/index[.]html$/,'').length);
   const match = relative.match(/^collection\/([a-z0-9-]+)\/(?:factsheet\/)?(?:index[.]html)?$/);
   let guide = one('aside.guide');
@@ -593,22 +560,6 @@
   };
   keep();
   window.addEventListener('hashchange',keep);
-  const address = one('#bitcoin-address'), copy = one('#copy-address'), status = one('#copy-status');
-  if (address && copy && status) {
-    copy.addEventListener('click',async () => {
-      try {
-        await navigator.clipboard.writeText(address.defaultValue);
-        status.textContent = t('Address copied. Check the entire address and network in your wallet.',
-          'Adres gekopieerd. Controleer het volledige adres en netwerk in je wallet.');
-      } catch {
-        address.focus();
-        address.select();
-        address.setSelectionRange(0,address.value.length);
-        status.textContent = t('Address selected. Use your device’s copy command, then verify the address in your wallet.',
-          'Adres geselecteerd. Kopieer het met je apparaat en controleer het in je wallet.');
-      }
-    });
-  }
 })();
 
 ;(() => {

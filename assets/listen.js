@@ -220,14 +220,16 @@
       mix(reading);
     });
     display(false);
-    document.body.appendChild(box);
+    const footer=document.querySelector('footer .wrap');
+    if(footer)footer.prepend(box);else document.body.appendChild(box);
+    box.classList.add('inline-player');
     document.body.classList.add('tam-has-music');
     function playlistLink() {
       if (['#afspeellijst','#playlist','#night','#nacht','#night-music'].includes(location.hash)) showList(true);
     }
     window.addEventListener('hashchange',playlistLink);
     playlistLink();
-    const resume = () => { if (load('enabled') === 'on') play(); };
+    const resume = () => { display(false); };
     window.addEventListener('pagehide',() => { showList(false); pause(); });
     window.addEventListener('pageshow',evt => {
       if (!evt.persisted) return;
@@ -270,6 +272,13 @@
       })).filter(p => p.text);
   }
   const lines = passages();
+  document.addEventListener('feature:change',()=>{
+    const fresh=passages();
+    if(fresh.length===lines.length){
+      lines.splice(0,lines.length,...fresh);
+      rows.forEach((row,i)=>{row.querySelector('.lp-words').textContent=lines[i].text});
+    }
+  });
   const interview = lines.some(p => p.role === 'q');
   const missing = t('No listening text is available.', 'Er is geen luistertekst beschikbaar.');
   if (!lines.length) { player.textContent = missing; return; }

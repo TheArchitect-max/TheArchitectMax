@@ -335,3 +335,9 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
  .tam-music .tam-music-toggle>span{min-width:0}
  .tam-music button{min-width:36px}
 }
+/* Always keep pause and volume in reach during playback. */
+@media screen{
+ body:has(.inline-player .tam-music-toggle[aria-pressed=true]){padding-bottom:72px}
+ body .tam-music.inline-player:has(.tam-music-toggle[aria-pressed=true]){position:fixed;inset:auto 0 0;margin:0 auto;width:100%;z-index:10;justify-content:center}
+ .tam-music:has(.tam-music-toggle[aria-pressed=true]) .tam-music-panel{left:50%;transform:translateX(-50%)}
+}
