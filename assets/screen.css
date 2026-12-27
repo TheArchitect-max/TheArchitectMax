@@ -1159,3 +1159,23 @@ main.atrium~footer{margin-top:0}
 
 .research-page .btc-page .gift-key{border-left:2px solid var(--gold);padding-left:1rem;color:#e5d7c3;margin-top:1.55rem;font-size:1.04rem;line-height:1.6;max-width:42ch}
 .edition-art figcaption cite:after{content:none}
+
+/* Author's essay and long-term project aims */
+.project-aim {max-width:70ch;border-inline-start:2px solid var(--gold);padding-inline-start:1rem;margin-top:1.55rem}
+.project-aim .eyebrow,.aim-preview .eyebrow{margin-bottom:.55rem}
+.aim-text{font:400 1.07rem/1.6 var(--sans,system-ui);margin:0;color:var(--ivory);overflow-wrap:anywhere}
+.aim-index{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);gap:8%;padding:clamp(1.2rem,4vw,2.4rem) 0;border-top:1px solid var(--rule);scroll-margin-top:9rem}
+.aim-index .ex-title{font:400 clamp(1.5rem,2.3vw,2.1rem)/1.17 var(--serif);margin-bottom:1.45rem;text-wrap:balance}
+.aim-select{display:block;width:100%;margin-top:.55rem;border:1px solid var(--accent);border-radius:0;padding:.65rem .85rem;font:1.08rem/1.45 system-ui;background:var(--panel);color:var(--ivory);min-height:48px}
+.aim-preview{min-width:0}
+.aim-preview .ex-link,.aim-start{display:inline-block;margin-top:.65rem}
+.aim-name{font:400 1.35rem/1.3 var(--serif);margin-bottom:.55rem;color:var(--ivory);overflow-wrap:anywhere}
+.intent-story section{scroll-margin-top:9rem;overflow-wrap:anywhere}
+.intent-story .ex-links{margin:.45rem 0 1.45rem;gap:.45rem 1.35rem}
+.intent-story .ex-links a{display:inline-flex;align-items:center;min-height:44px}
+.intent-story .manifesto{margin-bottom:.45rem}
+.role-index h3 {font:400 1.44rem/1.25 var(--serif);color:var(--gold);margin-block:1.65rem .6rem}
+.role-index h3:first-of-type{margin-top:1rem}
+.intent-story #manifesto .kicker{letter-spacing:.14em}
+@media(max-width:760px){.aim-index{grid-template-columns:minmax(0,1fr);gap:1.65rem}.aim-index .ex-title{margin-bottom:1rem}.aim-text{font-size:1rem}}
+@media print{.aim-chooser label,.aim-select,.aim-start{display:none}.aim-index,.project-aim{break-inside:avoid}}

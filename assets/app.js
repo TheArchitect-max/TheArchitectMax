@@ -142,7 +142,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r21',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='more'?'2712r26':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
@@ -164,11 +164,11 @@
  if(!entry||!home)return;
  const path=location.pathname.replace(/index[.]html$/,'').split(/\/(?:nl|en)\//).pop();
  const target=path.match(/^(collection|interviews)\/([a-z0-9-]+)\/(?:(display|factsheet)\/)?$/);
- if(!(target&&document.querySelector('.project-tabs'))&&!['compare/','collection/','contact/'].includes(path))return;
+ if(!(target&&document.querySelector('.project-tabs'))&&!['about/philosophy/','compare/','collection/','contact/'].includes(path))return;
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=2612r21',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=2712r26',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
@@ -281,6 +281,46 @@
     board.append(cards,tip,final,actions);return board;
   }
   const main=q('main'),foot=q('footer .end span:nth-child(2)');
+  if (path === 'about/philosophy/') {
+    const host=q('#project-aims');
+    if (!host || !t.aim) return;
+    const available=Object.keys(works).filter(id=>works[id].aim)
+      .sort((a,b)=>works[a].name.localeCompare(works[b].name,code));
+    if (!available.length) return;
+    const chooser=el('div','aim-chooser'), heading=el('h2','ex-title',t.chooser);
+    const select=el('select','aim-select'), label=el('label','eyebrow',t.pick);
+    label.htmlFor=select.id='aim-project';
+    for (const id of available) select.add(new Option(works[id].name,id));
+    const requested=query.get('project');
+    select.value=available.includes(requested)?requested:'chryseis';
+    const result=el('div','aim-preview'), focus=el('div','aim-focus');
+    const title=el('h3','aim-name'), detail=say(el('p','aim-text'));
+    const next=link(route(select.value,''),t.open,'ex-link');
+    focus.setAttribute('aria-live','polite');focus.setAttribute('aria-atomic','true');
+    focus.append(title,detail);
+    result.append(el('div','eyebrow',t.aim),focus,next);
+    chooser.append(heading,label,select);
+    const draw=()=>{
+      const id=select.value, r=works[id];
+      title.textContent=r.name+' · '+r.title;
+      detail.textContent=r.aim;
+      next.href=link(route(id,''),'').href;
+      next.textContent=t.open+' · '+r.name+' →';
+    };
+    select.addEventListener('change',()=>{
+      document.dispatchEvent(new Event('listen:stop'));
+      draw();
+      document.dispatchEvent(new Event('feature:change'));
+      const here=new URL(location.href);
+      here.searchParams.set('project',select.value);
+      here.hash='project-aims';
+      try {history.replaceState(history.state,'',here)} catch {}
+    });
+    draw();
+    host.replaceChildren(chooser,result);
+    if (location.hash==='#project-aims') requestAnimationFrame(()=>host.scrollIntoView());
+    return;
+  }
   if(foot && path!=='compare/')foot.textContent=t.today;
   if(path==='compare/'){
     const section=el('section','duet');section.id='compare';
@@ -349,6 +389,12 @@
     const proof=link(route(id,'factsheet')+'#evidence',t.result);
     if(type==='profile'){
       
+      if (record.aim && t.aim) {
+        const aim=el('section','project-aim');
+        aim.id='long-term-goal';
+        aim.append(el('h2','eyebrow',t.aim),say(el('p','aim-text',record.aim)));
+        txt.append(aim);
+      }
       tags.append(show,proof);txt.append(tags);
     }else{
       const cover=q('figure.painting',intro);
