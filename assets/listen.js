@@ -1,4 +1,9 @@
-;(()=>{const readerURL=document.currentScript?.src;const listenNow=()=>{
+;(()=>{
+const readerURL=document.currentScript?.src;
+const site=window.tamPages;
+function reader(){
+const on=site?.on || ((target,...args)=>target.addEventListener(...args));
+const listenNow=()=>{
 /* Playback uses visible editorial text only. Optional voices must be local. */
 (() => {
   'use strict';
@@ -56,10 +61,10 @@
   function dismiss(e) { if (expanded && !expanded.group.contains(e.target)) collapse(); }
   if(mast) {
     mast.querySelector('.tools').before(audioBar);
-    document.addEventListener('click',dismiss);
-    document.addEventListener('focusin',dismiss);
-    document.addEventListener('keydown',e=>{ if (e.key==='Escape' && expanded) collapse(true); });
-    window.addEventListener('pagehide',()=>collapse());
+    on(document,'click',dismiss);
+    on(document,'focusin',dismiss);
+    on(document,'keydown',e=>{ if (e.key==='Escape' && expanded) collapse(true); });
+    on(window,'pagehide',()=>collapse());
   }
   // Music and speech have separate, language-independent preferences.
   const levelLabels = ({
@@ -132,8 +137,10 @@
     }, 0);
     const total = Math.floor(duration / 60) + ':' + String(duration % 60).padStart(2, '0');
     // Resume only when the bookmarked recording is still available.
+    const prior = site?.music?.release();
+    const channel = new AbortController();
     const storage = 'TAM.bwv1007.v1.';
-    const store = key => key === 'time' || key === 'track' ? sessionStorage : localStorage;
+    const store = key => key === 'volume' ? localStorage : sessionStorage;
     function load(key) {
       try { return store(key).getItem(storage+key); } catch { return null; }
     }
@@ -143,9 +150,9 @@
     const defaultMusic = .20;
     const readLevel = () => storedLevel(storage+'volume',defaultMusic,.5);
     const readTrack = () => Math.max(0,tracks.findIndex(item => item.file === load('track')));
-    let level = readLevel(), index = readTrack(), reading = false;
+    let level = prior?.level ?? readLevel(), index = prior?.index ?? readTrack(), reading = false;
     const readOffset = () => tracks[index].file === load('track') ? Number(load('time')) : 0;
-    let track, request = 0, trying = false, lastSaved = 0, offset = readOffset();
+    let track = prior?.track, request = 0, trying = false, lastSaved = 0, offset = prior?.offset ?? readOffset();
     const title = t('Background music','Achtergrondmuziek');
     const listLabel = t('Playlist','Afspeellijst');
     const box = document.createElement('div');
@@ -266,8 +273,8 @@
     function outside(evt) {
       if (!panel.hidden && !box.contains(evt.target)) showList(false);
     }
-    document.addEventListener('click',outside);
-    document.addEventListener('focusin',outside);
+    on(document,'click',outside);
+    on(document,'focusin',outside);
     box.addEventListener('focusout',evt => {
       if (!box.contains(evt.relatedTarget)) box.removeAttribute('data-retain');
     });
@@ -290,10 +297,10 @@
       notice.textContent = message;
       if (message) dock?.open();
     }
-    document.addEventListener('scene-audio',()=>{pause();save('enabled','off');document.dispatchEvent(new Event('listen:stop'));});
+    on(document,'scene-audio',()=>{pause();document.dispatchEvent(new Event('listen:stop'));});
     // Keep the user's slider independent of temporary narration gain.
     // Use a separate gain node only on devices with fixed media volume.
-    let mixer, gainNode, fade;
+    let mixer=prior?.mixer, gainNode=prior?.gainNode, fade;
     function fixedLevelSupport() {
       const Audio = window.AudioContext || window.webkitAudioContext;
       try {
@@ -359,25 +366,32 @@
       fixedLevelSupport();
       track.setAttribute('playsinline','');
       track.hidden = true;
-      track.addEventListener('loadedmetadata',() => {
-        if (offset > 0 && offset < track.duration - 1) track.currentTime = offset;
+      if (site) document.body.appendChild(track);
+      else box.appendChild(track);
+      bindTrack();
+    }
+    function bindTrack() {
+      const listen=(name,handler)=>track.addEventListener(name,handler,{signal:channel.signal});
+      listen('playing',()=>{
+        if (trying && !track.paused) { trying=false;display(true); }
       });
-      track.addEventListener('timeupdate',() => {
+      listen('loadedmetadata',() => {
+        if (offset > 0 && offset < track.duration) track.currentTime = offset;
+      });
+      listen('timeupdate',() => {
         if (Date.now() - lastSaved > 2500) { lastSaved = Date.now(); bookmark(); }
       });
-      track.addEventListener('pause',() => { if (track.paused && !trying && !track.error && !notice.textContent) display(false); });
-      track.addEventListener('error',() => {
+      listen('pause',() => { if (track.paused && !trying && !track.error && !notice.textContent) display(false); });
+      listen('error',() => {
         if (!track.error || !track.src) return;
         ++request;
         trying = false;
-        save('enabled','off');
         display(false,t('Music unavailable. Try another track.','Muziek niet beschikbaar. Kies een ander nummer.'));
       });
-      track.addEventListener('ended',() => {
+      listen('ended',() => {
         if (!track.ended) return;
         select(index+1,true);
       });
-      box.appendChild(track);
     }
     async function play() {
       const current = ++request;
@@ -397,10 +411,8 @@
         await track.play();
         if (current !== request || track.paused) return;
         display(true);
-        save('enabled','on');
       } catch (error) {
         if (current !== request) return;
-        save('enabled','off');
         display(false,error.name === 'NotAllowedError' ?
           t('Select Music to resume playback.','Kies Muziek om verder te luisteren.') :
           t('Music unavailable. Try another track.','Muziek niet beschikbaar. Kies een ander nummer.'));
@@ -434,7 +446,6 @@
     button.addEventListener('click',() => {
       if (running()) {
         pause();
-        save('enabled','off');
       } else play();
     });
     find('stop').addEventListener('click',() => {
@@ -442,7 +453,6 @@
       offset=0;
       if (track && track.readyState>0) track.currentTime=0;
       save('time',0);
-      save('enabled','off');
     });
     slider.addEventListener('input',() => {
       level = Number(slider.value);
@@ -457,24 +467,54 @@
     function playlistLink() {
       if (['#afspeellijst','#playlist','#night','#nacht','#night-music'].includes(location.hash)) showList(true);
     }
-    window.addEventListener('hashchange',playlistLink);
+    on(window,'hashchange',playlistLink);
     playlistLink();
-    const resume = () => { display(false); };
-    window.addEventListener('pagehide',evt => {
+    // Keep a single media element (and its optional Web Audio mixer) in this tab.
+    // Rebuild only the controls and their translations on an internal visit.
+    function release() {
+      ++request;
+      clearInterval(fade);
+      channel.abort();
+      return {track,mixer,gainNode,index,level,offset,trying};
+    }
+    const here = () => location.pathname+location.search;
+    const handoff = url => save('destination',url.pathname+url.search);
+    if (site) site.music={running,release,element:()=>track,handoff};
+    function restore(fromCache) {
+      const kind=performance.getEntriesByType?.('navigation')[0]?.type;
+      const resume = load('playing')==='yes' &&
+        (fromCache || kind==='reload' || kind==='back_forward' || load('destination')===here());
+      save('destination','');
+      save('playing','');
+      display(false);
+      if (resume) play();
+    }
+    on(window,'pagehide',evt => {
+      save('playing',running()?'yes':'no');
       showList(false);pause();clearInterval(fade);fade=null;
       if (mixer && !evt.persisted) mixer.close().catch(()=>{});
     });
-    window.addEventListener('pageshow',evt => {
+    on(window,'pageshow',evt => {
       if (!evt.persisted) return;
-      index = readTrack();
-      offset = readOffset();
-      slider.value = String(readLevel());
+      index=readTrack();
+      offset=readOffset();
+      slider.value=String(readLevel());
       slider.dispatchEvent(new Event('input'));
       if (track) { track.removeAttribute('src'); track.load(); }
-      display(false);
-      resume();
+      restore(true);
     });
-    resume();
+    if (prior) {
+      if (track) {
+        bindTrack();
+        mix(false,true);
+        if (track.ended) select(index+1,true);
+        else if (track.error) display(false);
+        else if (prior.trying && track.readyState<3) {
+          trying=true;
+          pending(true);
+        } else display(!track.paused);
+      }
+    } else restore(false);
     return {box, mix};
   }
   const music = installMusic();
@@ -521,7 +561,7 @@
       })).filter(p => p.text);
   }
   const lines = passages();
-  document.addEventListener('feature:change',()=>{
+  on(document,'feature:change',()=>{
     const fresh=passages();
     if(fresh.length===lines.length){
       lines.splice(0,lines.length,...fresh);
@@ -1316,7 +1356,7 @@
       }
     }
   });
-  if (synth) synth.addEventListener?.('voiceschanged',() => {
+  if (synth?.addEventListener) on(synth,'voiceschanged',() => {
     if (recorded()) return;
     if (started && Object.keys(selected).length) {
       const live = localVoices().map(matched);
@@ -1328,21 +1368,23 @@
     refreshVoices();
     render();
   });
-  document.addEventListener('listen:stop',() => stop());
-  document.addEventListener('input',evt => {
+  on(document,'listen:stop',() => stop());
+  on(document,'input',evt => {
     if (started && !player.contains(evt.target) && !music?.box.contains(evt.target) && !evt.target.closest('.mc-deck, .media-level')) stop();
   });
-  document.addEventListener('click',evt => {
+  on(document,'click',evt => {
     if (started && evt.target.closest('.pager button, .finder .clear, .lang a, a[href*="index.html"], a[href^="#/"]')) stop();
   },true);
-  window.addEventListener('pagehide',() => {
+  function disposeReader() {
     stop();
     discardAudio();
     engine?.dispose();
     if (context && context.state !== 'closed') context.close().catch(() => {});
     context = engine = voiceGain = null;
-  });
-  window.addEventListener('pageshow',evt => {
+  }
+  on(window,'pagehide',disposeReader);
+  site?.signal.addEventListener('abort',disposeReader,{once:true});
+  on(window,'pageshow',evt => {
     if (!evt.persisted) return;
     voiceLevel = storedLevel(voiceKey,defaultVoice);
     applyVoiceLevel();
@@ -1352,4 +1394,9 @@
   initialise();
 })();
 
-};if(window.readingReady)window.readingReady.then(listenNow);else listenNow();})();
+};
+if(window.readingReady)window.readingReady.then(listenNow);else listenNow();
+}
+if (site) site.reader=reader;
+reader();
+})();
