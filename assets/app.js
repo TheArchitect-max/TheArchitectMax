@@ -1,3 +1,23 @@
+/* Internal navigation is enhanced only after the visitor starts music.
+   Each destination remains an ordinary standalone HTML document. */
+;(() => {
+ 'use strict';
+ const appURL = document.currentScript?.src;
+ const root = appURL && new URL('../',appURL);
+ const site = window.tamPages = {};
+ let lifetime, pending, mounted, ready = Promise.resolve();
+ function mountPage(){
+   lifetime = new AbortController();
+   site.signal = lifetime.signal;
+   site.on = (target,name,handler,capture=false) =>
+     target.addEventListener(name,handler,{capture,signal:site.signal});
+   const on = site.on;
+   window.readingReady = window.readWord = window.readingCode = undefined;
+   mounted = location.pathname+location.search;
+   const updateURL = (state,title,url) => {
+     history.replaceState(state,title,url);
+     mounted = location.pathname+location.search;
+   };
 /* Preserve saved comparisons and project pairs while keeping the entrance an index. */
 (() => {
  const home = document.querySelector('header .brand')?.href;
@@ -14,10 +34,10 @@
  }
  if(document.querySelector('main.atrium')){
    const forward=()=>{
-     if (location.hash==='#compare') location.replace(comparison(location).href);
+     if (location.hash==='#compare' && !follow(comparison(location))) location.replace(comparison(location).href);
    };
    forward();
-   window.addEventListener('hashchange',forward);
+   on(window,'hashchange',forward);
  }
 })();
 
@@ -46,7 +66,7 @@
    });
  }
  sync();
- small.addEventListener('change',sync);
+ on(small,'change',sync);
  menu.addEventListener('toggle',()=>{
    if(!menu.open){sync();menu.querySelector('.directory').scrollTop=0;}
  });
@@ -55,7 +75,7 @@
 /* Four pretranslated, same-origin reading editions. The two HTML originals remain usable without scripting. */
 (() => {
  'use strict';
- const script=document.currentScript?.src;
+ const script=appURL;
  const url=new URL(location.href);
  const opt=url.searchParams.get('lang');
  const nav=document.querySelector('nav.lang');
@@ -142,11 +162,11 @@
    sel.addEventListener('change',()=>{
      const dest=to(Object.hasOwn(choices,sel.value)?sel.value:'');
      if(sel.value==='nl')dest.pathname=new URL(nav.querySelector('[hreflang="nl"]').href).pathname;
-     location.assign(dest);
+     if(!follow(dest))location.assign(dest);
    });
    label.append(short,sel);nav.append(label);
    nav.classList.add('ready');
-   window.addEventListener('pageshow',()=>{sel.value=current});
+   on(window,'pageshow',()=>{sel.value=current});
  }
  if(!extra){picker();return}
  const base=new URL('./languages/',script);
@@ -175,7 +195,7 @@
 
 /* Local editorial supplements. No project code or live research service runs in these scenes. */
 (()=>{
- const entry=document.currentScript?.src, home=document.querySelector('header .brand')?.href;
+ const entry=appURL, home=document.querySelector('header .brand')?.href;
  if(!entry||!home)return;
  const path=location.pathname.replace(/index[.]html$/,'').split(/\/(?:nl|en)\//).pop();
  const target=path.match(/^(collection|interviews)\/([a-z0-9-]+)\/(?:(display|factsheet)\/)?$/);
@@ -227,8 +247,9 @@
       nodes.forEach(o=>{try{o.stop()}catch{}});nodes=[];stop.hidden=true;bar.hidden=true;
     }
     stop.onclick=end;
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});window.addEventListener('pagehide',end);
-    document.addEventListener('click',ev=>{if(!board.contains(ev.target))end()},true);
+    on(document,'visibilitychange',()=>{if(document.hidden)end()});on(window,'pagehide',end);
+    site.signal.addEventListener('abort',()=>{end();ctx?.close().catch(()=>{})});
+    on(document,'click',ev=>{if(!board.contains(ev.target))end()},true);
     function tone(f,start,d,v){
       for(const [partial,gain,decay] of [[1,1,1],[2,.29,.45],[3,.11,.34],[4,.042,.3],[5,.025,.21]]){
         const osc=ctx.createOscillator(),amp=ctx.createGain();
@@ -329,7 +350,7 @@
       const here=new URL(location.href);
       here.searchParams.set('project',select.value);
       here.hash='project-aims';
-      try {history.replaceState(history.state,'',here)} catch {}
+      try {updateURL(history.state,'',here)} catch {}
     });
     draw();
     host.replaceChildren(chooser,result);
@@ -368,7 +389,7 @@
         here.searchParams.set('right',sels[1].value);
         here.hash='';
         if(here.protocol==='https:'||here.protocol==='http:'){
-          try{history.replaceState(history.state,'',here)}catch{}
+          try{updateURL(history.state,'',here)}catch{}
         }
       });
       sels.push(sel);cards.push(card);wrap.append(lab,sel,card);grid.append(wrap);
@@ -475,9 +496,9 @@
  }
  const close=(exception)=>drops.forEach(d=>{if(d!==exception)d.open=false;});
  drops.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)close(d);}));
- document.addEventListener('click',e=>{if(!e.target.closest('header details'))close();});
- document.addEventListener('focusin',e=>{if(!e.target.closest('header details'))close();});
- document.addEventListener('keydown',e=>{
+ on(document,'click',e=>{if(!e.target.closest('header details'))close();});
+ on(document,'focusin',e=>{if(!e.target.closest('header details'))close();});
+ on(document,'keydown',e=>{
    if(e.key==='Escape'){
      const d=drops.find(d=>d.open);
      if(d){close();$('summary',d).focus();}
@@ -544,7 +565,7 @@
       }
       // A filter or page chosen by the visitor supersedes a previously followed book link.
       if(!followBook&&bookAnchor()&&location.protocol!=='file:'){
-        try{history.replaceState(null,'',location.pathname+location.search+'#library');}catch{}
+        try{updateURL(history.state,'',location.pathname+location.search+'#library');}catch{}
       }
       num=Math.min(Math.max(1,total),Math.max(1,num));
       const first=(num-1)*max;
@@ -581,7 +602,7 @@
       for(const [a,base] of links)a.setAttribute('href',base+query+location.hash);
       if(window.editionState)window.editionState(query);
       else if(location.protocol!=='file:'){
-        try{history.replaceState(null,'',location.pathname+query+(window.readingCode?(query?'&':'?')+'lang='+window.readingCode:'')+location.hash);}catch{}
+        try{updateURL(history.state,'',location.pathname+query+(window.readingCode?(query?'&':'?')+'lang='+window.readingCode:'')+location.hash);}catch{}
       }
       if(move){
         const focus=$('.results',box);focus.tabIndex=-1;focus.focus({preventScroll:true});
@@ -598,7 +619,7 @@
       change();(field||menu)?.focus();
     });
     bar.hidden=false;show(false,true);
-    if(library)window.addEventListener('hashchange',()=>{
+    if(library)on(window,'hashchange',()=>{
       if(!bookAnchor())return;
       const book=document.getElementById(location.hash.slice(1));
       if(!book||!box.contains(book))return;
@@ -623,7 +644,7 @@
    picker.addEventListener('submit',e=>{
      e.preventDefault();
      const found=numbers.get(issue.valueAsNumber);
-     if(found && day.value===found.dataset.day)location.assign(found.href);
+     if(found && day.value===found.dataset.day && !follow(found.href))location.assign(found.href);
    });
  }
  const draft=$('.compose');
@@ -709,7 +730,7 @@
     }
   };
   keep();
-  window.addEventListener('hashchange',keep);
+  on(window,'hashchange',keep);
 })();
 
 ;(() => {
@@ -774,7 +795,7 @@
      target.closest('.sector').open=true;target.open=true;
      requestAnimationFrame(()=>target.scrollIntoView());
    }
-   search();reveal();window.addEventListener('hashchange',reveal);
+   search();reveal();on(window,'hashchange',reveal);
  }
  if(window.readingReady)window.readingReady.then(setup);else setup();
 })();
@@ -784,7 +805,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
     event.preventDefault();
     if(location.hash&&/^https?:$/.test(location.protocol)){
-      try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+      try{updateURL(history.state,'',location.pathname+location.search)}catch{}
     }
     window.scrollTo({top:0,left:0,behavior:'instant'});
     document.querySelector('header .brand')?.focus({preventScroll:true});
@@ -821,4 +842,185 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
      status.textContent = document.getElementById('btc-manual').textContent;
    }
  });
+})();
+
+   ready = Promise.resolve(window.readingReady);
+ }
+ // Only replace the contents of the website's own published HTML routes.
+ function internal(url){
+   return root && /^https?:$/.test(location.protocol) && url.origin===location.origin &&
+     url.pathname.startsWith(root.pathname) &&
+     /^(en|nl)\/(?:[a-zA-Z0-9_-]+\/)*(?:index\.html)?$/.test(url.pathname.slice(root.pathname.length));
+ }
+ function follow(value){
+   const url = new URL(value,location.href);
+   if (!site.music?.running() || !internal(url) || !site.reader) return false;
+   visit(url,false);
+   return true;
+ }
+ function snapshot(){
+   const tree = document.querySelector('.project-tree');
+   const state = {scroll:scrollY};
+   if (tree) {
+     state.query = document.getElementById('tree-query')?.value;
+     state.open = [...tree.querySelectorAll('details[open][id]')].map(n=>n.id);
+   }
+   history.replaceState({...history.state,tamView:state},'',location.href);
+ }
+ function position(view){
+   const tree = document.querySelector('.project-tree');
+   if (view && tree && view.open) {
+     const field = document.getElementById('tree-query');
+     if (field && view.query) {
+       field.value=view.query;
+       field.dispatchEvent(new Event('input',{bubbles:true}));
+     }
+     tree.querySelectorAll('details[id]').forEach(n=>{n.open=view.open.includes(n.id)});
+   }
+   const main = document.querySelector('main');
+   const anchor = document.getElementById(location.hash.slice(1));
+   const target = anchor || main;
+   if (!target.hasAttribute('tabindex') && target.tabIndex<0) target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   if (view) window.scrollTo({top:view.scroll,left:0,behavior:'instant'});
+   else if (anchor && anchor.id!=='top') anchor.scrollIntoView({block:'start',behavior:'instant'});
+   else window.scrollTo({top:0,left:0,behavior:'instant'});
+ }
+ function updateHead(next,url){
+   // Shared styles and icons stay loaded. Pin them before the page depth changes.
+   for(const node of document.head.querySelectorAll('link[href]')){
+     if (node.rel==='canonical'||node.rel==='alternate'||node.hasAttribute('data-page-css')||
+         /\/(?:catalogue|research)\.css(?:\?|$)/.test(node.href)) node.remove();
+     else if (!node.getAttribute('href').startsWith('http')) node.href=node.href;
+   }
+   document.head.querySelectorAll('meta[name=description],style,script[data-page-script]').forEach(n=>n.remove());
+   document.title = next.title;
+   for (const n of next.head.querySelectorAll('link[rel=canonical],link[rel=alternate],meta[name=description],style,link[rel=stylesheet]')){
+     if(n.rel==='stylesheet'){
+       const href=new URL(n.getAttribute('href'),url);
+       if(!['research.css','catalogue.css'].some(file=>href.pathname===new URL(file,appURL).pathname) ||
+          href.origin!==location.origin)continue;
+       n.href=href.href;n.dataset.pageCss='';
+     } else if(n.hasAttribute('href')) n.href=new URL(n.getAttribute('href'),url).href;
+     document.head.append(n);
+   }
+ }
+ // The two page-specific scripts are loaded only where used, from fixed local paths.
+ function supplement(name){
+   return new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.dataset.pageScript='';
+     script.onload=resolve;script.onerror=reject;
+     script.src=new URL(name,appURL).href;
+     document.head.append(script);
+   });
+ }
+ function renderPage(next,url,back){
+   const view = back ? history.state?.tamView : null;
+   const extras = [...next.scripts].map(n=>n.getAttribute('src')||'');
+   next.querySelectorAll('script').forEach(n=>n.remove());
+   if (!back) snapshot();
+   lifetime.abort();
+   updateHead(next,url);
+   if (!back) history.pushState({tamView:null},'',url);
+   document.documentElement.lang=next.documentElement.lang;
+   delete document.documentElement.dataset.reading;
+   document.body.className=next.body.className;
+   // Removing the audio node even momentarily causes some browsers to pause it.
+   const audio = site.music.element();
+   for (const node of [...document.body.childNodes]) if(node!==audio) node.remove();
+   const content=document.createDocumentFragment();
+   content.append(...next.body.childNodes);
+   document.body.prepend(content);
+   mountPage();
+   const signal=site.signal;
+   site.reader();
+   const tasks=[ready];
+   if (extras.some(src=>src.includes('/assets/catalogue.js'))) tasks.push(supplement('catalogue.js?v=b9e2cde760'));
+   if (extras.some(src=>src.includes('/assets/observatory.js'))) tasks.push(supplement('observatory.js?v=d3c1bb9d5d'));
+   ready=Promise.all(tasks).then(()=>{
+     if(signal.aborted)return;
+     // This initializer normally runs on DOMContentLoaded in the contact page.
+     contactCopy();
+     position(view);
+   });
+   return ready;
+ }
+ async function visit(url,back){
+   pending?.abort();
+   const current = pending = new AbortController();
+   const timeout=setTimeout(()=>current.abort('timeout'),20000);
+   try {
+     const response=await fetch(url,{mode:'same-origin',credentials:'omit',redirect:'error',
+       signal:current.signal,referrerPolicy:'no-referrer'});
+     if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw Error('Route unavailable');
+     const markup=await response.text();
+     const next=new DOMParser().parseFromString(markup,'text/html');
+     if (!next.querySelector('header#top .bar') || !next.querySelector('main') ||
+         !next.querySelector('[data-player]') || next.querySelector('base')) throw Error('Unknown template');
+     await ready;
+     if(current!==pending)return;
+     clearTimeout(timeout);
+     await renderPage(next,url,back);
+   }catch{
+     if (pending!==current) return;
+     // Leave unsupported responses, network errors and ordinary reloads to the browser.
+     site.music?.handoff(url);
+     if (back || location.href===url.href) location.reload();
+     else location.assign(url.href);
+   }finally{
+     clearTimeout(timeout);
+     if(pending===current)pending=null;
+   }
+ }
+ function contactCopy(){
+   const area=document.querySelector('.x-find');
+   if(!area)return;
+  const user=area.querySelector('[data-handle]');
+  const button=area.querySelector('button');
+  const status=area.querySelector('.x-feedback');
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+    status.textContent='';
+    try{
+      await navigator.clipboard.writeText(user.textContent);
+      status.textContent=area.querySelector('[data-success]').textContent;
+    } catch {
+      const selection=getSelection();
+      selection.selectAllChildren(user);
+      status.textContent=area.querySelector('[data-manual]').textContent;
+    }
+  });
+ }
+ mountPage();
+ document.addEventListener('click',event=>{
+   if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey || !site.music?.running())return;
+   const a=event.target.closest('a[href]');
+   if (!a || a.hasAttribute('download') || (a.target && a.target!=='_self') ||
+       a.relList.contains('external'))return;
+   const url=new URL(a.href);
+   if(url.pathname+url.search===mounted && url.origin===location.origin){
+     // Fragment links retain native disclosure, scrolling and history behavior.
+     pending?.abort();pending=null;
+     if(!url.hash){
+       event.preventDefault();
+       if (location.hash) {
+         const oldURL=location.href;
+         history.pushState(null,'',url);
+         window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:url.href}));
+       }
+       window.scrollTo({top:0,left:0,behavior:'instant'});
+     }
+     return;
+   }
+   if(follow(url)) event.preventDefault();
+ });
+ window.addEventListener('popstate',()=>{
+   pending?.abort();pending=null;
+   if(location.pathname+location.search!==mounted && site.music && internal(location)) {
+     visit(new URL(location.href),true);
+   }
+ });
+ window.addEventListener('pagehide',()=>{pending?.abort();pending=null});
 })();

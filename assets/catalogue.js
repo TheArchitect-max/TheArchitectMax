@@ -24,7 +24,7 @@
     if (notice) new MutationObserver(() => {
       status.textContent = notice.textContent;
     }).observe(notice, {childList:true, characterData:true, subtree:true});
-    const audio = () => dock.querySelector('audio');
+    const audio = () => window.tamPages?.music?.element() || dock.querySelector('audio');
     const timecode = time => Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
     // The original playlist places focus back on its trigger. Retain the visitor's place here.
     function activate(target, origin) {
@@ -103,7 +103,8 @@
     volume.addEventListener('input', syncLevel);
     // The audio element is created only on first play. Capture its non-bubbling events.
     for (const name of ['loadedmetadata','timeupdate','durationchange','emptied','seeked','error']) {
-      dock.addEventListener(name, clock, true);
+      if (window.tamPages?.music) window.tamPages.on(document.body,name,clock,true);
+      else dock.addEventListener(name,clock,true);
     }
     new MutationObserver(sync).observe(dock, {subtree:true, attributes:true, attributeFilter:['aria-current','aria-pressed']});
     sync();
