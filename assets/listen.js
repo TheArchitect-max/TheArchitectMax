@@ -6,6 +6,61 @@
   if (!player) return;
   const nl = document.documentElement.lang.toLowerCase().startsWith('nl');
   const t = (en, dutch) => nl ? dutch : (window.readWord?window.readWord(en):en);
+  // Keep the existing transports and their keyboard shortcuts together in the masthead.
+  const mast = document.querySelector('header#top .bar');
+  const audioBar = document.createElement('div');
+  audioBar.className = 'header-media';
+  let expanded = null;
+  function collapse(restore = false) {
+    if (!expanded) return;
+    const {trigger,panel} = expanded;
+    expanded = null;
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded','false');
+    if (restore) trigger.focus({preventScroll:true});
+  }
+  function mountTransport(id,label,options,inner,path) {
+    const group = document.createElement('div'), panel = document.createElement('div');
+    group.className = 'media-group media-'+id;
+    const key = document.createElement('button'), trigger = document.createElement('button');
+    key.type = trigger.type = 'button';
+    key.className = 'media-key'; trigger.className = 'media-more';
+    key.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg><svg class="media-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>';
+    key.append(label);
+    trigger.title = options;
+    trigger.setAttribute('aria-label',options);
+    trigger.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>';
+    panel.className = 'media-popup'; panel.id = 'media-'+id; panel.hidden = true;
+    trigger.setAttribute('aria-controls',panel.id);
+    trigger.setAttribute('aria-expanded','false');
+    group.append(key,trigger,panel);
+    panel.append(inner);
+    audioBar.append(group);
+    function open() {
+      if (!panel.hidden) return;
+      collapse();
+      const menu=mast.querySelector('.allmenu');
+      if (menu) menu.open=false;
+      expanded={trigger,panel,group};
+      panel.hidden=false;
+      trigger.setAttribute('aria-expanded','true');
+    }
+    trigger.addEventListener('click',()=>panel.hidden?open():collapse());
+    function state(on,description) {
+      key.setAttribute('aria-pressed',String(on));
+      key.title=description;
+      key.setAttribute('aria-label',description.startsWith(label) ? description : label+' · '+description);
+    }
+    return {key,open,state,panel};
+  }
+  function dismiss(e) { if (expanded && !expanded.group.contains(e.target)) collapse(); }
+  if(mast) {
+    mast.querySelector('.tools').before(audioBar);
+    document.addEventListener('click',dismiss);
+    document.addEventListener('focusin',dismiss);
+    document.addEventListener('keydown',e=>{ if (e.key==='Escape' && expanded) collapse(true); });
+    window.addEventListener('pagehide',()=>collapse());
+  }
   // Background music is independent of speech. Load one track only after opt-in.
   function installMusic() {
     const script = readerURL;
@@ -51,6 +106,7 @@
       '<span><span class="tam-music-state"></span><span class="tam-music-name" aria-live="polite"></span></span></button>' +
       control('next',t('Next track','Volgend nummer'),'M17 5h2v14h-2zM5 5v14l11-7z') +
       '<input type="range" min="0" max="0.5" step="0.01" class="tam-music-volume">' +
+      control('stop',t('Stop','Stop'),'M5 5h14v14H5z') +
       control('list',listLabel,'M3 5h18v2H3zm0 6h11v2H3zm0 6h11v2H3zm14-7l6 5-6 5z') +
       '<div class="tam-music-panel" id="tam-music-panel" hidden>' +
       '<div class="tam-music-heading"><strong>'+listLabel+'</strong>' +
@@ -61,6 +117,9 @@
     const button = find('toggle'), slider = find('volume'), notice = find('notice');
     const list = find('list'), panel = find('panel');
     slider.setAttribute('aria-label',t('Background music volume','Volume van de achtergrondmuziek'));
+    const dock = mast && mountTransport('music',t('Music','Muziek'),title+' · '+listLabel,box,
+      '<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.6" cy="17.8" rx="3.4" ry="2.8"/><ellipse cx="17.6" cy="14.8" rx="3.4" ry="2.8"/>');
+    if(dock) dock.key.onclick=()=>button.click();
     function describeVolume() {
       slider.setAttribute('aria-valuetext', Math.round(level / Number(slider.max) * 100) + '%');
     }
@@ -104,12 +163,11 @@
       else if (r.bottom > bottom) panel.scrollTop += Math.ceil(r.bottom-bottom);
     }
     function showList(open) {
+      if(open) dock?.open();
       panel.hidden = !open;
       list.setAttribute('aria-expanded',String(open));
       if (open) {
-        const rect = panel.getBoundingClientRect();
-        // Keep the entire inline popup and its trigger in view together.
-        if (rect.top < 0 || rect.bottom > innerHeight) box.scrollIntoView({block:'end',behavior:'instant'});
+        if(dock)dock.panel.scrollTop=0;
         focusTrack(index);
       }
     }
@@ -149,7 +207,9 @@
       const name = find('name');
       if (name.textContent !== item.short) name.textContent = item.short;
       items.forEach((entry,i) => entry.setAttribute('aria-current',String(i===index)));
+      dock?.state(playing,button.getAttribute('aria-label'));
       notice.textContent = message;
+      if (message) dock?.open();
     }
     document.addEventListener('scene-audio',()=>{pause();save('enabled','off');document.dispatchEvent(new Event('listen:stop'));});
     function mix(speaking) {
@@ -246,6 +306,13 @@
         save('enabled','off');
       } else play();
     });
+    find('stop').addEventListener('click',() => {
+      pause();
+      offset=0;
+      if (track && track.readyState>0) track.currentTime=0;
+      save('time',0);
+      save('enabled','off');
+    });
     slider.addEventListener('input',() => {
       level = Number(slider.value);
       describeVolume();
@@ -253,8 +320,7 @@
       mix(reading);
     });
     display(false);
-    const footer=document.querySelector('footer .wrap');
-    if(footer)footer.prepend(box);else document.body.appendChild(box);
+    if(!mast) document.body.append(box);
     box.classList.add('inline-player');
     document.body.classList.add('tam-has-music');
     function playlistLink() {
@@ -296,7 +362,16 @@
     if (node.tagName === 'BR') return ' ';
     return Array.from(node.childNodes, textOf).join('');
   }
+  const projectIndex=document.querySelector('main .project-tree');
   function passages() {
+    if (projectIndex) {
+      const shown=[...projectIndex.querySelectorAll('.sector:not([hidden]) > summary > span, .sector[open]:not([hidden]) .subfield:not([hidden]) > summary > span, .sector[open]:not([hidden]) .subfield[open]:not([hidden]) .leaf:not([hidden])')];
+      if(!shown.length) shown.push(document.querySelector('.tree-count'));
+      return shown.map(el=>({
+        el,role:'a',at:NaN,
+        text:el.matches('.leaf')?[...el.children].map(c=>c.textContent.trim()).join('. '):el.innerText.trim()
+      }));
+    }
     return Array.from(document.querySelectorAll('[data-say]'))
       .filter(el => el.getClientRects().length && !el.parentElement.closest('[data-say]'))
       .map(el => ({
@@ -316,7 +391,7 @@
   const interview = lines.some(p => p.role === 'q');
   const missing = t('No listening text is available.', 'Er is geen luistertekst beschikbaar.');
   if (!lines.length) { player.textContent = missing; return; }
-  const last = lines.length - 1;
+  let last = lines.length - 1;
   const recording = player.dataset.recording || '';
   const cuesValid = lines.every((p,i) => Number.isFinite(p.at) && (i ? p.at > lines[i - 1].at : p.at === 0));
   const audio = recording && cuesValid ? new Audio() : null;
@@ -388,6 +463,9 @@
     </div>
     <div role="status" class="lp-status"></div>`;
   const el = key => player.querySelector('.lp-'+key);
+  const reader = mast && mountTransport('speech',t('Listen','Voorlezen'),settings+' · '+transcript,player,
+    '<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>');
+  if(reader)reader.key.onclick=()=>el('toggle').click();
   if (builtin) {
     const samples = document.createElement('p');
     samples.className = 'lp-note';
@@ -446,7 +524,7 @@
         locale(v).split('-')[0] === lang.slice(0,2)) : [];
     } catch { return []; }
   }
-  const rows = lines.map((p,i) => {
+  function makeRow(p,i) {
     const item = document.createElement('li'), entry = document.createElement('button');
     entry.type = 'button';
     const cue = document.createElement('span'), body = document.createElement('span');
@@ -458,7 +536,25 @@
     el('lines').append(item);
     entry.onclick = () => jump(i);
     return entry;
-  });
+  }
+  const rows=lines.map(makeRow);
+  function refreshIndex() {
+    const fresh=passages();
+    if (lines.length===fresh.length && lines.every((p,i)=>p.el===fresh[i].el && p.text===fresh[i].text)) return;
+    stop();
+    position=0;cueIndex=-1;
+    lines.splice(0,lines.length,...fresh);
+    last=lines.length-1;
+    el('lines').replaceChildren();
+    rows.splice(0,rows.length,...lines.map(makeRow));
+    render();
+  }
+  if(projectIndex){
+    projectIndex.addEventListener('toggle',refreshIndex,true);
+    document.querySelector('#tree-query').addEventListener('input',refreshIndex);
+    document.querySelector('#tree-clear').addEventListener('click',refreshIndex);
+    document.querySelectorAll('.project-tree summary > span,.project-tree .leaf,.tree-count').forEach(n=>n.dataset.say='');
+  }
   let cueIndex = -1;
   function showCue() {
     if (cueIndex !== position) {
@@ -559,6 +655,7 @@
     return t('Saved voice unavailable. Using ', 'Bewaarde stem ontbreekt. Je hoort nu ')+choice+'.';
   }
   function settingsOpen(show) {
+    if(show) reader?.open();
     el('settings').hidden = !show;
     el('controls').setAttribute('aria-expanded',String(show));
     render();
@@ -577,6 +674,10 @@
     }
     toggle.setAttribute('aria-label',label+' · '+kind);
     toggle.disabled = isAudio && !ready;
+    if(reader){
+      reader.state(active,toggle.getAttribute('aria-label'));
+      reader.key.disabled=toggle.disabled;
+    }
     el('tools').hidden = !started && el('settings').hidden;
     el('progress').hidden = el('tools').hidden && !isAudio;
     el('stop').disabled = !started;
@@ -886,6 +987,7 @@
     } catch { fallback(ticket); }
   }
   function start() {
+    if(projectIndex)refreshIndex();
     const check = passages();
     if (check.length !== lines.length || check.some((p,i) => p.el !== lines[i].el || p.text !== lines[i].text ||
           p.role !== lines[i].role || (recorded() && p.at !== lines[i].at))) {
@@ -985,6 +1087,7 @@
   el('transcript').onclick = () => showText(el('text').hidden);
   el('locate').onclick = () => {
     const target = lines[position].el;
+    collapse();
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'center'});
