@@ -61,6 +61,63 @@
     document.addEventListener('keydown',e=>{ if (e.key==='Escape' && expanded) collapse(true); });
     window.addEventListener('pagehide',()=>collapse());
   }
+  // Music and speech have separate, language-independent preferences.
+  const levelLabels = ({
+    nl:['Muziekvolume','Stemvolume','Muziek dempen','Muziek weer hoorbaar maken','Stem dempen','Stem weer hoorbaar maken'],
+    de:['Musiklautstärke','Sprachlautstärke','Musik stummschalten','Musik wieder einschalten','Stimme stummschalten','Stimme wieder einschalten'],
+    fr:['Volume de la musique','Volume de la voix','Couper la musique','Rétablir la musique','Couper la voix','Rétablir la voix'],
+    es:['Volumen de la música','Volumen de la voz','Silenciar música','Activar sonido de la música','Silenciar voz','Activar sonido de la voz'],
+    it:['Volume della musica','Volume della voce','Disattiva audio della musica','Riattiva audio della musica','Disattiva audio della voce','Riattiva audio della voce']
+  })[document.documentElement.lang.slice(0,2)] ||
+    ['Music volume','Voice volume','Mute music','Unmute music','Mute voice','Unmute voice'];
+  function storedLevel(key,fallback,max=1) {
+    try {
+      const v = localStorage.getItem(key);
+      if (v?.trim() && +v >= 0 && +v <= max) return +v;
+    } catch {}
+    return fallback;
+  }
+  function saveLevel(key,value) {
+    try { localStorage.setItem(key,String(value)); } catch {}
+  }
+  function levelControl(dock,channel,initial,change,commit) {
+    if (!dock) return;
+    const voice = channel === 'speech';
+    const name = levelLabels[voice ? 1 : 0];
+    const key = 'TAM.level.v1.'+channel+'.last';
+    let previous = storedLevel(key,initial,100) || initial;
+    const strip = document.createElement('div');
+    strip.className = 'media-level';
+    strip.innerHTML =
+      '<button class="level-mute" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>'+
+      '<input type="range" min="0" max="100" step="'+(voice ? 1 : 2)+'"><span aria-hidden="true"></span>';
+    const [mute,range,value] = strip.children;
+    range.setAttribute('aria-label',name);
+    dock.panel.before(strip);
+    function show(percent) {
+      range.value = String(percent);
+      const n = Number(range.value);
+      if (n && n !== previous) {
+        previous = n;
+        saveLevel(key,n);
+      }
+      value.textContent = n+'%';
+      range.style.setProperty('--level',value.textContent);
+      range.setAttribute('aria-valuetext',value.textContent);
+      range.title = name+' · '+value.textContent;
+      mute.title = levelLabels[(voice ? 4 : 2)+(n ? 0 : 1)];
+      mute.setAttribute('aria-label',mute.title);
+      mute.classList.toggle('muted',!n);
+    }
+    range.addEventListener('input',()=>change(Number(range.value)));
+    if (commit) range.addEventListener('change',commit);
+    mute.addEventListener('click',()=>{
+      change(Number(range.value) ? 0 : previous);
+      commit?.();
+    });
+    return show;
+  }
   // Background music is independent of speech. Load one track only after opt-in.
   function installMusic() {
     const script = readerURL;
@@ -83,10 +140,8 @@
     function save(key, value) {
       try { store(key).setItem(storage+key,String(value)); } catch { /* Optional. */ }
     }
-    const readLevel = () => {
-      const value = load('volume');
-      return value?.trim() && +value >= 0 && +value <= 0.5 ? +value : 0.12;
-    };
+    const defaultMusic = .20;
+    const readLevel = () => storedLevel(storage+'volume',defaultMusic,.5);
     const readTrack = () => Math.max(0,tracks.findIndex(item => item.file === load('track')));
     let level = readLevel(), index = readTrack(), reading = false;
     const readOffset = () => tracks[index].file === load('track') ? Number(load('time')) : 0;
@@ -137,7 +192,13 @@
         dock?.state(false,loadingText);
       }
     }
+    const showMusic = levelControl(dock,'music',defaultMusic*200,percent=>{
+      // All three music controls (header, playlist and catalogue) share this input.
+      slider.value = String(percent/200);
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    });
     function describeVolume() {
+      showMusic?.(Math.round(level*200));
       slider.setAttribute('aria-valuetext', Math.round(level / Number(slider.max) * 100) + '%');
     }
     slider.value = String(level);
@@ -255,7 +316,7 @@
       const changed = reading !== speaking;
       reading = speaking;
       if (!track) return;
-      const target = tracks[index].gain * (reading ? Math.min(.04375, level * .3125) : level);
+      const target = tracks[index].gain * level * (reading ? .78 : 1);
       const duration = reading ? 110 : 280;
       if (gainNode) {
         const gain=gainNode.gain, now=mixer.currentTime;
@@ -407,8 +468,8 @@
       if (!evt.persisted) return;
       index = readTrack();
       offset = readOffset();
-      slider.value = String(level = readLevel());
-      describeVolume();
+      slider.value = String(readLevel());
+      slider.dispatchEvent(new Event('input'));
       if (track) { track.removeAttribute('src'); track.load(); }
       display(false);
       resume();
@@ -543,8 +604,39 @@
     <div role="status" class="lp-status"></div>`;
   const el = key => player.querySelector('.lp-'+key);
   const reader = mast && mountTransport('speech',t('Listen','Voorlezen'),settings+' · '+transcript,player,
-    '<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>');
+    '<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1Z M12 6v14"/>');
   if(reader)reader.key.onclick=()=>el('toggle').click();
+  const voiceKey = 'TAM.listen.v1.volume';
+  const defaultVoice = .14;
+  let voiceLevel = storedLevel(voiceKey,defaultVoice);
+  let voiceGain;
+  function applyVoiceLevel() {
+    showVoice?.(Math.round(100*voiceLevel));
+    if (audio) { try { audio.volume = voiceLevel; } catch {} }
+    if (voiceGain) {
+      const gain = voiceGain.gain, now = voiceGain.context.currentTime;
+      gain.cancelScheduledValues(now);
+      if (!voiceLevel || voiceGain.context.state !== 'running') gain.setValueAtTime(voiceLevel,now);
+      else gain.setTargetAtTime(voiceLevel,now,.012);
+    }
+  }
+  // Device voices snapshot volume when queued. Re-queue only after a gesture
+  // ends, from the last word boundary supplied by the device.
+  function retuneDevice() {
+    if (!speech || speech.builtIn || Math.abs(speech.volume-voiceLevel)<.00001) return;
+    const offset = speech._offset || 0;
+    cancelSpeech();
+    if (active) speak(token,offset);
+    else resumeOffset = offset;
+  }
+  const showVoice = levelControl(reader,'speech',defaultVoice*100,percent=>{
+    voiceLevel = percent/100;
+    saveLevel(voiceKey,voiceLevel);
+    applyVoiceLevel();
+    music?.mix(active && voiceLevel > 0);
+    if (!voiceLevel) retuneDevice();
+  },retuneDevice);
+  applyVoiceLevel();
   if (builtin) {
     const samples = document.createElement('p');
     samples.className = 'lp-note';
@@ -567,7 +659,7 @@
   el('modes').hidden = !recording;
   for (const x of [0.8, 0.9, 1, 1.15, 1.3]) speed.add(new Option(x.toLocaleString(lang)+'×', String(x)));
   const recorded = () => mode.value === 'audio';
-  // Persist explicit speed and voice choices only, never listening history.
+  // Persist explicit speed, volume and voice choices only, never listening history.
   const preference = key => 'TAM.listen.v1.'+lang+'.'+key;
   function remember(key,value) {
     try {
@@ -740,7 +832,7 @@
     render();
   }
   function render() {
-    music?.mix(active);
+    music?.mix(active && voiceLevel > 0);
     const isAudio = recorded();
     const answer = el('a').value;
     const kind = isAudio ? original : internal(answer)
@@ -807,7 +899,7 @@
     while (index < last && lines[index + 1].at <= audio.currentTime) index++;
     if (position !== index) { position = index; render(); } else updateTime();
   }
-  let context, engine, watchdog, prepared;
+  let context, engine, watchdog, prepared, resumeOffset = 0;
   function draft(index, offset) {
     const line = lines[index];
     if (!line || !internal(selected[line.role])) return;
@@ -846,6 +938,7 @@
   function cancel() {
     prepared = null;
     token++;
+    resumeOffset = 0;
     clearTimeout(timer);
     cancelSpeech();
     if (audio) audio.pause();
@@ -958,7 +1051,12 @@
   }
   // The model, engine and pronunciation data load only for built-in playback.
   function beginContext() {
-    if (!context || context.state === 'closed') context = new Context();
+    if (!context || context.state === 'closed') {
+      context = new Context();
+      voiceGain = context.createGain();
+      voiceGain.gain.value = voiceLevel;
+      voiceGain.connect(context.destination);
+    }
     return context.state === 'running' ? Promise.resolve() : context.resume();
   }
   // Recover at the current fragment. Never send text to a remote voice
@@ -1032,7 +1130,7 @@
       clearTimeout(watchdog);
       const source = job.source = context.createBufferSource();
       source.buffer = buffer;
-      source.connect(context.destination);
+      source.connect(voiceGain);
       source.onended = () => {
         source.disconnect();
         if (current()) completed(ticket,line,parts);
@@ -1062,7 +1160,7 @@
     render();
     if (active) speak(ticket);
   }
-  function speak(ticket) {
+  function speak(ticket,offset = 0) {
     if (!active || ticket !== token) return;
     const line = lines[position];
     if (!line.el.getClientRects().length || spokenText(line.el) !== line.text) {
@@ -1076,13 +1174,21 @@
     const voice = localVoices().find(v => matched(v) === selected[line.role]);
     if (!voice) return fallback(ticket);
     try {
-      const utterance = new SpeechSynthesisUtterance(parts[part]);
+      const phrase = parts[part];
+      if (offset >= phrase.length) offset = 0;
+      const utterance = new SpeechSynthesisUtterance(phrase.slice(offset));
+      utterance._offset = offset;
+      utterance.onboundary = event => {
+        if (event.charIndex >= 0 && offset+event.charIndex < phrase.length) {
+          utterance._offset = offset+event.charIndex;
+        }
+      };
       speech = utterance;
       utterance.lang = voice.lang;
       utterance.voice = voice;
       utterance.rate = Number(speed.value);
       utterance.pitch = dialogue || george(voice) ? 1 : 0.78;
-      utterance.volume = 1;
+      utterance.volume = voiceLevel;
       const current = () => token === ticket && speech === utterance;
       utterance.onstart = () => { if (current()) { utterance._started = true; clearTimeout(watchdog); } };
       utterance.onend = () => { if (current()) completed(ticket,line,parts); };
@@ -1130,7 +1236,8 @@
     }
     else {
       if (useBuiltIn() && !internal(selected[lines[position].role])) beginContext().catch(() => {});
-      speak(++token);
+      speak(++token,resumeOffset);
+      resumeOffset = 0;
     }
   }
   function jump(index, seconds) {
@@ -1223,7 +1330,7 @@
   });
   document.addEventListener('listen:stop',() => stop());
   document.addEventListener('input',evt => {
-    if (started && !player.contains(evt.target) && !music?.box.contains(evt.target) && !evt.target.closest('.mc-deck')) stop();
+    if (started && !player.contains(evt.target) && !music?.box.contains(evt.target) && !evt.target.closest('.mc-deck, .media-level')) stop();
   });
   document.addEventListener('click',evt => {
     if (started && evt.target.closest('.pager button, .finder .clear, .lang a, a[href*="index.html"], a[href^="#/"]')) stop();
@@ -1233,9 +1340,14 @@
     discardAudio();
     engine?.dispose();
     if (context && context.state !== 'closed') context.close().catch(() => {});
-    context = engine = null;
+    context = engine = voiceGain = null;
   });
-  window.addEventListener('pageshow',evt => { if (evt.persisted) initialise(); });
+  window.addEventListener('pageshow',evt => {
+    if (!evt.persisted) return;
+    voiceLevel = storedLevel(voiceKey,defaultVoice);
+    applyVoiceLevel();
+    initialise();
+  });
   settingsOpen(false);
   initialise();
 })();

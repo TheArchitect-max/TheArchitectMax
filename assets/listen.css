@@ -435,3 +435,58 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
 }
 header .media-popup .tam-music .tam-music-stop{order:1}
 header .media-popup .tam-music .tam-music-volume{width:auto;flex:1 1 calc(100% - 50px)}
+
+/* Each transport sits directly over its own independent volume control. */
+@media screen {
+ header .header-media .media-group:has(.media-level) {
+  display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;
+  grid-template-rows:auto auto;align-items:center;min-width:0;
+ }
+ header .header-media .media-group:has(.media-level) :is(button.media-more,button.media-key){min-height:38px}
+ header .header-media .media-group:has(.media-level) button.media-key{justify-self:end}
+ header .header-media .media-level{
+  grid-column:1/-1;display:grid;align-items:center;grid-template-columns:34px minmax(0,1fr) 36px;
+  width:clamp(146px,12vw,182px);justify-self:center;color:var(--gold);margin:0 0 2px;
+ }
+ header .header-media button.level-mute {
+  display:grid;place-items:center;min-height:34px;width:34px;margin:0;padding:0;
+  background:none;color:var(--gold);border:0;cursor:pointer
+ }
+ header .media-level button.level-mute:hover{color:var(--ivory)}
+ .level-mute.muted .waves,.level-mute:not(.muted) .silent{display:none}
+ header .media-level span{font:500 11px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;color:#e3c88e}
+ header .media-level input[type=range]{
+  cursor:pointer;appearance:none;-webkit-appearance:none;display:block;width:100%;margin:0;padding:0;min-width:0;
+  height:34px;min-height:0;border:0;border-radius:0;color:var(--gold);accent-color:var(--gold);
+  background:linear-gradient(to right,#dbb873 var(--level),#685434 var(--level)) center / 100% 3px no-repeat;
+  touch-action:pan-y;
+ }
+ header .media-level input[type=range]::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;width:13px;height:13px;
+  background:linear-gradient(145deg,#fff1ce,#c19a57);border:1px solid #e8cb91;border-radius:50%
+ }
+ header .media-level input[type=range]::-moz-range-thumb{
+  box-sizing:border-box;width:13px;height:13px;
+  background:linear-gradient(145deg,#fff1ce,#c19a57);border:1px solid #e8cb91;border-radius:50%
+ }
+ header .media-level :is(button,input):focus-visible{outline:2px solid var(--gold);outline-offset:-1px}
+}
+@media screen and (min-width:861px) and (max-width:970px){
+ html body header#top .bar:has(.header-media){column-gap:.6rem}
+ header .header-media .media-level{width:128px;grid-template-columns:30px minmax(0,1fr) 32px}
+ header .header-media button.level-mute{width:30px}
+ header .header-media .media-group:has(.media-level) button.media-key{gap:.35rem;font-size:.81rem;padding:0}
+}
+@media screen and (max-width:860px){
+ header .header-media .media-level{width:min(38vw,204px);grid-template-columns:36px minmax(0,1fr) 36px}
+ header .header-media .media-group:has(.media-level) :is(button.media-more,button.media-key){min-height:40px}
+ header .header-media button.level-mute,header .media-level input[type=range]{height:38px}
+ html:has(header .header-media .media-level){scroll-padding-top:156px}
+}
+@media screen and (max-width:400px){
+ header .header-media .media-level{width:42vw;grid-template-columns:32px minmax(0,1fr) 32px}
+ header .header-media button.level-mute{width:32px}
+}
+@media (forced-colors:active){
+ header .media-level input[type=range]{appearance:auto;background:none}
+}
