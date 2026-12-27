@@ -738,7 +738,7 @@ footer .edition-message{width:100%;padding-left:0}
 .intro:not(:has(figure)) .lead{max-width:64ch}
 .textonly .introtext{margin-inline:auto}
 .intro.ex-profile{padding-bottom:36px}
-.intro .specimen{min-height:245px;object-fit:cover;object-position:24% center}
+.intro .specimen{min-height:0;object-fit:contain;object-position:center}
 .intro.ex-profile .identity{font-size:clamp(1.5rem,2.7vw,2.5rem)}
 .ex-profile .ex-stamp{margin-top:18px}
 .intro:has(+.tabs) .listen{margin-top:1.25rem}
@@ -782,7 +782,6 @@ body .inline-player .tam-music-panel,body .inline-player .tam-music-notice:not(:
  .entries.projects,.paperlist{grid-template-columns:1fr;gap:14px}
  .entries.projects .projectrow{padding:20px;min-height:0}
  .finder .input,.finder select,.finder .ex-filter{flex:1 1 100%;width:100%;max-width:100%}
- .intro .specimen{min-height:0}
  .jump .fields{column-gap:1.5rem}
  .ending h2{max-width:none}.papers .sectionhead{align-items:baseline;gap:12px;flex-wrap:wrap}
  .jump,.papers,.ending{padding-block:36px}
