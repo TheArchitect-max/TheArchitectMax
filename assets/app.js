@@ -1,3 +1,26 @@
+/* Preserve saved comparisons and project pairs while keeping the entrance an index. */
+(() => {
+ const home = document.querySelector('header .brand')?.href;
+ if (!home) return;
+ const directory = new URL(home);
+ function comparison(src) {
+   const url = new URL('compare/index.html',directory);
+   url.search = src.search;
+   return url;
+ }
+ for (const link of document.querySelectorAll('a[href$="#compare"]')) {
+   const src = new URL(link.href);
+   if (src.origin===directory.origin && src.pathname===directory.pathname) link.href=comparison(src).href;
+ }
+ if(document.querySelector('main.atrium')){
+   const forward=()=>{
+     if (location.hash==='#compare') location.replace(comparison(location).href);
+   };
+   forward();
+   window.addEventListener('hashchange',forward);
+ }
+})();
+
 /* The shared portfolio menu and the static links on the main entry pages use the same route. */
 (() => {
  const home = document.querySelector('header .brand')?.href;
@@ -122,6 +145,7 @@
  const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+'2612r21',base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
+ if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -140,7 +164,7 @@
  if(!entry||!home)return;
  const path=location.pathname.replace(/index[.]html$/,'').split(/\/(?:nl|en)\//).pop();
  const target=path.match(/^(collection|interviews)\/([a-z0-9-]+)\/(?:(display|factsheet)\/)?$/);
- if(!(target&&document.querySelector('.project-tabs'))&&!['','collection/','contact/'].includes(path))return;
+ if(!(target&&document.querySelector('.project-tabs'))&&!['compare/','collection/','contact/'].includes(path))return;
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
@@ -257,8 +281,8 @@
     board.append(cards,tip,final,actions);return board;
   }
   const main=q('main'),foot=q('footer .end span:nth-child(2)');
-  if(foot)foot.textContent=t.today;
-  if(path===''){
+  if(foot && path!=='compare/')foot.textContent=t.today;
+  if(path==='compare/'){
     const section=el('section','duet');section.id='compare';
     const grid=el('div','duet-grid'), sels=[], cards=[];
     const sorted=Object.keys(works).sort((a,b)=>works[a].name.localeCompare(works[b].name,code));
@@ -268,7 +292,7 @@
       links.append(link(route(id,''),t.brief_go),link(route(id,'factsheet')+'#evidence',t.brief_evidence));
       box.replaceChildren(el('h3','',v.title));
       for(const [k,value] of [['target',v.audience],['basis',v.limit],['pilot',v.scene[6]],['metric',v.metric]]){
-        box.append(el('h4','eyebrow',t['brief_'+k]),el('p','',value));
+        box.append(el('h4','eyebrow',t['brief_'+k]),say(el('p','',value)));
       }
       box.append(links);
       for(const o of sels[1-i].options)o.disabled=o.value===id;
@@ -282,18 +306,20 @@
       for(const s of sorted)sel.add(new Option(works[s].name+' — '+works[s].title,s,false,s===id));
       sel.addEventListener('change',()=>{
         draw(i);
+        document.dispatchEvent(new Event('listen:stop'));
+        document.dispatchEvent(new Event('feature:change'));
         const here=new URL(location.href);
         here.searchParams.set('left',sels[0].value);
         here.searchParams.set('right',sels[1].value);
-        here.hash='compare';
+        here.hash='';
         if(here.protocol==='https:'||here.protocol==='http:'){
           try{history.replaceState(history.state,'',here)}catch{}
         }
       });
       sels.push(sel);cards.push(card);wrap.append(lab,sel,card);grid.append(wrap);
     }
-    section.append(el('h2','',t.brief_compare),el('p','',t.brief_compare_intro),grid);
-    if(q('#compare'))q('#compare').replaceWith(section);else q('#projects').after(section);draw(0);draw(1);
+    section.append(el('h1','',t.brief_compare),say(el('p','',t.brief_compare_intro)),grid);
+    q('#compare').replaceWith(section);draw(0);draw(1);
     if(location.hash==='#compare')requestAnimationFrame(()=>section.scrollIntoView());
     return;
   }

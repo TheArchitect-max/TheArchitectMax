@@ -1100,3 +1100,62 @@ header#top .directory h2{font-size:1.15rem;overflow-wrap:anywhere}
  header#top .bar .directory .menu-path:has(a[href*="observatory/index.html"]){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 header#top .major a[aria-current="page"],.menu-path a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em}
+
+/* Project index and editorial illustrations */
+main.atrium #projects{padding:clamp(1.45rem,3.8vw,4rem) 0 clamp(3rem,5vw,5rem)}
+main.atrium .tree-head{padding:0 0 1.5rem;align-items:center}
+main.atrium .tree-head h1{font-size:clamp(2.4rem,4.6vw,4.5rem);line-height:1.04;letter-spacing:-.043em}
+main.atrium .tree-search{margin:0}
+main.atrium .tree-search input{font-size:1rem}
+main.atrium .project-tree .sector>summary{min-height:clamp(66px,5.25vw,80px)}
+main.atrium .project-tree .sector>summary .faculty{flex-shrink:0}
+main.atrium .project-tree details{scroll-margin-top:.65rem}
+main.atrium .tree-head .tree-search>label{font-size:.89rem}
+main.atrium .leaf span{overflow-wrap:anywhere}
+main.atrium~footer .footline nav a:not([href*="privacy/"],[href*="copyright/"]){display:none}
+main.atrium~footer .footline nav{flex-wrap:wrap}
+main.atrium~footer .footline{justify-content:space-between}
+main.atrium~footer .end span:nth-child(2){display:none}
+main.atrium~footer{margin-top:0}
+#compare.duet h1{font-size:clamp(2.1rem,4.4vw,4.3rem);margin-bottom:1.1rem}
+#compare.duet{padding:clamp(1.1rem,3.5vw,3rem)}
+#compare.duet .duet-col h3{line-height:1.18}
+.gift-terms,.wrap>.intro.editorial{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding:clamp(2rem,4.5vw,4.5rem) 0}
+.gift-terms{border-top:1px solid var(--rule);align-items:start}
+.gift-terms p{font-size:clamp(1.05rem,1.23vw,1.16rem);line-height:1.74;max-width:65ch;color:#dfd3c3;margin-top:1.15rem}
+.gift-terms h2{font-size:clamp(2rem,3.6vw,3.45rem)}
+.gift-terms .btc-return{display:inline-flex;align-items:center;gap:.8rem;margin-top:1rem;min-height:44px}
+.research-page .btc-page .gift-link{display:inline-flex;gap:.6rem;min-height:44px;margin-top:1rem;align-items:center}
+.research-page .btc-page .gift-copy{font-size:.94rem;color:#d9cebb;margin-block:.6rem}
+.research-page .btc-page #btc-note{font-size:.98rem}
+.research-page .btc-page .network-only{color:var(--ivory);margin:0 0 .9rem}
+.research-page .btc-page h1{font-size:clamp(2.45rem,4.5vw,4.65rem);overflow-wrap:anywhere}
+.btc-page .support-address .btc-note + p{color:#c6baa9;line-height:1.65}
+.research-page .btc-page #bitcoin-address{padding-block:.8rem;margin-bottom:.75rem}
+.edition-art{max-width:100%;margin:0 auto;width:fit-content}
+.edition-art .canvas{padding:6px;border:1px solid #b99b6b85;box-shadow:0 12px 32px #0006;background:var(--panel);margin-inline:auto;width:fit-content;max-width:100%}
+.edition-art .canvas img,.wrap>.intro.editorial .edition-art .canvas img{width:auto;height:auto;max-width:100%;max-height:clamp(16rem,24vw,22rem);object-fit:contain}
+.edition-art figcaption{font-size:.83rem;line-height:1.5;margin:1rem 0 0;max-width:44ch}
+.edition-art figcaption cite{color:var(--ivory);display:block;font:400 1.27rem/1.26 var(--serif);margin-bottom:.2rem}
+.edition-art figcaption small{font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}
+.edition-art .zoom{min-width:42px;min-height:42px}
+.research-list .edition-art{margin:1.6rem 0 0}
+.research-list .edition-art .canvas{margin:0}
+.wrap>.intro.editorial .lead{max-width:38ch;line-height:1.55}
+@media(max-width:1000px){
+ .research-list .edition-art{margin:1.65rem auto 0}
+ .research-list .edition-art .canvas{margin:auto}
+}
+@media(max-width:760px){
+ main.atrium .tree-head h1{margin-bottom:1rem}
+ .gift-terms,.wrap>.intro.editorial{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+ .edition-art .canvas img,.wrap>.intro.editorial .edition-art .canvas img{max-height:15rem}
+ .edition-art figcaption{font-size:.8rem}
+ .research-page .btc-page h1{font-size:clamp(2rem,8vw,3.5rem)}
+ main.atrium .tree-search{width:100%;max-width:none}
+ main.atrium .tree-head{display:block}
+ main.atrium .project-tree .sector>summary{min-height:62px}
+}
+
+.research-page .btc-page .gift-key{border-left:2px solid var(--gold);padding-left:1rem;color:#e5d7c3;margin-top:1.55rem;font-size:1.04rem;line-height:1.6;max-width:42ch}
+.edition-art figcaption cite:after{content:none}

@@ -344,3 +344,94 @@ html:has(.tam-music) {scroll-padding-bottom: 5rem}
  body .inline-player .tam-music-volume{min-width:40px}
  body:has(.inline-player[data-retain]){padding-bottom:72px}
 }
+
+/* Shared masthead. The controls remain in the page header even during playback. */
+@media screen {
+ html body header#top .bar:has(.header-media) {
+  display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"brand media tools";align-items:center;
+  gap:0 clamp(1.2rem,3vw,3rem);min-height:0;
+ }
+ header .bar>.brand{grid-area:brand;justify-self:start;min-height:74px}
+ header .bar>.tools{grid-area:tools}
+ header .header-media{grid-area:media;display:flex;align-items:center;gap:1.15rem;justify-content:center}
+ header .media-group {display:flex;align-items:center}
+ header .header-media button.media-key,header .header-media button.media-more{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:transparent;
+  font:500 .89rem/1.2 system-ui,sans-serif;letter-spacing:0;border:0;border-radius:0;color:var(--ivory);gap:.55rem;
+  padding:.25rem .25rem .25rem .4rem;white-space:nowrap;cursor:pointer
+ }
+ header .header-media button.media-more{width:36px;color:var(--gold);padding:0}
+ .media-key>svg{height:20px;width:20px;color:var(--gold)}
+ .media-more svg{height:15px;width:15px}
+ .media-key[aria-pressed=false] svg.media-pause,.media-key[aria-pressed=true] svg:first-child{display:none}
+ header .header-media button.media-key:is(:hover,[aria-pressed=true]),header .header-media button.media-more:hover{color:#edd297}
+ .media-more[aria-expanded=true] svg{transform:rotate(180deg)}
+ header .header-media button:disabled{opacity:.55;cursor:default}
+ .media-popup{position:absolute;inset:100% max(1rem,calc((100vw - var(--span))/2)) auto auto;
+   width:min(30rem,calc(100vw - 2rem));max-height:calc(100vh - 128px);max-height:calc(100dvh - 100% - .5rem);overflow:auto;
+   background:var(--panel);border:1px solid var(--rule);border-top-color:var(--gold);box-shadow:0 18px 34px #000b;padding:1rem;
+   z-index:12;scroll-padding-block:1rem}
+ .media-popup[hidden]{display:none!important}
+ .media-popup [data-player]{margin:0!important}
+ .media-popup .lp-row{justify-content:space-between}
+ .media-popup .lp-lines{max-height:min(32dvh,17rem)}
+ .media-popup .lp-controls,.media-popup .lp-tools button,.media-popup .lp-transcript{min-height:42px}
+ .media-popup select{max-width:100%}
+ .media-popup .lp-status{overflow-wrap:anywhere}
+ html body.tam-has-music:has(header .inline-player){padding-bottom:0}
+ html:has(header .header-media){scroll-padding-bottom:0;scroll-padding-top:128px}
+ html body header .media-popup .tam-music.inline-player,
+ html body header .media-popup .tam-music.inline-player:is([data-retain],:has(.tam-music-toggle[aria-pressed=true])){
+   position:static;inset:auto;display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;
+   width:100%;height:auto;max-width:none;transform:none;gap:.45rem .15rem;box-shadow:none;background:none;border:0;padding:0;margin:0
+ }
+ header .media-popup .tam-music button{min-width:40px;min-height:44px}
+ header .media-popup .tam-music .tam-music-toggle[aria-pressed]{flex:1 1 36%;min-width:0;margin:0}
+ header .media-popup .tam-music .tam-music-volume{width:100%;height:34px;order:1;margin:0}
+ header .media-popup .tam-music .tam-music-panel,header .media-popup .tam-music .tam-music-notice:not(:empty){
+   position:relative!important;order:2;width:100%;max-width:none;inset:auto!important;transform:none!important;box-shadow:none;
+   max-height:42vh;max-height:42dvh;flex-basis:100%;margin:0;overflow:auto
+ }
+ header .media-popup .tam-music-heading{top:0;gap:.25rem}
+ header .media-popup .tam-music-panel button{white-space:normal;overflow-wrap:anywhere}
+ header .media-popup .tam-music-panel li button{width:100%;padding-inline:.4rem;min-height:48px}
+ header .media-popup .tam-music .tam-music-toggle>span{min-width:0}
+ header .media-popup .tam-music-name{white-space:normal;overflow-wrap:anywhere}
+ header .media-popup .tam-music-notice{overflow-wrap:anywhere}
+}
+@media screen and (min-width:971px){
+ html body header#top .bar:has(.header-media){grid-template-areas:"brand media tools" "sections sections sections"}
+ html body header#top .bar:has(.header-media) .major{grid-area:sections;display:flex;justify-content:space-between;align-items:center;gap:0 .7rem;
+  margin:0;padding:0;border-top:1px solid var(--rule);width:100%;font-size:clamp(.8rem,1.05vw,.95rem)}
+ header .major a{min-height:42px}
+}
+@media screen and (max-width:970px){
+ html body header#top .bar .major{display:none}
+ html body header#top .bar:has(.header-media){column-gap:1rem}
+ header .header-media{gap:.4rem}
+ header .bar>.brand{min-height:67px}
+ html:has(header .header-media){scroll-padding-top:84px}
+}
+@media screen and (max-width:860px){
+ html body header#top .bar:has(.header-media){grid-template-areas:"brand tools" "media media";grid-template-columns:1fr auto;column-gap:.45rem}
+ header .bar>.brand{min-height:64px}
+ header .header-media{gap:0;border-top:1px solid var(--rule);justify-content:stretch;min-height:44px}
+ header .media-group{flex:1;justify-content:center}
+ header .media-group+.media-group{border-left:1px solid var(--rule)}
+ header .header-media button.media-more{width:42px}
+ .media-popup{right:50%;transform:translateX(50%)}
+ html:has(header .header-media){scroll-padding-top:120px}
+}
+@media screen and (max-width:460px){
+ header .header-media button.media-key{gap:.35rem;font-size:.81rem;padding:0}
+ header .header-media button.media-more{width:36px}
+ .media-popup{width:calc(100vw - 1rem);padding:.75rem}
+ .media-popup .tam-music-heading .tam-music-total{display:none}
+}
+@media print{.header-media{display:none!important}}
+@media screen and (min-width:861px){
+ .media-music .media-popup{right:calc(max(6.25vw,(100vw - var(--span))/2) + 15rem)}
+ .media-speech .media-popup{right:calc(max(6.25vw,(100vw - var(--span))/2) + 6.5rem)}
+}
+header .media-popup .tam-music .tam-music-stop{order:1}
+header .media-popup .tam-music .tam-music-volume{width:auto;flex:1 1 calc(100% - 50px)}
