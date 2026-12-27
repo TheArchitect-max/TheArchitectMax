@@ -65,7 +65,7 @@
   function installMusic() {
     const script = readerURL;
     if (!script || !/^(?:https?|file):/.test(script)) return null;
-    const tracks = [{"file":"satie-gymnopedie-1.mp3","length":"3:25","en":["Satie · Gymnopédie 1","Erik Satie · Gymnopédie № 1","Teknopazzo"],"nl":["Satie · Gymnopédie 1","Erik Satie · Gymnopédie № 1","Teknopazzo"],"gain":0.57544},{"file":"bach-bwv-846.mp3","length":"2:43","en":["Bach · BWV 846","J. S. Bach · Prelude in C major","BWV 846 · Kimiko Ishizaka"],"nl":["Bach · BWV 846","J. S. Bach · Prélude in C majeur","BWV 846 · Kimiko Ishizaka"],"gain":0.660693},{"file":"mendelssohn-venetian-gondola-song-op30-6.mp3","length":"3:06","en":["Mendelssohn","F. Mendelssohn · Gondellied","Op. 30 № 6 · Membeth"],"nl":["Mendelssohn","F. Mendelssohn · Gondellied","Op. 30 № 6 · Membeth"],"gain":0.707946},{"file":"bach-bwv-854.mp3","length":"1:45","en":["Bach · BWV 854","J. S. Bach · Prelude in E major","BWV 854 · Kimiko Ishizaka"],"nl":["Bach · BWV 854","J. S. Bach · Prélude in E majeur","BWV 854 · Kimiko Ishizaka"],"gain":0.707946},{"file":"bach-bwv-849.mp3","length":"2:58","en":["Bach · BWV 849","J. S. Bach · Prelude in C-sharp minor","BWV 849 · Kimiko Ishizaka"],"nl":["Bach · BWV 849","J. S. Bach · Prélude in cis mineur","BWV 849 · Kimiko Ishizaka"],"gain":0.699842},{"file":"chopin-nocturne-9-2.mp3","length":"3:56","en":["Chopin · Nocturne","F. Chopin · Nocturne in E-flat major","Op. 9 № 2 · Membeth"],"nl":["Chopin · Nocturne","F. Chopin · Nocturne in Es majeur","Op. 9 № 2 · Membeth"],"gain":0.668344},{"file":"bach-bwv-869.mp3","length":"2:28","en":["Bach · BWV 869","J. S. Bach · Prelude in B minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 869","J. S. Bach · Prelude in b klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-bwv-863.mp3","length":"2:02","en":["Bach · BWV 863","J. S. Bach · Prelude in G-sharp minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 863","J. S. Bach · Prelude in gis klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-bwv-857.mp3","length":"2:53","en":["Bach · BWV 857","J. S. Bach · Prelude in F minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 857","J. S. Bach · Prelude in f klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-goldberg-21.mp3","length":"3:55","en":["Bach · Var. 21","J. S. Bach · Goldberg Variation 21","Kimiko Ishizaka · piano"],"nl":["Bach · Var. 21","J. S. Bach · Goldbergvariatie 21","Kimiko Ishizaka · piano"],"gain":0.944061},{"file":"bach-goldberg-15.mp3","length":"4:33","en":["Bach · Var. 15","J. S. Bach · Goldberg Variation 15","Kimiko Ishizaka · piano"],"nl":["Bach · Var. 15","J. S. Bach · Goldbergvariatie 15","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-bwv-867.mp3","length":"2:28","en":["Bach · BWV 867","J. S. Bach · Prelude in B-flat minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 867","J. S. Bach · Prelude in bes klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-goldberg-25.mp3","length":"9:18","en":["Bach · Var. 25","J. S. Bach · Goldberg Variation 25","Kimiko Ishizaka · piano"],"nl":["Bach · Var. 25","J. S. Bach · Goldbergvariatie 25","Kimiko Ishizaka · piano"],"gain":0.707946},{"file":"bach-goldberg-aria.mp3","length":"5:00","en":["Bach · Aria","J. S. Bach · Goldberg · Aria","BWV 988 · Kimiko Ishizaka"],"nl":["Bach · Aria","J. S. Bach · Goldberg · Aria","BWV 988 · Kimiko Ishizaka"],"gain":0.699842}].map(row => {
+    const tracks = [{"file":"bach-bwv-854.mp3","length":"1:45","en":["Bach · BWV 854","J. S. Bach · Prelude in E major","BWV 854 · Kimiko Ishizaka"],"nl":["Bach · BWV 854","J. S. Bach · Prélude in E majeur","BWV 854 · Kimiko Ishizaka"],"gain":0.707946},{"file":"mendelssohn-venetian-gondola-song-op30-6.mp3","length":"3:06","en":["Mendelssohn","F. Mendelssohn · Gondellied","Op. 30 № 6 · Membeth"],"nl":["Mendelssohn","F. Mendelssohn · Gondellied","Op. 30 № 6 · Membeth"],"gain":0.707946},{"file":"bach-bwv-846.mp3","length":"2:43","en":["Bach · BWV 846","J. S. Bach · Prelude in C major","BWV 846 · Kimiko Ishizaka"],"nl":["Bach · BWV 846","J. S. Bach · Prélude in C majeur","BWV 846 · Kimiko Ishizaka"],"gain":0.660693},{"file":"satie-gymnopedie-1.mp3","length":"3:25","en":["Satie · Gymnopédie 1","Erik Satie · Gymnopédie № 1","Teknopazzo"],"nl":["Satie · Gymnopédie 1","Erik Satie · Gymnopédie № 1","Teknopazzo"],"gain":0.57544},{"file":"bach-bwv-849.mp3","length":"2:58","en":["Bach · BWV 849","J. S. Bach · Prelude in C-sharp minor","BWV 849 · Kimiko Ishizaka"],"nl":["Bach · BWV 849","J. S. Bach · Prélude in cis mineur","BWV 849 · Kimiko Ishizaka"],"gain":0.699842},{"file":"chopin-nocturne-9-2.mp3","length":"3:56","en":["Chopin · Nocturne","F. Chopin · Nocturne in E-flat major","Op. 9 № 2 · Membeth"],"nl":["Chopin · Nocturne","F. Chopin · Nocturne in Es majeur","Op. 9 № 2 · Membeth"],"gain":0.668344},{"file":"bach-bwv-869.mp3","length":"2:28","en":["Bach · BWV 869","J. S. Bach · Prelude in B minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 869","J. S. Bach · Prelude in b klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-bwv-863.mp3","length":"2:02","en":["Bach · BWV 863","J. S. Bach · Prelude in G-sharp minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 863","J. S. Bach · Prelude in gis klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-bwv-857.mp3","length":"2:53","en":["Bach · BWV 857","J. S. Bach · Prelude in F minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 857","J. S. Bach · Prelude in f klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-goldberg-21.mp3","length":"3:55","en":["Bach · Var. 21","J. S. Bach · Goldberg Variation 21","Kimiko Ishizaka · piano"],"nl":["Bach · Var. 21","J. S. Bach · Goldbergvariatie 21","Kimiko Ishizaka · piano"],"gain":0.944061},{"file":"bach-goldberg-15.mp3","length":"4:33","en":["Bach · Var. 15","J. S. Bach · Goldberg Variation 15","Kimiko Ishizaka · piano"],"nl":["Bach · Var. 15","J. S. Bach · Goldbergvariatie 15","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-bwv-867.mp3","length":"2:28","en":["Bach · BWV 867","J. S. Bach · Prelude in B-flat minor","Kimiko Ishizaka · piano"],"nl":["Bach · BWV 867","J. S. Bach · Prelude in bes klein","Kimiko Ishizaka · piano"],"gain":0.933254},{"file":"bach-goldberg-25.mp3","length":"9:18","en":["Bach · Var. 25","J. S. Bach · Goldberg Variation 25","Kimiko Ishizaka · piano"],"nl":["Bach · Var. 25","J. S. Bach · Goldbergvariatie 25","Kimiko Ishizaka · piano"],"gain":0.707946},{"file":"bach-goldberg-aria.mp3","length":"5:00","en":["Bach · Aria","J. S. Bach · Goldberg · Aria","BWV 988 · Kimiko Ishizaka"],"nl":["Bach · Aria","J. S. Bach · Goldberg · Aria","BWV 988 · Kimiko Ishizaka"],"gain":0.699842}].map(row => {
       const [short,name,credit] = nl ? row.nl : row.en.map(label => /(?:major$|minor$|Goldberg .*Variation |^Guitar · )/.test(label) ? t(label,label) : label);
       return {file:row.file,short,name,credit,length:row.length,gain:row.gain};
     });
@@ -120,6 +120,23 @@
     const dock = mast && mountTransport('music',t('Music','Muziek'),title+' · '+listLabel,box,
       '<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.6" cy="17.8" rx="3.4" ry="2.8"/><ellipse cx="17.6" cy="14.8" rx="3.4" ry="2.8"/>');
     if(dock) dock.key.onclick=()=>button.click();
+    // Give immediate feedback even while the browser is waiting for audio.
+    const musicLabel = dock?.key.lastChild;
+    const musicText = musicLabel?.textContent;
+    const loadingText = ({nl:'Muziek laden…',de:'Musik wird geladen…',fr:'Chargement de la musique…',
+      es:'Cargando música…',it:'Caricamento della musica…'})[document.documentElement.lang.slice(0,2)] || 'Loading music…';
+    function pending(on) {
+      if (musicLabel) {
+        musicLabel.textContent = musicText + (on ? '…' : '');
+        dock.key.setAttribute('aria-busy',String(on));
+      }
+      button.setAttribute('aria-busy',String(on));
+      if (on) {
+        find('state').textContent = loadingText;
+        notice.textContent = loadingText;
+        dock?.state(false,loadingText);
+      }
+    }
     function describeVolume() {
       slider.setAttribute('aria-valuetext', Math.round(level / Number(slider.max) * 100) + '%');
     }
@@ -194,6 +211,7 @@
       if (!box.contains(evt.relatedTarget)) box.removeAttribute('data-retain');
     });
     function display(playing, message='') {
+      pending(false);
       const item = tracks[index];
       const label = playing ? t('Pause background music','Achtergrondmuziek pauzeren') :
         t('Play background music','Achtergrondmuziek afspelen');
@@ -303,12 +321,16 @@
     async function play() {
       const current = ++request;
       trying = true;
-      notice.textContent = '';
+      pending(true);
       try {
         if (!track) setup();
         const url = new URL(tracks[index].file,script).href;
         if (track.src !== url) track.src = url;
         else if (track.error) track.load();
+        // Leave the first attack intact. Skip only the quiet lead-in on a fresh start.
+        if (tracks[index].file === 'bach-bwv-854.mp3' && !offset && !track.currentTime) {
+          try { track.currentTime = 0.66; } catch { /* Start normally on older players. */ }
+        }
         mix(reading,true);
         if (mixer && mixer.state !== 'running') mixer.resume().catch(()=>{});
         await track.play();
