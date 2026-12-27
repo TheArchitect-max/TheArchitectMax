@@ -6,6 +6,10 @@
  const root = appURL && new URL('../',appURL);
  const site = window.tamPages = {};
  let lifetime, pending, mounted, ready = Promise.resolve();
+ // Accept the compact spelling and typographic dashes without changing the displayed query.
+ const projectQuery = value => value.replace(/\bbind[\s\p{Pd}_]*ai\b/giu,'BIND-AI');
+ // A full name search should not match parts of other words such as “professional”.
+ const hasTerm = (label,word) => word==='iona' ? /\biona\b/u.test(label) : label.includes(word);
  function mountPage(){
    lifetime = new AbortController();
    site.signal = lifetime.signal;
@@ -556,11 +560,11 @@
     const library=box.classList.contains('library');
     const bookAnchor=()=>library && /^#book-\d{3}$/.test(location.hash);
     function show(move=false,followBook=false){
-      const terms=norm(field?.value||'').split(/\s+/), group=menu?.value;
+      const terms=norm(projectQuery(field?.value||'')).split(/\s+/), group=menu?.value;
       const issueQuery=box.querySelector('.essays') && /^(?:(?:journal|diario)\s+)?[0-9]{1,3}$/.test(terms.join(' '));
       const exact=terms.length===1 && ((reviews&&location.hash==='#records')||(studies&&location.hash==='#study-links')) && byProject.get(terms[0]);
       const view=exhibit?.value;
-      const matches=all.filter(x=>(!view||(view==='tests'?x.node.dataset.exTest==='true':x.node.dataset.exKind===view))&&(!group||(x.node.dataset.fields ? x.node.dataset.fields.split(" ").includes(group) : x.node.dataset.group===group))&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>x.label.includes(w))));
+      const matches=all.filter(x=>(!view||(view==='tests'?x.node.dataset.exTest==='true':x.node.dataset.exKind===view))&&(!group||(x.node.dataset.fields ? x.node.dataset.fields.split(" ").includes(group) : x.node.dataset.group===group))&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>hasTerm(x.label,w))));
       const n=matches.length,total=Math.ceil(n/max);
       if(followBook && bookAnchor()){
         const index=matches.findIndex(x=>x.node.id===location.hash.slice(1));
@@ -774,7 +778,7 @@
    const tree=select(document,'.sector').map(n=>entry(n));
    function visit(branch,words){
      const n=branch.node;
-     const count=branch.items?branch.items.reduce((c,sub)=>c+visit(sub,words),0):Number(words.every(w=>branch.key.includes(w)));
+     const count=branch.items?branch.items.reduce((c,sub)=>c+visit(sub,words),0):Number(words.every(w=>hasTerm(branch.key,w)));
      n.hidden=!count;
      if(branch.items){
        if(n.open!==Boolean(words.length&&count))n.open=Boolean(words.length&&count);
@@ -783,7 +787,7 @@
      return count;
    }
    function search(){
-     const words=norm(input.value).split(/\s+/).filter(Boolean);
+     const words=norm(projectQuery(input.value)).split(/\s+/).filter(Boolean);
      const count=tree.reduce((n,branch)=>n+visit(branch,words),0);
      summary.hidden=!words.length;summary.querySelector('b').textContent=count;
      summary.lastElementChild.hidden=count>0;
