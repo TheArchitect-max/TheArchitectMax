@@ -21,22 +21,35 @@
  }
 })();
 
-/* The shared portfolio menu and the static links on the main entry pages use the same route. */
+/* Each branch is an ordinary list of links. Small screens can reveal one branch at a time. */
 (() => {
- const home = document.querySelector('header .brand')?.href;
- if (!home) return;
- const target = new URL('observatory/index.html', home);
- for (const nav of document.querySelectorAll('header .major, .directory .menu-path, .footline nav')) {
-   const before = nav.querySelector('a[href*="about/philosophy/"]');
-   let item = nav.querySelector('a[href*="observatory/index.html"]');
-   if (!item && before) {
-     item = document.createElement('a');
-     item.href = target.href;
-     item.textContent = 'Observatory';
-     before.before(item);
+ const menu=document.querySelector('header .allmenu');
+ if(!menu)return;
+ const small=matchMedia('(max-width: 700px)');
+ const branches=[...menu.querySelectorAll('.route-group')];
+ function sync(){
+   for(const node of branches){
+     const key=node.querySelector('button');
+     const children=node.querySelector('.route-list');
+     key.hidden=!small.matches;
+     children.hidden=small.matches;
+     key.setAttribute('aria-expanded',String(!children.hidden));
    }
-   if (item && location.pathname.replace(/\/$/,'/index.html') === target.pathname) item.setAttribute('aria-current','page');
  }
+ for(const node of branches){
+   const key=node.querySelector('button'),children=node.querySelector('.route-list');
+   key.addEventListener('click',()=>{
+     const show=children.hidden;
+     children.hidden=!show;
+     key.setAttribute('aria-expanded',String(show));
+     if(show)node.scrollIntoView({block:'nearest'});
+   });
+ }
+ sync();
+ small.addEventListener('change',sync);
+ menu.addEventListener('toggle',()=>{
+   if(!menu.open){sync();menu.querySelector('.directory').scrollTop=0;}
+ });
 })();
 
 /* Four pretranslated, same-origin reading editions. The two HTML originals remain usable without scripting. */
@@ -78,7 +91,9 @@
       if(!n.parentElement.closest('script,style,svg,.lang,[translate=no],code,pre,textarea,#bitcoin-address,figcaption cite,.sources a[rel],.volume h3')&&n.data.trim())queue.push(n);
    }
    for(const node of queue){
-      if(node.parentElement.classList.contains('issue') && /^Journal [0-9]{1,3}$/.test(node.data)){
+      if(node.parentElement.closest('.map-short,.map31,.footline nav,.folio31 .kicker,.folio31 a') && table.has('nav/'+clean(node.data))){
+        node.data=table.get('nav/'+clean(node.data));
+      }else if(node.parentElement.classList.contains('issue') && /^Journal [0-9]{1,3}$/.test(node.data)){
         node.data=get('Journal')+node.data.slice(7);
       }else node.data=get(node.data);
    }
@@ -137,13 +152,13 @@
  const base=new URL('./languages/',script);
  if(base.origin!==location.origin||!/^https?:/.test(base.protocol)){picker();return}
  const path=canon.pathname.split('/en/').pop().split('/');
- let bundle='more';
+ let bundle=document.querySelector('main.folio31')?'paths':'more';
  if(path[0]==='journal'&&path.length>2)bundle='essay'+path[1][0];
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
- const dictionaries=[read('common'),read(bundle),read('update')];
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
