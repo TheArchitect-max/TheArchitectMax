@@ -547,6 +547,8 @@ const listenNow=()=>{
     if (projectIndex) {
       const shown=[...projectIndex.querySelectorAll('.sector:not([hidden]) > summary > span, .sector[open]:not([hidden]) .subfield:not([hidden]) > summary > span, .sector[open]:not([hidden]) .subfield[open]:not([hidden]) .leaf:not([hidden])')];
       if(!shown.length) shown.push(document.querySelector('.tree-count'));
+      const stage=document.querySelector('main.atrium .project-stage');
+      if(stage) shown.unshift(stage);
       return shown.map(el=>({
         el,role:'a',at:NaN,
         text:spokenText(el)
