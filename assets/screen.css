@@ -34,8 +34,8 @@ header{position:relative;z-index:5;background:var(--ink);border-bottom:1px solid
 .bar{min-height:84px;gap:clamp(20px,4vw,85px);justify-content:space-between}
 .brand{font:400 clamp(1.35rem,1.9vw,1.78rem)/1 var(--serif);white-space:nowrap;letter-spacing:-.04em;color:var(--ivory);gap:13px;text-decoration:none}
 /* The transparent 1024 px master has its visible centre at 44.3% of the canvas height. */
-.monogram{display:block;width:52px;aspect-ratio:1.17;position:relative;flex-shrink:0;overflow:hidden}
-.monogram img{position:absolute;width:119%;height:auto;max-width:none;top:50%;left:50%;transform:translate(-50%,-44.3%)}
+.monogram{display:block;width:52px;aspect-ratio:1;flex-shrink:0}
+.monogram img{display:block;width:100%;height:auto;object-fit:contain}
 .major{gap:clamp(20px,2.7vw,44px)}
 .major,.tools{font-size:.875rem;line-height:1.35}
 .major>a,.bar summary,.searchbtn,.lang a{color:var(--ivory);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
