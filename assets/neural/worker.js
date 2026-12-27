@@ -87,19 +87,32 @@ function pcm(chunks,volume) {
   return wav;
 }
 const scalar = n => new ort.Tensor('int64',BigInt64Array.of(BigInt(n)),[1]);
+// The original lexicon remains available even if an update cannot load.
+const revisions={"en": "325353b17115", "nl": "dfbdcb0fad92"};
+async function pronunciation(v,text) {
+  if (Object.hasOwn(v.lexicon,text)) return v.lexicon[text];
+  if (!v.additional) {
+    const file = v.code+'-extra.json?v='+revisions[v.code];
+    const response = await asset(file);
+    v.additional = await response.json();
+  }
+  if (Object.hasOwn(v.additional,text)) return v.additional[text];
+  throw Error('Unknown passage');
+}
 let voice;
 async function read({text,lang,role,rate,variant}) {
   const code = lang==='en-GB' ? 'en' : lang==='nl-NL' ? 'nl' : '';
   if (!code || !Number.isFinite(rate) || rate<.8 || rate>1.3) throw Error('Invalid reading');
   if (!voice) voice = await openVoice(code);
-  if (voice.code!==code || !Object.hasOwn(voice.lexicon,text)) throw Error('Unknown passage');
+  if (voice.code!==code) throw Error('Voice language changed');
+  const phonemes=await pronunciation(voice,text);
   const question = role==='q';
   const [sid,length] = code==='en'
     ? question ? [90,1.08] : variant==='warm' ? [95,1.19] : [10,1.15]
     : question ? [14,1.05] : variant==='deep' ? [21,1.2] : [36,1.09];
   const scales = new ort.Tensor('float32',Float32Array.of(.333,length*.9/rate,code==='en'?.5:.333),[3]);
   const chunks = [];
-  for (const part of voice.lexicon[text]) {
+  for (const part of phonemes) {
     const ids = BigInt64Array.from(atob(part),c=>BigInt(c.charCodeAt(0)));
     const input = new ort.Tensor('int64',ids,[1,ids.length]);
     const result = await voice.session.run({input,input_lengths:scalar(ids.length),scales,sid:scalar(sid)});

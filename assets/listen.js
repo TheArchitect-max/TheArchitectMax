@@ -212,13 +212,60 @@
       if (message) dock?.open();
     }
     document.addEventListener('scene-audio',()=>{pause();save('enabled','off');document.dispatchEvent(new Event('listen:stop'));});
-    function mix(speaking) {
-      if(speaking && !reading && running()){pause();save('enabled','off');}
-      reading = speaking;
-      if (track) {
-        const volume = reading ? Math.min(level,0.04375,Math.max(0.015,level*0.3125)) : level;
-        track.volume = volume * tracks[index].gain;
+    // Keep the user's slider independent of temporary narration gain.
+    // Use a separate gain node only on devices with fixed media volume.
+    let mixer, gainNode, fade;
+    function fixedLevelSupport() {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      try {
+        track.volume = .5;
+        if (track.volume === .5) return;
+      } catch {}
+      if (!Audio) return;
+      try {
+        mixer = new Audio();
+        const levelNode = mixer.createGain();
+        levelNode.connect(mixer.destination);
+        mixer.createMediaElementSource(track).connect(levelNode);
+        gainNode = levelNode;
+      } catch {
+        mixer?.close().catch(()=>{});
+        mixer = null;
       }
+    }
+    function mix(speaking, immediate = false) {
+      const changed = reading !== speaking;
+      reading = speaking;
+      if (!track) return;
+      const target = tracks[index].gain * (reading ? Math.min(.04375, level * .3125) : level);
+      const duration = reading ? 110 : 280;
+      if (gainNode) {
+        const gain=gainNode.gain, now=mixer.currentTime;
+        if (changed || immediate) {
+          gain.cancelScheduledValues(now);
+          if (immediate || track.paused) gain.setValueAtTime(target,now);
+          else gain.setTargetAtTime(target,now,duration/4000);
+        }
+        return;
+      }
+      if (!changed && !immediate && fade) return;
+      clearInterval(fade);
+      fade = null;
+      const from = track.volume;
+      function set(value) {
+        try { track.volume = value; } catch {}
+      }
+      if (immediate || track.paused || !changed || Math.abs(target-from)<.00001) {
+        set(target);
+        return;
+      }
+      const start = performance.now();
+      fade = setInterval(()=>{
+        const progress = Math.min(1,(performance.now()-start)/duration);
+        if (progress === 1) {
+          clearInterval(fade);fade=null;set(target);
+        } else set(from+(target-from)*progress);
+      },16);
     }
     function bookmark() {
       if (track && !track.error && Number.isFinite(track.duration) && track.readyState > 0) {
@@ -230,6 +277,7 @@
     function setup() {
       track = document.createElement('audio');
       track.preload = 'none';
+      fixedLevelSupport();
       track.setAttribute('playsinline','');
       track.hidden = true;
       track.addEventListener('loadedmetadata',() => {
@@ -253,7 +301,6 @@
       box.appendChild(track);
     }
     async function play() {
-      if(reading)document.dispatchEvent(new Event('listen:stop'));
       const current = ++request;
       trying = true;
       notice.textContent = '';
@@ -262,7 +309,8 @@
         const url = new URL(tracks[index].file,script).href;
         if (track.src !== url) track.src = url;
         else if (track.error) track.load();
-        mix(reading);
+        mix(reading,true);
+        if (mixer && mixer.state !== 'running') mixer.resume().catch(()=>{});
         await track.play();
         if (current !== request || track.paused) return;
         display(true);
@@ -317,7 +365,7 @@
       level = Number(slider.value);
       describeVolume();
       save('volume',level);
-      mix(reading);
+      mix(reading,true);
     });
     display(false);
     if(!mast) document.body.append(box);
@@ -329,7 +377,10 @@
     window.addEventListener('hashchange',playlistLink);
     playlistLink();
     const resume = () => { display(false); };
-    window.addEventListener('pagehide',() => { showList(false); pause(); });
+    window.addEventListener('pagehide',evt => {
+      showList(false);pause();clearInterval(fade);fade=null;
+      if (mixer && !evt.persisted) mixer.close().catch(()=>{});
+    });
     window.addEventListener('pageshow',evt => {
       if (!evt.persisted) return;
       index = readTrack();
@@ -363,19 +414,25 @@
     return Array.from(node.childNodes, textOf).join('');
   }
   const projectIndex=document.querySelector('main .project-tree');
+  function spokenText(el) {
+    const text=projectIndex && el.matches('.leaf')
+      ? [...el.children].map(c=>c.textContent.trim()).join('. ')
+      : projectIndex ? el.innerText : textOf(el);
+    return text.replace(/\s+/gu,' ').trim();
+  }
   function passages() {
     if (projectIndex) {
       const shown=[...projectIndex.querySelectorAll('.sector:not([hidden]) > summary > span, .sector[open]:not([hidden]) .subfield:not([hidden]) > summary > span, .sector[open]:not([hidden]) .subfield[open]:not([hidden]) .leaf:not([hidden])')];
       if(!shown.length) shown.push(document.querySelector('.tree-count'));
       return shown.map(el=>({
         el,role:'a',at:NaN,
-        text:el.matches('.leaf')?[...el.children].map(c=>c.textContent.trim()).join('. '):el.innerText.trim()
+        text:spokenText(el)
       }));
     }
     return Array.from(document.querySelectorAll('[data-say]'))
       .filter(el => el.getClientRects().length && !el.parentElement.closest('[data-say]'))
       .map(el => ({
-        el, text: textOf(el).replace(/\s+/gu, ' ').trim(),
+        el, text: spokenText(el),
         role: el.dataset.say === 'q' ? 'q' : 'a',
         at: el.dataset.at?.trim() ? Number(el.dataset.at) : NaN
       })).filter(p => p.text);
@@ -399,7 +456,7 @@
   const sourceURL = readerURL;
   const localModule = !window.readingCode && sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=1188e663b7',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=2bcfac80df1d',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';
@@ -774,6 +831,8 @@
   }
   function stop(message='') {
     cancel();
+    engineFailed=false;
+    failedVoices.clear();
     started = false;
     part = position = 0;
     if (ready) audio.currentTime = 0;
@@ -880,12 +939,42 @@
     if (!context || context.state === 'closed') context = new Context();
     return context.state === 'running' ? Promise.resolve() : context.resume();
   }
+  // Recover at the current fragment. Never send text to a remote voice
+  // or alternate indefinitely between a failed engine and a failed device.
+  const failedVoices = new Set();
+  let engineFailed = false;
   function localFailure() {
+    const ticket=token;
+    engineFailed = true;
+    cancelSpeech();
+    prepared = null;
     engine?.dispose();
     engine = null;
-    stop(t('Could not start the built-in voice. Retry or open the transcript.',
-           'De ingebouwde stem kon niet starten. Probeer opnieuw of open het transcript.'));
-    settingsOpen(true);
+    useDevice(ticket);
+  }
+  function useDevice(ticket) {
+    if (ticket!==token) return;
+    const available=localVoices().filter(v=>!failedVoices.has(matched(v))).sort((a,b)=>score(b)-score(a));
+    if (!available.length) {
+      stop(engineFailed ? t('Could not start the built-in voice. Retry or open the transcript.',
+        'De ingebouwde stem kon niet starten. Probeer opnieuw of open het transcript.') :
+        (localVoices().length ? choose : noVoice));
+      refreshVoices();
+      settingsOpen(true);
+      return;
+    }
+    refreshVoices();
+    for (const role of roles) {
+      if (!available.some(v=>matched(v)===selected[role])) {
+        const voice=available.find(v=>likely(v,role)) || available[0];
+        selected[role]=matched(voice);
+      }
+      el(role).value=selected[role];
+    }
+    missingAnswer=true;
+    status(selectionNotice());
+    render();
+    if (active) speak(ticket);
   }
   function completed(ticket, line, parts) {
     clearTimeout(watchdog);
@@ -935,13 +1024,9 @@
   }
   function fallback(ticket) {
     if (ticket !== token) return;
+    if (speech && !speech.builtIn) failedVoices.add(selected[lines[position].role]);
     cancelSpeech();
-    if (!builtin) {
-      stop(localVoices().length ? choose : noVoice);
-      refreshVoices();
-      settingsOpen(true);
-      return;
-    }
+    if (!builtin || engineFailed) return useDevice(ticket);
     // A provider can report an installed voice but still fail on first use.
     // Switch this reading only. Never invoke speech with an implicit voice.
     for (const role of roles) {
@@ -958,7 +1043,7 @@
   function speak(ticket) {
     if (!active || ticket !== token) return;
     const line = lines[position];
-    if (!line.el.getClientRects().length || textOf(line.el).replace(/\s+/gu,' ').trim() !== line.text) {
+    if (!line.el.getClientRects().length || spokenText(line.el) !== line.text) {
       stop(changed); return;
     }
     const parts = line.parts ??= chunks(line.text);
@@ -1067,6 +1152,7 @@
     initialise();
   };
   for (const role of roles) el(role).onchange = () => {
+    engineFailed=false;failedVoices.clear();
     overrides[role] = el(role).value;
     remember('narrator.'+role,el(role).value);
     refreshVoices();
@@ -1107,7 +1193,7 @@
       const live = localVoices().map(matched);
       if (roles.every(role => internal(selected[role]) || live.includes(selected[role]))) return;
       clearTimeout(timer);
-      fallback(token);
+      if (engineFailed) { cancelSpeech();useDevice(token); } else fallback(token);
       return;
     }
     refreshVoices();
