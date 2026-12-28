@@ -581,7 +581,7 @@ const listenNow=()=>{
   const sourceURL = readerURL;
   const localModule = !window.readingCode && sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=2bcfac80df1d',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=61bae2518848',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';
@@ -1105,20 +1105,22 @@ const listenNow=()=>{
   // or alternate indefinitely between a failed engine and a failed device.
   const failedVoices = new Set();
   let engineFailed = false;
-  function localFailure() {
+  function localFailure(error) {
     const ticket=token;
     engineFailed = true;
     cancelSpeech();
     prepared = null;
     engine?.dispose();
     engine = null;
-    useDevice(ticket);
+    useDevice(ticket, error?.message === 'Unknown passage');
   }
-  function useDevice(ticket) {
+  function useDevice(ticket, missingPassage = false) {
     if (ticket!==token) return;
     const available=localVoices().filter(v=>!failedVoices.has(matched(v))).sort((a,b)=>score(b)-score(a));
     if (!available.length) {
-      stop(engineFailed ? t('Could not start the built-in voice. Retry or open the transcript.',
+      stop(missingPassage ? t('This passage is unavailable in audio. Open the transcript to read it or select another passage.',
+        'Voor deze passage is geen audio beschikbaar. Open het transcript om mee te lezen of kies een andere passage.') :
+        engineFailed ? t('Could not start the built-in voice. Retry or open the transcript.',
         'De ingebouwde stem kon niet starten. Probeer opnieuw of open het transcript.') :
         (localVoices().length ? choose : noVoice));
       refreshVoices();
@@ -1180,8 +1182,8 @@ const listenNow=()=>{
       status(selectionNotice());
       source.start();
       ahead(parts);
-    } catch {
-      if (current()) localFailure();
+    } catch (error) {
+      if (current()) localFailure(error);
     }
   }
   function fallback(ticket) {
