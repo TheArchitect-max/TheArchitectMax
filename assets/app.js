@@ -45,6 +45,31 @@
  }
 })();
 
+/* Add the same publication link on older portfolio pages, including in-page visits. */
+(() => {
+ const home = document.querySelector('header .brand')?.href;
+ if(!home)return;
+ const target = new URL('marginalia/index.html',home);
+ const link = () => {
+   const a=document.createElement('a');
+   a.href=target.href;
+   a.translate=false;
+   a.textContent='Marginalia';
+   if(location.pathname===target.pathname)a.setAttribute('aria-current','page');
+   return a;
+ };
+ const bar=document.querySelector('header .major.map-short');
+ const journal=bar?.querySelector('a[href$="/journal/index.html"],a[href="journal/index.html"]');
+ if(journal&&!bar.querySelector('[href*="marginalia/index.html"]'))journal.after(link());
+ const branch=document.querySelector('header #section-7')?.closest('.route-group');
+ if(branch&&!document.querySelector('header .map31 .mg-route')){
+   const row=document.createElement('div');
+   row.className='route-top mg-route';
+   row.append(link());
+   branch.after(row);
+ }
+})();
+
 /* Each branch is an ordinary list of links. Small screens can reveal one branch at a time. */
 (() => {
  const menu=document.querySelector('header .allmenu');
@@ -134,6 +159,13 @@
    document.documentElement.lang=opt;
    document.documentElement.dataset.reading=opt;
    window.readingCode=opt;
+   for(const link of document.querySelectorAll('.mg-page a[hreflang]')){
+     const dest=new URL(link.href);
+     if(dest.origin!=='https://marginalia.vicodinzanax.chatgpt.site')continue;
+     dest.searchParams.set('lang',opt);
+     link.href=dest.href;
+     link.hreflang=opt;
+   }
    for (const link of document.querySelectorAll('.observatory-intro a[hreflang], .research-pair a[hreflang]')) {
      const dest=new URL(link.href);
      if(dest.origin!=='https://thearchitectmax-observatory.vicodinzanax.chatgpt.site')continue;
@@ -181,11 +213,12 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='portfolio'?'2812quote1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='marginalia'?'2812mg1':file==='portfolio'?'2812quote1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
  if(document.querySelector('main .project-stage') || ['index.html','collection','portfolio','interviews','assurance','search','applications','about'].includes(path[0]))dictionaries.push(read('portfolio'));
+ if(document.querySelector('main [data-mg-copy]'))dictionaries.push(read('marginalia'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
@@ -897,7 +930,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    // Shared styles and icons stay loaded. Pin them before the page depth changes.
    for(const node of document.head.querySelectorAll('link[href]')){
      if (node.rel==='canonical'||node.rel==='alternate'||node.hasAttribute('data-page-css')||
-         /\/(?:catalogue|research)\.css(?:\?|$)/.test(node.href)) node.remove();
+         /\/(?:catalogue|research|marginalia)\.css(?:\?|$)/.test(node.href)) node.remove();
      else if (!node.getAttribute('href').startsWith('http')) node.href=node.href;
    }
    document.head.querySelectorAll('meta[name=description],style,script[data-page-script]').forEach(n=>n.remove());
@@ -905,7 +938,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    for (const n of next.head.querySelectorAll('link[rel=canonical],link[rel=alternate],meta[name=description],style,link[rel=stylesheet]')){
      if(n.rel==='stylesheet'){
        const href=new URL(n.getAttribute('href'),url);
-       if(!['research.css','catalogue.css'].some(file=>href.pathname===new URL(file,appURL).pathname) ||
+       if(!['research.css','catalogue.css','marginalia.css'].some(file=>href.pathname===new URL(file,appURL).pathname) ||
           href.origin!==location.origin)continue;
        n.href=href.href;n.dataset.pageCss='';
      } else if(n.hasAttribute('href')) n.href=new URL(n.getAttribute('href'),url).href;
