@@ -1,0 +1,59 @@
+/* Portfolio introduction. Reading and posting stay on the community site. */
+.mg-entry,.mg-page {--mg-line:1px solid var(--rule)}
+.mg-entry{
+ display:flex;align-items:center;gap:clamp(.65rem,2.1vw,2rem);min-height:84px;
+ margin:0 0 1.6rem;border-block:var(--mg-line);text-decoration:none;
+ color:var(--ivory);padding:1rem clamp(1.05rem,2vw,2rem);
+ background:linear-gradient(90deg,#100d0b 26%,#100d0be6 54%,#100d0b16 81%,#080604bc),
+ url(../media/brand/marginalia.webp) right 57% / auto 260% no-repeat,var(--panel)
+}
+.mg-entry strong{font:400 clamp(1.08rem,2vw,1.56rem)/1.2 var(--serif);letter-spacing:.065em;color:var(--gold)}
+.mg-entry span{font-size:.98rem;line-height:1.55;max-width:48%}
+.mg-entry i{font:400 1.5rem/1 var(--serif);margin-left:auto;color:var(--gold)}
+.mg-entry:hover,.mg-entry:focus-visible{border-color:var(--gold)}
+.mg-entry:hover strong,.mg-entry:hover i{color:var(--ivory)}
+.mg-page{padding-block:clamp(1.75rem,4vw,4.4rem) 4.5rem}
+.mg-page .mg-cover{
+ position:relative;isolation:isolate;border-block:var(--mg-line);background:#090705;
+ padding:clamp(1.8rem,4vw,4.3rem) clamp(1.45rem,3.8vw,4rem)
+}
+.mg-cover img,.mg-cover:before{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mg-cover img{object-fit:cover;object-position:70% 50%;z-index:-2}
+.mg-cover:before{content:"";background:linear-gradient(90deg,#080604fa,#080604ed 30%,#080604be 49%,#0806040a 78%)}
+.mg-page .mg-cover h1{font:400 clamp(2.6rem,6.6vw,6.25rem)/1.05 var(--serif);letter-spacing:.012em;margin:.9rem 0 0;color:var(--ivory)}
+.mg-cover .mg-by{font:italic clamp(1.25rem,2vw,1.95rem)/1.35 var(--serif);color:var(--gold);margin:.3rem 0 0}
+.mg-cover .mg-quote{font:italic clamp(1.3rem,2vw,1.87rem)/1.42 var(--serif);max-width:min(33ch,54%);margin:1.5rem 0 1.8rem;text-wrap:pretty}
+.mg-cover .mg-open{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;background:var(--gold);color:var(--ink);font-weight:600;min-height:48px;line-height:1.45;padding:.72rem 1.25rem;text-decoration:none}
+.mg-open:hover,.mg-open:focus-visible{background:var(--ivory)}
+.mg-page svg{width:1.15rem;height:1.15rem;flex:none}
+.mg-intro{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(2rem,7vw,7.5rem);margin-block:clamp(2rem,4vw,4rem)}
+.mg-page .mg-voice{font:400 clamp(1.4rem,2.35vw,2.2rem)/1.41 var(--serif);text-wrap:pretty}
+.mg-intro .listen{margin:1.2rem 0 0}
+.mg-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:var(--mg-line)}
+.mg-doors a{display:block;color:var(--ivory);text-decoration:none;padding:1.65rem clamp(1.1rem,2.25vw,2.7rem) 2rem;border-left:var(--mg-line)}
+.mg-doors a:first-child{border:0;padding-left:0}
+.mg-doors a:last-child{padding-right:0}
+.mg-doors h2,.mg-foot h2{color:var(--gold);font:400 clamp(1.32rem,2.1vw,2rem)/1.3 var(--serif);letter-spacing:normal;margin:0 0 .8rem;display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.mg-doors a:is(:hover,:focus-visible) h2{color:var(--ivory);text-decoration:underline;text-underline-offset:.2em}
+.mg-page .mg-hint{margin:.8rem 0 0;color:var(--mute);font-size:.91rem}
+.mg-foot{margin-top:3rem;padding-left:1.5rem;border-left:2px solid var(--gold);max-width:68ch}
+.mg-foot a{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;margin-top:.35rem}
+@media(max-width:850px){
+ .mg-doors,.mg-intro{grid-template-columns:minmax(0,1fr);gap:0}
+ .mg-intro{gap:1.25rem}
+ .mg-doors a{padding:1.25rem 0;border:0;border-top:var(--mg-line)}
+ .mg-doors h2{margin-bottom:.4rem;font-size:1.6rem}
+}
+@media(max-width:700px){
+ .mg-entry{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;background-size:auto,auto 170%;background-image:linear-gradient(90deg,#100d0b 18%,#100d0be6 53%,#0907056b),url(../media/brand/marginalia.webp)}
+ .mg-entry span{grid-row:2;max-width:100%;font-size:.9rem}
+ .mg-entry i{grid-row:1/3;grid-column:2}
+ .mg-page .mg-cover{padding:clamp(1.05rem,4.6vw,2rem);padding-top:clamp(9.4rem,40vw,17rem)}
+ .mg-cover img{height:clamp(11rem,47vw,20rem);object-position:82% 50%}
+ .mg-cover:before{height:clamp(11rem,47vw,20rem);background:linear-gradient(0deg,#090705,transparent 58%)}
+ .mg-page .mg-cover h1{font-size:clamp(1.58rem,9.25vw,4rem);margin-top:.7rem}
+ .mg-cover .mg-quote{max-width:100%;margin:1rem 0 1.4rem;font-size:1.23rem}
+ .mg-cover .mg-open{padding:.75rem .65rem;font-size:.94rem;width:100%;gap:.6rem}
+ .mg-foot{padding-left:1rem}
+}
+@media print{.mg-page .mg-cover img,.mg-cover:before{display:none}.mg-page *{color:#181411!important;background:transparent!important}}
