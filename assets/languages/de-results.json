@@ -1974,5 +1974,37 @@
   [
     "Historical automated result. Later policy-readiness checks failed; live commerce integration and profitability are not validated.",
     "Historisches automatisiertes Ergebnis. Spätere Richtlinienbereitschaftsprüfungen scheiterten; Live-Handelsintegration und Rentabilität sind nicht validiert."
+  ],
+  [
+    "1,844 distinct local software tests passed, with zero skips after recovery of interrupted or failed attempts.",
+    "1.844 unterschiedliche lokale Softwaretests wurden bestanden; nach der Wiederaufnahme unterbrochener oder der Wiederholung fehlgeschlagener Versuche wurde kein Test übersprungen."
+  ],
+  [
+    "A selected CPU test suite passed 537 tests per round in two local rounds and two hosted CPU rounds. This suite is included in the 1,844 tests; repeated rounds are not additional distinct tests.",
+    "Eine ausgewählte CPU-Testsuite bestand 537 Tests pro Durchlauf in zwei lokalen und zwei gehosteten CPU-Durchläufen. Diese Suite ist in den 1.844 Tests enthalten; wiederholte Durchläufe zählen nicht als zusätzliche unterschiedliche Tests."
+  ],
+  [
+    "The retained result panels and reports are byte-for-byte identical across all four CPU rounds.",
+    "Die aufbewahrten Ergebnisübersichten und Berichte sind über alle vier CPU-Durchläufe hinweg byteweise identisch."
+  ],
+  [
+    "Repository records and original private archives were checked for this summary. Archive integrity, recorded test results and cross-round equality were verified. The research experiments were not rerun.",
+    "Für diese Zusammenfassung wurden die Repository-Aufzeichnungen und die ursprünglichen privaten Archive geprüft. Die Integrität der Archive, die aufgezeichneten Testergebnisse und die Übereinstimmung zwischen den Durchläufen wurden verifiziert. Die Forschungsexperimente wurden nicht erneut ausgeführt."
+  ],
+  [
+    "The results concern controlled synthetic model comparisons. The steady-beat versus skipped-beat example is a separate proposed pilot: no recognition rates by gap width are established here.",
+    "Die Ergebnisse betreffen kontrollierte synthetische Modellvergleiche. Das Beispiel eines gleichmäßigen Rhythmus im Vergleich zu einem Rhythmus mit ausgelassenem Schlag ist eine separat vorgeschlagene Pilotstudie: Erkennungsraten nach Lückenbreite sind hier nicht nachgewiesen."
+  ],
+  [
+    "Test counts are not recognition accuracy or evidence of general intelligence. No performance on real biological recordings or independent scientific validation is established.",
+    "Testzahlen sind weder Erkennungsgenauigkeit noch ein Nachweis allgemeiner Intelligenz. Weder die Leistung bei echten biologischen Aufzeichnungen noch eine unabhängige wissenschaftliche Validierung ist nachgewiesen."
+  ],
+  [
+    "Initial interrupted or failed attempts are retained in the private record. The acceptance does not establish a timing guarantee under concurrent load.",
+    "Die ersten unterbrochenen oder fehlgeschlagenen Versuche bleiben in der privaten Dokumentation erhalten. Die Abnahme begründet keine Garantie für die Ausführungszeit bei gleichzeitiger Belastung."
+  ],
+  [
+    "This owner-provided summary is not a publicly reproducible notebook or independent certification. Source code, methods, inputs, raw logs and private links remain undisclosed. No source or licence rights are granted.",
+    "Diese vom Eigentümer bereitgestellte Zusammenfassung ist weder ein öffentlich reproduzierbares Notebook noch eine unabhängige Zertifizierung. Quellcode, Methoden, Eingaben, unbearbeitete Protokolle und private Links bleiben unveröffentlicht. Es werden keine Quellcode- oder Lizenzrechte eingeräumt."
   ]
 ]

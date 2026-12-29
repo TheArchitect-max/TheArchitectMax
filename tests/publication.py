@@ -17,7 +17,8 @@ for slug in WORKS:
         root='nl' if lang=='nl' else 'en'
         source=(ROOT/f'{root}/collection/{slug}/index.html').read_text()
         section=re.search(r'<section class="project-results"[^>]*>.*?</section>',source,re.S).group(0)
-        sentences=[html.unescape(s) for s in re.findall(r'<div><h3>.*?</h3><p>(.*?)</p></div>',section,re.S)]
+        groups=re.findall(r'<div><h3>.*?</h3>(.*?)</div>',section,re.S)
+        sentences=[html.unescape(s) for group in groups for s in re.findall(r'<p>(.*?)</p>',group,re.S)]
         if lang not in ['en','nl']:
             assert all(s in TRANSLATIONS[lang] for s in sentences),('missing approved translation',slug,lang)
             sentences=[TRANSLATIONS[lang][s] for s in sentences]
