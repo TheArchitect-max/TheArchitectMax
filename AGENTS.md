@@ -16,3 +16,9 @@ Whenever a project update is validated, update its existing public entry in the 
 8. **Close the record.** In the appropriate private project records and website archive, retain the source validation reference, approved summary, public profile, website revision, language and viewport results, live URLs, date and outstanding limitations. Mark publication PASS only after live verification. Missing evidence means HOLD. A failed check means FAIL until corrected and verified. Keep technical validation and publication status separate.
 
 Apply this policy whenever handling a validated release. A checklist does not monitor repositories or publish changes automatically.
+
+## Recorded results section — 29 December 2026
+
+The public `en/assurance/results/` and `nl/assurance/results/` section contains dated, scoped internal results. Include its review in every validated project release. Update a selected result only from inspected evidence and an IP-reviewed summary. Keep raw records, source mappings, private revisions and test details in the private website archive, never this public repository or its history. Omit a claim whenever disclosure risk is uncertain. Use the existing public identity. Counts from overlapping runs must not be added. Distinguish the result date from review date; never roll an older PASS forward to an untested build. If superseded, contradicted or withdrawn, revise or withdraw the public result explicitly. Preserve limitations in all six languages. Evidence review alone is not a new test execution or independent certification.
+
+Publish the safe summary, translations and links together; test the affected entry routes and result page on desktop/mobile. Retain the private source-to-summary record and deployment verification. If a necessary check is missing, record HOLD privately. The release procedure requires updates but does not itself monitor private repositories or provide automatic publication.
