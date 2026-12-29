@@ -2006,5 +2006,89 @@
   [
     "This owner-provided summary is not a publicly reproducible notebook or independent certification. Source code, methods, inputs, raw logs and private links remain undisclosed. No source or licence rights are granted.",
     "Este resumen facilitado por el propietario no es un notebook reproducible públicamente ni una certificación independiente. El código fuente, los métodos, las entradas, los registros sin procesar y los enlaces privados siguen sin divulgarse. No se conceden derechos sobre el código fuente ni derechos de licencia."
+  ],
+  [
+    "Bounded gap pilot",
+    "Estudio piloto acotado sobre interrupciones"
+  ],
+  [
+    "This component pilot tests whether one designated pulse is present or skipped inside a known observation window. It does not discover an unknown rhythm.",
+    "Este estudio piloto de un componente comprueba si un pulso objetivo designado está presente o se omite dentro de una ventana de observación conocida. No descubre un ritmo desconocido."
+  ],
+  [
+    "Gap width is normalized: 100 equals the nominal target-pulse duration. No physical-time or biological tolerance is established.",
+    "La anchura de la interrupción está normalizada: 100 equivale a la duración nominal del pulso objetivo. No se establece una tolerancia en unidades de tiempo físico ni una tolerancia biológica."
+  ],
+  [
+    "Gap width",
+    "Anchura de la interrupción"
+  ],
+  [
+    "Cases (N)",
+    "Casos (N)"
+  ],
+  [
+    "Correct (%)",
+    "Correctos (%)"
+  ],
+  [
+    "Wrong (%)",
+    "Incorrectos (%)"
+  ],
+  [
+    "Undetermined (%)",
+    "Indeterminados (%)"
+  ],
+  [
+    "All percentages in the table use every planned case. An undetermined case is an explicit abstention, not a correct classification. No in-model cases were rejected.",
+    "Todos los porcentajes de la tabla usan la totalidad de los casos previstos como denominador. Un caso indeterminado es una abstención explícita, no una clasificación correcta. No se rechazó ningún caso dentro del modelo."
+  ],
+  [
+    "Among cases with a definite decision, all decisions were correct on this grid. When no decision was possible, that conditional accuracy is undefined.",
+    "Entre los casos con una decisión definitiva, todas las decisiones fueron correctas en esta cuadrícula. Cuando no fue posible tomar ninguna decisión, esa exactitud condicional queda indefinida."
+  ],
+  [
+    "N counts designed paired scenarios, including repeated absent-pulse fixtures. It is not a count of independent recordings or unique signals.",
+    "N cuenta escenarios emparejados diseñados para el estudio, incluidos casos de prueba repetidos sin pulso. No es un recuento de registros independientes ni de señales únicas."
+  ],
+  [
+    "Each width uses all permitted gap positions on its predefined grid. Wider gaps have fewer available positions; these rows are not a width-only tolerance curve.",
+    "Cada anchura utiliza todas las posiciones de interrupción permitidas en su cuadrícula predefinida. Las interrupciones más anchas tienen menos posiciones disponibles; estas filas no constituyen una curva de tolerancia basada únicamente en la anchura."
+  ],
+  [
+    "The exact template baseline produced the same decisions. This pilot establishes no advantage over that baseline, learned recognition, general intelligence, or real-world neural performance.",
+    "El método de referencia basado en plantillas exactas produjo las mismas decisiones. Este estudio piloto no demuestra una ventaja sobre esa referencia, reconocimiento aprendido, inteligencia general ni rendimiento neuronal en condiciones reales."
+  ],
+  [
+    "Two fresh CPU runs and a clean unpacked notebook replay produced identical decisions and summaries. These checks cover this bounded component pilot.",
+    "Dos nuevas ejecuciones CPU y una repetición del notebook desde un paquete recién descomprimido produjeron decisiones y resúmenes idénticos. Estas comprobaciones abarcan este estudio acotado del componente."
+  ],
+  [
+    "The implementation, inputs and notebook remain private. This owner-run synthetic pilot is not independent certification or publicly reproducible evidence.",
+    "La implementación, las entradas y el notebook siguen siendo privados. Este estudio piloto sintético ejecutado por el propietario no constituye una certificación independiente ni evidencia reproducible públicamente."
+  ],
+  [
+    "View the bounded gap pilot",
+    "Ver el estudio piloto acotado sobre interrupciones"
+  ],
+  [
+    "The 27 December records did not measure gap recognition. A separate, limited target-pulse pilot was run on 29 December and is reported below.",
+    "Los registros del 27 de diciembre no medían el reconocimiento en presencia de interrupciones. El 29 de diciembre se ejecutó un estudio piloto separado y limitado sobre un pulso objetivo, cuyos resultados se presentan a continuación."
+  ],
+  [
+    "Exact synthetic signals, known pulse family and reliable timestamps. Noise, unknown waveforms and real biological recordings were not tested.",
+    "Señales sintéticas exactas, una familia de pulsos conocida y marcas de tiempo fiables. No se probaron ruido, formas de onda desconocidas ni registros biológicos reales."
+  ],
+  [
+    "When the gap hides all distinguishing evidence, the result is undetermined. Missing samples are not treated as observed zeros.",
+    "Cuando la interrupción oculta toda la información que permite distinguir los casos, el resultado es indeterminado. Las muestras ausentes no se tratan como ceros observados."
+  ],
+  [
+    "Additional bounded pilot",
+    "Estudio piloto acotado adicional"
+  ],
+  [
+    "The results concern controlled synthetic model comparisons. The broader steady-beat versus skipped-beat example remains a proposed pilot; a separate bounded target-pulse test is reported below.",
+    "Los resultados corresponden a comparaciones controladas de modelos con datos sintéticos. El ejemplo más amplio de un ritmo regular frente a un ritmo con un pulso omitido sigue siendo un estudio piloto propuesto; a continuación se presenta una prueba separada y acotada de un pulso objetivo."
   ]
 ]

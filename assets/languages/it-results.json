@@ -2006,5 +2006,89 @@
   [
     "This owner-provided summary is not a publicly reproducible notebook or independent certification. Source code, methods, inputs, raw logs and private links remain undisclosed. No source or licence rights are granted.",
     "Questa sintesi fornita dal proprietario non è un notebook riproducibile pubblicamente né una certificazione indipendente. Codice sorgente, metodi, input, log grezzi e collegamenti privati restano riservati. Non vengono concessi diritti sul codice sorgente né diritti di licenza."
+  ],
+  [
+    "Bounded gap pilot",
+    "Studio pilota circoscritto sulle interruzioni"
+  ],
+  [
+    "This component pilot tests whether one designated pulse is present or skipped inside a known observation window. It does not discover an unknown rhythm.",
+    "Questo studio pilota di un componente verifica se un impulso bersaglio designato è presente oppure omesso all’interno di una finestra di osservazione nota. Non scopre un ritmo sconosciuto."
+  ],
+  [
+    "Gap width is normalized: 100 equals the nominal target-pulse duration. No physical-time or biological tolerance is established.",
+    "L’ampiezza dell’interruzione è normalizzata: 100 corrisponde alla durata nominale dell’impulso bersaglio. Non viene stabilita una tolleranza in unità di tempo fisico né una tolleranza biologica."
+  ],
+  [
+    "Gap width",
+    "Ampiezza dell’interruzione"
+  ],
+  [
+    "Cases (N)",
+    "Casi (N)"
+  ],
+  [
+    "Correct (%)",
+    "Corretti (%)"
+  ],
+  [
+    "Wrong (%)",
+    "Errati (%)"
+  ],
+  [
+    "Undetermined (%)",
+    "Indeterminati (%)"
+  ],
+  [
+    "All percentages in the table use every planned case. An undetermined case is an explicit abstention, not a correct classification. No in-model cases were rejected.",
+    "Tutte le percentuali nella tabella utilizzano la totalità dei casi previsti come denominatore. Un caso indeterminato è un’astensione esplicita, non una classificazione corretta. Nessun caso compatibile con il modello è stato rifiutato."
+  ],
+  [
+    "Among cases with a definite decision, all decisions were correct on this grid. When no decision was possible, that conditional accuracy is undefined.",
+    "Tra i casi con una decisione definitiva, tutte le decisioni erano corrette su questa griglia. Quando non era possibile prendere alcuna decisione, tale accuratezza condizionata non è definita."
+  ],
+  [
+    "N counts designed paired scenarios, including repeated absent-pulse fixtures. It is not a count of independent recordings or unique signals.",
+    "N conta scenari appaiati progettati per lo studio, inclusi casi di prova ripetuti senza impulso. Non è un conteggio di registrazioni indipendenti o di segnali unici."
+  ],
+  [
+    "Each width uses all permitted gap positions on its predefined grid. Wider gaps have fewer available positions; these rows are not a width-only tolerance curve.",
+    "Ogni ampiezza utilizza tutte le posizioni consentite dell’interruzione sulla propria griglia predefinita. Le interruzioni più ampie hanno meno posizioni disponibili; queste righe non costituiscono una curva di tolleranza basata soltanto sull’ampiezza."
+  ],
+  [
+    "The exact template baseline produced the same decisions. This pilot establishes no advantage over that baseline, learned recognition, general intelligence, or real-world neural performance.",
+    "Il metodo di riferimento basato su template esatti ha prodotto le stesse decisioni. Questo studio pilota non dimostra un vantaggio rispetto a tale riferimento, un riconoscimento appreso, un’intelligenza generale né prestazioni neurali in condizioni reali."
+  ],
+  [
+    "Two fresh CPU runs and a clean unpacked notebook replay produced identical decisions and summaries. These checks cover this bounded component pilot.",
+    "Due nuove esecuzioni CPU e una riesecuzione del notebook da un pacchetto appena decompresso hanno prodotto decisioni e sintesi identiche. Questi controlli riguardano questo studio circoscritto del componente."
+  ],
+  [
+    "The implementation, inputs and notebook remain private. This owner-run synthetic pilot is not independent certification or publicly reproducible evidence.",
+    "L’implementazione, gli input e il notebook restano privati. Questo studio pilota sintetico eseguito dal proprietario non costituisce una certificazione indipendente né una prova riproducibile pubblicamente."
+  ],
+  [
+    "View the bounded gap pilot",
+    "Visualizza lo studio pilota circoscritto sulle interruzioni"
+  ],
+  [
+    "The 27 December records did not measure gap recognition. A separate, limited target-pulse pilot was run on 29 December and is reported below.",
+    "I registri del 27 dicembre non misuravano il riconoscimento in presenza di interruzioni. Il 29 dicembre è stato eseguito uno studio pilota separato e limitato su un impulso bersaglio, riportato qui sotto."
+  ],
+  [
+    "Exact synthetic signals, known pulse family and reliable timestamps. Noise, unknown waveforms and real biological recordings were not tested.",
+    "Segnali sintetici esatti, una famiglia di impulsi nota e timestamp affidabili. Rumore, forme d’onda sconosciute e registrazioni biologiche reali non sono stati testati."
+  ],
+  [
+    "When the gap hides all distinguishing evidence, the result is undetermined. Missing samples are not treated as observed zeros.",
+    "Quando l’interruzione nasconde tutte le informazioni che consentono di distinguere i casi, il risultato è indeterminato. I campioni mancanti non vengono trattati come zeri osservati."
+  ],
+  [
+    "Additional bounded pilot",
+    "Studio pilota circoscritto aggiuntivo"
+  ],
+  [
+    "The results concern controlled synthetic model comparisons. The broader steady-beat versus skipped-beat example remains a proposed pilot; a separate bounded target-pulse test is reported below.",
+    "I risultati riguardano confronti controllati tra modelli su dati sintetici. L’esempio più ampio di un ritmo regolare confrontato con un ritmo con un battito saltato resta uno studio pilota proposto; qui sotto viene riportato un test separato e circoscritto su un impulso bersaglio."
   ]
 ]
