@@ -1,1 +1,1418 @@
-[["Recorded results", "Resultados documentados"], ["Selected test results, with the evidence reviewed and the limits kept in view.", "Una selección de resultados de pruebas, con la evidencia revisada y las limitaciones a la vista."], ["Evidence reviewed · 29 December 2026", "Evidencia revisada · 29 de diciembre de 2026"], ["Internal evidence · independent verification not established", "Evidencia interna · verificación independiente no acreditada"], ["This is a small selection of inspected records, not a ranking or an audit of every project. Test counts describe different scopes and must not be added or used to compare quality.", "Esta es una pequeña selección de registros examinados, no una clasificación ni una auditoría de todos los proyectos. Los recuentos de pruebas corresponden a alcances diferentes y no deben sumarse ni utilizarse para comparar la calidad."], ["MARGINALIA", "MARGINALIA"], ["Recorded run · 29 December 2026", "Ejecución documentada · 29 de diciembre de 2026"], ["408 / 408", "408 / 408"], ["automated regression tests passed", "pruebas automatizadas de regresión superadas"], ["What was tested", "Qué se probó"], ["Local software regression checks. Desktop navigation and project search were also observed in six languages.", "Pruebas locales de regresión del software. También se observaron la navegación en ordenador y la búsqueda de proyectos en seis idiomas."], ["Evidence reviewed", "Evidencia revisada"], ["The original private test archive, execution log and current project record were compared. Archive integrity checks passed. Smaller focused runs are not counted again.", "Se compararon el archivo privado original de las pruebas, el registro de ejecución y la documentación actual del proyecto. Se superaron las comprobaciones de integridad del archivo. Las ejecuciones específicas de menor alcance no se contabilizan de nuevo."], ["What this does not establish", "Qué no demuestran estos resultados"], ["Real multi-account production use, physical device transfer, audio quality, mobile and enlarged-text checks remain open. An initial navigation error was observed and its cause remains unresolved. No independent or commercial acceptance is claimed.", "Quedan pendientes las pruebas de uso real en producción con varias cuentas, transferencia entre dispositivos físicos, calidad del audio, uso móvil y texto ampliado. Se observó un error en la primera navegación y su causa sigue sin esclarecerse. No se afirma que exista aceptación independiente o comercial."], ["Explore MARGINALIA", "Explorar MARGINALIA"], ["Mnemosyne", "Mnemosyne"], ["Historical run · 18 October 2026", "Ejecución histórica · 18 de octubre de 2026"], ["561", "561"], ["automated tests passed", "pruebas automatizadas superadas"], ["Functional software validation in one local Linux environment with controlled test fixtures. All 12 recorded release checks passed.", "Validación funcional del software en un único entorno Linux local con datos de prueba controlados. Se superaron las 12 comprobaciones de lanzamiento documentadas."], ["The retained machine-readable execution report and handoff record agree on 561 passes. The log was inspected; the tests were not rerun for this publication. A later Drive record covers a different edition and is not confirmation of this run.", "El informe de ejecución conservado en formato legible por máquina y el registro de entrega coinciden en 561 pruebas superadas. Se examinó el registro; las pruebas no se repitieron para esta publicación. Un registro posterior de Drive corresponde a otra edición y no confirma esta ejecución."], ["Historical evidence for the tested edition only. This does not establish the latest build status, production acceptance, predictive performance or independent certification.", "Evidencia histórica únicamente para la edición probada. No acredita el estado de la última compilación, la aceptación para producción, el rendimiento predictivo ni una certificación independiente."], ["Explore Mnemosyne", "Explorar Mnemosyne"], ["Evidence without exposing the work", "Evidencia sin revelar el trabajo"], ["These are public summaries of privately reviewed records. Source code, methods, test inputs, implementation details and raw evidence are withheld. Visitors cannot independently reproduce the withheld tests from this page. Any further review requires a separately agreed scope; access is not promised.", "Estos son resúmenes públicos de registros revisados de forma privada. El código fuente, los métodos, las entradas de prueba, los detalles de implementación y la evidencia sin procesar se mantienen confidenciales. Los visitantes no pueden reproducir de forma independiente las pruebas no divulgadas a partir de esta página. Cualquier revisión adicional requiere acordar por separado su alcance; no se promete acceso."], ["As the work develops", "A medida que avanza el trabajo"], ["Each validated build must trigger a review of its public result. A new statement is published only after evidence and disclosure checks, with its own date and limitations. Until then, the dated record stays visible or is withdrawn if contradicted. There is no automatic feed from private repositories.", "Cada compilación validada debe dar lugar a una revisión de su resultado público. Solo se publica una nueva afirmación después de comprobar la evidencia y la información que se va a divulgar, con su propia fecha y limitaciones. Hasta entonces, el registro fechado permanece visible o se retira si aparece evidencia que lo contradiga. No existe un flujo automático desde los repositorios privados."], ["Discuss a scoped review", "Consultar una revisión de alcance definido"], ["Tests, evidence and limitations", "Pruebas, evidencia y limitaciones"], ["Project index", "Índice de proyectos"], ["Recorded results · TheArchitectMax", "Resultados documentados · TheArchitectMax"]]
+[
+  [
+    "Recorded results",
+    "Resultados documentados"
+  ],
+  [
+    "Selected test results, with the evidence reviewed and the limits kept in view.",
+    "Una selección de resultados de pruebas, con la evidencia revisada y las limitaciones a la vista."
+  ],
+  [
+    "Evidence reviewed · 29 December 2026",
+    "Evidencia revisada · 29 de diciembre de 2026"
+  ],
+  [
+    "Internal evidence · independent verification not established",
+    "Evidencia interna · verificación independiente no acreditada"
+  ],
+  [
+    "This is a small selection of inspected records, not a ranking or an audit of every project. Test counts describe different scopes and must not be added or used to compare quality.",
+    "Esta es una pequeña selección de registros examinados, no una clasificación ni una auditoría de todos los proyectos. Los recuentos de pruebas corresponden a alcances diferentes y no deben sumarse ni utilizarse para comparar la calidad."
+  ],
+  [
+    "MARGINALIA",
+    "MARGINALIA"
+  ],
+  [
+    "Recorded run · 29 December 2026",
+    "Ejecución documentada · 29 de diciembre de 2026"
+  ],
+  [
+    "408 / 408",
+    "408 / 408"
+  ],
+  [
+    "automated regression tests passed",
+    "pruebas automatizadas de regresión superadas"
+  ],
+  [
+    "What was tested",
+    "Qué se probó"
+  ],
+  [
+    "Local software regression checks. Desktop navigation and project search were also observed in six languages.",
+    "Pruebas locales de regresión del software. También se observaron la navegación en ordenador y la búsqueda de proyectos en seis idiomas."
+  ],
+  [
+    "Evidence reviewed",
+    "Pruebas revisadas"
+  ],
+  [
+    "The original private test archive, execution log and current project record were compared. Archive integrity checks passed. Smaller focused runs are not counted again.",
+    "Se compararon el archivo privado original de las pruebas, el registro de ejecución y la documentación actual del proyecto. Se superaron las comprobaciones de integridad del archivo. Las ejecuciones específicas de menor alcance no se contabilizan de nuevo."
+  ],
+  [
+    "What this does not establish",
+    "Qué no demuestran estos resultados"
+  ],
+  [
+    "Real multi-account production use, physical device transfer, audio quality, mobile and enlarged-text checks remain open. An initial navigation error was observed and its cause remains unresolved. No independent or commercial acceptance is claimed.",
+    "Quedan pendientes las pruebas de uso real en producción con varias cuentas, transferencia entre dispositivos físicos, calidad del audio, uso móvil y texto ampliado. Se observó un error en la primera navegación y su causa sigue sin esclarecerse. No se afirma que exista aceptación independiente o comercial."
+  ],
+  [
+    "Explore MARGINALIA",
+    "Explorar MARGINALIA"
+  ],
+  [
+    "Mnemosyne",
+    "Mnemosyne"
+  ],
+  [
+    "Historical run · 18 October 2026",
+    "Ejecución histórica · 18 de octubre de 2026"
+  ],
+  [
+    "561",
+    "561"
+  ],
+  [
+    "automated tests passed",
+    "pruebas automatizadas superadas"
+  ],
+  [
+    "Functional software validation in one local Linux environment with controlled test fixtures. All 12 recorded release checks passed.",
+    "Validación funcional del software en un único entorno Linux local con datos de prueba controlados. Se superaron las 12 comprobaciones de lanzamiento documentadas."
+  ],
+  [
+    "The retained machine-readable execution report and handoff record agree on 561 passes. The log was inspected; the tests were not rerun for this publication. A later Drive record covers a different edition and is not confirmation of this run.",
+    "El informe de ejecución conservado en formato legible por máquina y el registro de entrega coinciden en 561 pruebas superadas. Se examinó el registro; las pruebas no se repitieron para esta publicación. Un registro posterior de Drive corresponde a otra edición y no confirma esta ejecución."
+  ],
+  [
+    "Historical evidence for the tested edition only. This does not establish the latest build status, production acceptance, predictive performance or independent certification.",
+    "Evidencia histórica únicamente para la edición probada. No acredita el estado de la última compilación, la aceptación para producción, el rendimiento predictivo ni una certificación independiente."
+  ],
+  [
+    "Explore Mnemosyne",
+    "Explorar Mnemosyne"
+  ],
+  [
+    "Evidence without exposing the work",
+    "Evidencia sin revelar el trabajo"
+  ],
+  [
+    "These are public summaries of privately reviewed records. Source code, methods, test inputs, implementation details and raw evidence are withheld. Visitors cannot independently reproduce the withheld tests from this page. Any further review requires a separately agreed scope; access is not promised.",
+    "Estos son resúmenes públicos de registros revisados de forma privada. El código fuente, los métodos, las entradas de prueba, los detalles de implementación y la evidencia sin procesar se mantienen confidenciales. Los visitantes no pueden reproducir de forma independiente las pruebas no divulgadas a partir de esta página. Cualquier revisión adicional requiere acordar por separado su alcance; no se promete acceso."
+  ],
+  [
+    "As the work develops",
+    "A medida que avanza el trabajo"
+  ],
+  [
+    "Each validated build must trigger a review of its public result. A new statement is published only after evidence and disclosure checks, with its own date and limitations. Until then, the dated record stays visible or is withdrawn if contradicted. There is no automatic feed from private repositories.",
+    "Cada compilación validada debe dar lugar a una revisión de su resultado público. Solo se publica una nueva afirmación después de comprobar la evidencia y la información que se va a divulgar, con su propia fecha y limitaciones. Hasta entonces, el registro fechado permanece visible o se retira si aparece evidencia que lo contradiga. No existe un flujo automático desde los repositorios privados."
+  ],
+  [
+    "Discuss a scoped review",
+    "Consultar una revisión de alcance definido"
+  ],
+  [
+    "Tests, evidence and limitations",
+    "Pruebas, evidencia y limitaciones"
+  ],
+  [
+    "Project index",
+    "Índice de proyectos"
+  ],
+  [
+    "Recorded results · TheArchitectMax",
+    "Resultados documentados · TheArchitectMax"
+  ],
+  [
+    "Results and evidence",
+    "Resultados y pruebas"
+  ],
+  [
+    "Results",
+    "Resultados"
+  ],
+  [
+    "Results by project",
+    "Resultados por proyecto"
+  ],
+  [
+    "Every project has a result record. Published findings describe a specific tested edition; a project without a published result is not being labelled untested.",
+    "Cada proyecto tiene una ficha de resultados. Los hallazgos publicados corresponden a una versión concreta probada; la ausencia de resultados publicados no significa que el proyecto no se haya probado."
+  ],
+  [
+    "Test counts cover different scopes. They are not a ranking and must not be added together.",
+    "Los recuentos de pruebas tienen distintos alcances. No son una clasificación y no deben sumarse."
+  ],
+  [
+    "No public result released",
+    "Aún no hay resultados publicados"
+  ],
+  [
+    "Recorded internal result",
+    "Resultado interno registrado"
+  ],
+  [
+    "Historical internal result",
+    "Resultado interno histórico"
+  ],
+  [
+    "No technical outcome is published here yet. Releasing a result requires a check of the underlying evidence, its scope and what can safely be disclosed.",
+    "Aquí aún no se publica ningún resultado técnico. Su publicación requiere comprobar las pruebas subyacentes, su alcance y qué puede divulgarse de forma segura."
+  ],
+  [
+    "This publication status does not establish whether tests have or have not been performed. The examples elsewhere on this site remain illustrations, not measured outcomes.",
+    "Este estado de publicación no determina si se han realizado pruebas. Los ejemplos en otras partes del sitio siguen siendo ilustraciones, no resultados medidos."
+  ],
+  [
+    "Limits of this result",
+    "Límites de este resultado"
+  ],
+  [
+    "Recorded run",
+    "Ejecución registrada"
+  ],
+  [
+    "Publication review",
+    "Revisión para publicación"
+  ],
+  [
+    "Only the public summary is shown. Underlying code, methods, inputs and raw records remain private. This is not independent certification.",
+    "Solo se muestra el resumen público. El código, los métodos, los datos de entrada y los registros originales siguen siendo privados. Esto no es una certificación independiente."
+  ],
+  [
+    "All projects",
+    "Todos los proyectos"
+  ],
+  [
+    "Published results",
+    "Resultados publicados"
+  ],
+  [
+    "Find a project",
+    "Buscar un proyecto"
+  ],
+  [
+    "Publication status",
+    "Estado de publicación"
+  ],
+  [
+    "Read the project record",
+    "Leer la ficha del proyecto"
+  ],
+  [
+    "Browse all project results",
+    "Ver todos los resultados de proyectos"
+  ],
+  [
+    "Previous",
+    "Anterior"
+  ],
+  [
+    "Next",
+    "Siguiente"
+  ],
+  [
+    "No matching projects. Try another name or publication status.",
+    "No hay proyectos coincidentes. Prueba otro nombre o estado de publicación."
+  ],
+  [
+    "{start}–{end} of {total} projects",
+    "{start}–{end} de {total} proyectos"
+  ],
+  [
+    "Result pages",
+    "Páginas de resultados"
+  ],
+  [
+    "Run date not established in the inspected record.",
+    "La fecha de ejecución no consta en el registro examinado."
+  ],
+  [
+    "The retained record reports 236 successful checks covering local numerical energy-model software.",
+    "El registro conservado informa de 236 comprobaciones satisfactorias de software local de modelado numérico de energía."
+  ],
+  [
+    "Retained test records reviewed; no tests were rerun for this update.",
+    "Se revisaron los registros de pruebas conservados; no se repitieron pruebas para esta actualización."
+  ],
+  [
+    "Assumed numerical inputs; no working energy-autonomous engine or physical endurance result.",
+    "Entradas numéricas supuestas; ningún motor autónomo energéticamente demostrado ni ensayo físico de resistencia."
+  ],
+  [
+    "The retained record reports 45 successful checks covering local software and browser behaviour.",
+    "El registro conservado informa de 45 comprobaciones satisfactorias de software local y comportamiento del navegador."
+  ],
+  [
+    "Physical MIDI equipment and real score recognition were not tested.",
+    "No se probaron equipos MIDI físicos ni reconocimiento de partituras reales."
+  ],
+  [
+    "The retained record reports 36 successful checks covering local runtime behaviour.",
+    "El registro conservado informa de 36 comprobaciones satisfactorias de comportamiento de ejecución local."
+  ],
+  [
+    "Local reference implementation; no production backend, deployment or cross-host assurance established.",
+    "Implementación local de referencia; sin backend de producción, despliegue ni garantías entre hosts demostrados."
+  ],
+  [
+    "The retained record reports 46704 successful checks covering a synthetic timekeeping model.",
+    "El registro conservado informa de 46704 comprobaciones satisfactorias de un modelo sintético de medición del tiempo."
+  ],
+  [
+    "Synthetic computation only; no physical mechanism or scientific discovery demonstrated.",
+    "Solo cálculo sintético; no se ha demostrado ningún mecanismo físico ni descubrimiento científico."
+  ],
+  [
+    "The retained record reports 123 successful checks covering software replay in each of two CPU environments.",
+    "El registro conservado informa de 123 comprobaciones satisfactorias de repetición del software en cada uno de dos entornos CPU."
+  ],
+  [
+    "Software replay only; original-data authenticity, full statistical qualification and scientific hypotheses remain unverified.",
+    "Solo repetición del software; autenticidad de datos originales, calificación estadística completa e hipótesis científicas sin verificar."
+  ],
+  [
+    "The retained record reports 18 successful checks covering a launch-mission software foundation.",
+    "El registro conservado informa de 18 comprobaciones satisfactorias de una base de software para misiones de lanzamiento."
+  ],
+  [
+    "Synthetic software scenario; flight performance, hardware reliability and airworthiness remain unverified.",
+    "Escenario de software sintético; rendimiento de vuelo, fiabilidad del hardware y aeronavegabilidad sin verificar."
+  ],
+  [
+    "The retained record reports 37 successful checks covering synthetic group separation and input replay.",
+    "El registro conservado informa de 37 comprobaciones satisfactorias de separación sintética de grupos y repetición de entradas."
+  ],
+  [
+    "Finite synthetic trial; no general intelligence or real-world generalization established.",
+    "Ensayo sintético finito; no se demuestra inteligencia general ni generalización real."
+  ],
+  [
+    "The retained record reports 22 successful checks covering local software scope and permission controls.",
+    "El registro conservado informa de 22 comprobaciones satisfactorias de controles locales de alcance y permisos del software."
+  ],
+  [
+    "Local engineering checks; external replay and scientific validation remained open in this record.",
+    "Comprobaciones técnicas locales; la repetición externa y la validación científica seguían pendientes en este registro."
+  ],
+  [
+    "The retained record reports 307 successful checks covering CPU software regression, alongside recorded environment-matrix checks.",
+    "El registro conservado informa de 307 comprobaciones satisfactorias de regresión de software CPU, junto con controles registrados en varios entornos."
+  ],
+  [
+    "Software qualification only; official-data benchmarks and field qualification remain open.",
+    "Solo calificación de software; siguen pendientes las evaluaciones con datos oficiales y en campo."
+  ],
+  [
+    "The retained record reports 494 successful checks covering software tests in both the repository and packaged source.",
+    "El registro conservado informa de 494 comprobaciones satisfactorias de pruebas de software tanto en el repositorio como en el paquete fuente."
+  ],
+  [
+    "The retained record reports 15 successful checks covering evidence integrity and release-policy software.",
+    "El registro conservado informa de 15 comprobaciones satisfactorias de software de integridad de evidencias y políticas de publicación."
+  ],
+  [
+    "Internal software checks; no independent security certification or legal ownership determination.",
+    "Comprobaciones internas de software; sin certificación de seguridad independiente ni determinación jurídica de propiedad."
+  ],
+  [
+    "The retained record reports 921 successful checks covering game software and emulated browser presentation.",
+    "El registro conservado informa de 921 comprobaciones satisfactorias de software del juego y presentación emulada en navegador."
+  ],
+  [
+    "Emulated viewports only; physical hardware, screen-reader use and public release remain unqualified.",
+    "Solo tamaños de pantalla emulados; hardware físico, lectores de pantalla y lanzamiento público sin calificar."
+  ],
+  [
+    "The retained record reports 172 successful checks covering each tested offline browser suite.",
+    "El registro conservado informa de 172 comprobaciones satisfactorias de cada conjunto de pruebas de navegador sin conexión."
+  ],
+  [
+    "Historical browser build; newer experiments are separate. Windows, physical audio and independent acceptance remain open.",
+    "Versión histórica de navegador; los experimentos posteriores son independientes. Windows, audio físico y aceptación independiente siguen pendientes."
+  ],
+  [
+    "The retained record reports 14 successful checks covering local behavioural-data analysis software.",
+    "El registro conservado informa de 14 comprobaciones satisfactorias de software local de análisis de datos conductuales."
+  ],
+  [
+    "Deterministic software fixtures; no validated measure of consciousness, human study or clinical acceptance.",
+    "Datos de prueba deterministas; sin medida validada de conciencia, estudio humano ni aceptación clínica."
+  ],
+  [
+    "The retained record reports 243 successful checks covering integrated reasoning-workflow software.",
+    "El registro conservado informa de 243 comprobaciones satisfactorias de software integrado de procesos de razonamiento."
+  ],
+  [
+    "Retained test and requalification records reviewed; the original failed assertion remains preserved. No rerun for this update.",
+    "Se revisaron registros de pruebas y recalificación; se conserva la comprobación inicial fallida. No se repitieron pruebas para esta actualización."
+  ],
+  [
+    "Software checks only; scientific correctness, reviewer independence and empirical replication remain separate.",
+    "Solo comprobaciones de software; exactitud científica, independencia de revisores y replicación empírica requieren evaluación aparte."
+  ],
+  [
+    "The retained record reports 25 successful checks covering new finite-scenario decision-sensitivity tests, alongside retained regression checks.",
+    "El registro conservado informa de 25 comprobaciones satisfactorias de nuevas pruebas de sensibilidad de decisiones en escenarios finitos, junto con controles de regresión conservados."
+  ],
+  [
+    "Synthetic software tests only; real-world effectiveness remains unverified.",
+    "Solo pruebas de software sintéticas; la eficacia en condiciones reales sigue sin verificarse."
+  ],
+  [
+    "The retained record reports 301 successful checks covering reasoning-study software engineering.",
+    "El registro conservado informa de 301 comprobaciones satisfactorias de ingeniería de software para estudios de razonamiento."
+  ],
+  [
+    "Engineering fixtures only; real-model studies and claims of human or model superiority remain unestablished.",
+    "Solo datos de prueba técnicos; estudios con modelos reales y superioridad sobre humanos o modelos sin demostrar."
+  ],
+  [
+    "The retained record reports 17 successful checks covering local editor software, with an additional browser smoke check.",
+    "El registro conservado informa de 17 comprobaciones satisfactorias de software local de edición, con una comprobación básica adicional del navegador."
+  ],
+  [
+    "Local staging tests; current devices, production readiness and broader visual capabilities remain unverified.",
+    "Pruebas locales previas a la integración; dispositivos actuales, preparación para producción y capacidades visuales más amplias sin verificar."
+  ],
+  [
+    "Retained verification records report successful offline replay and layout checks for a repeatable rendering sheet.",
+    "Los registros conservados informan de una repetición sin conexión y controles de diseño satisfactorios para una lámina de renderizado reproducible."
+  ],
+  [
+    "Only the recorded presentation profile; general appearance and production approval remain open.",
+    "Solo el perfil de presentación registrado; aspecto general y aprobación para producción siguen pendientes."
+  ],
+  [
+    "Retained CPU records report successful synthetic audio-processing and export pipeline checks.",
+    "Los registros CPU conservados informan de controles satisfactorios del procesamiento de audio sintético y la exportación."
+  ],
+  [
+    "Synthetic fixtures only; accuracy on arbitrary real recordings and later release candidates is not established.",
+    "Solo datos de prueba sintéticos; no se demuestra precisión en grabaciones reales arbitrarias ni en candidatos posteriores."
+  ],
+  [
+    "The retained record reports 290 successful local regression tests for bounded source inspection and comparison.",
+    "El registro conservado informa de 290 pruebas de regresión locales satisfactorias para inspección y comparación acotadas de fuentes."
+  ],
+  [
+    "Approved local inputs only; no deployed security assurance, independent security audit or production certification.",
+    "Solo entradas locales aprobadas; sin garantías de seguridad en despliegue, auditoría independiente ni certificación de producción."
+  ],
+  [
+    "A retained CPU acceptance record reports 37 successful gates for bounded structural data interchange.",
+    "Un registro conservado de aceptación CPU informa de 37 controles satisfactorios para intercambio acotado de datos estructurales."
+  ],
+  [
+    "Limited software reference; no physical identity, predictive fidelity or production digital-twin qualification.",
+    "Referencia de software limitada; sin identidad física, fidelidad predictiva ni calificación de gemelo digital para producción."
+  ],
+  [
+    "The retained record reports 146 successful regression tests for a synthetic spoken-audio production workflow.",
+    "El registro conservado informa de 146 pruebas de regresión satisfactorias para un flujo de producción de audio hablado sintético."
+  ],
+  [
+    "Inherited interview workflow only; complete audiobook production and listening quality require separate qualification.",
+    "Solo el flujo de entrevistas heredado; la producción completa de audiolibros y la calidad de escucha requieren calificación aparte."
+  ],
+  [
+    "The recorded software suite completed successfully, but the subsequent original-model run failed. Isolated repair checks do not complete that comparison.",
+    "La batería de software registrada terminó correctamente, pero falló la ejecución posterior del modelo original. Las comprobaciones aisladas de reparación no completan esa comparación."
+  ],
+  [
+    "Full model comparison and scientific conclusions remain open.",
+    "La comparación completa de modelos y las conclusiones científicas siguen pendientes."
+  ],
+  [
+    "504 documentation-integrity and worked-example checks passed.",
+    "Superados 504 controles de integridad documental y ejemplos desarrollados."
+  ],
+  [
+    "Retained internal execution report reviewed. The tests were not rerun for this publication.",
+    "Se revisó el informe interno de ejecución conservado. Las pruebas no se repitieron para esta publicación."
+  ],
+  [
+    "Documentation checks only. Specialist and founder review remain open; no physical watch or product qualification is established.",
+    "Solo controles documentales. Pendientes las revisiones especializada y del fundador; no se acredita un reloj físico ni un producto."
+  ],
+  [
+    "18 software tests passed using a synthetic manuscript, with a recorded document-rendering check.",
+    "Superadas 18 pruebas de software con un manuscrito sintético y un control registrado de representación del documento."
+  ],
+  [
+    "No author manuscript was qualified. Literary assessment and live distributor publication were not performed.",
+    "No se validó ningún manuscrito de autor. No se realizaron evaluación literaria ni publicación real mediante distribuidores."
+  ],
+  [
+    "6 static boundary regression tests passed for the standalone project structure.",
+    "Superadas 6 pruebas estáticas de regresión de la estructura autónoma del proyecto."
+  ],
+  [
+    "The game engine was not compiled and no driving test ran. This is a static software result, not an operational simulator.",
+    "No se compiló el motor de juego ni se ejecutó una prueba de conducción. Es un resultado estático de software, no un simulador operativo."
+  ],
+  [
+    "218 software regression tests passed in a GPU environment using synthetic audio.",
+    "Superadas 218 pruebas de regresión de software con audio sintético en un entorno GPU."
+  ],
+  [
+    "This does not establish animal-language decoding, biological validity or performance on real recordings. Later builds need separate evidence.",
+    "No demuestra descifrado del lenguaje animal, validez biológica ni rendimiento con grabaciones reales. Las versiones posteriores requieren evidencia propia."
+  ],
+  [
+    "376 runtime checks passed for local, file-backed site-assessment workflows.",
+    "Superados 376 controles de ejecución para evaluaciones locales de emplazamientos con almacenamiento en archivos."
+  ],
+  [
+    "Development fixtures only. Production deployment, the new database path and botanical suitability in practice remain unqualified.",
+    "Solo datos de prueba de desarrollo. Sin acreditar el despliegue en producción, la nueva ruta de base de datos ni la idoneidad botánica real."
+  ],
+  [
+    "298 software tests passed in a single-GPU environment.",
+    "Superadas 298 pruebas de software en un entorno con una sola GPU."
+  ],
+  [
+    "Failover across physical hosts, pooled memory and live model serving were not validated by this run.",
+    "Esta ejecución no validó conmutación entre equipos físicos, memoria agrupada ni servicio real de modelos."
+  ],
+  [
+    "334 CPU tests passed for an in-memory reference implementation with synthetic examples.",
+    "Superadas 334 pruebas CPU de una implementación de referencia en memoria con ejemplos sintéticos."
+  ],
+  [
+    "No deployed service, real-world decision quality or later candidate is qualified by this run.",
+    "Esta ejecución no acredita un servicio desplegado, la calidad de decisiones reales ni una versión candidata posterior."
+  ],
+  [
+    "28 new unit and integration tests passed on controlled statistical fixtures.",
+    "Superadas 28 nuevas pruebas unitarias y de integración con datos estadísticos controlados."
+  ],
+  [
+    "The combined full suite was not rerun as one checkout. These tests establish no clinical validity, causality or physical effect.",
+    "No se repitió la suite completa combinada en una sola copia del código. No demuestra validez clínica, causalidad ni efecto físico."
+  ],
+  [
+    "649 CPU software tests passed in the retained engineering report.",
+    "El informe técnico conservado registra 649 pruebas de software CPU superadas."
+  ],
+  [
+    "The inspected external data were not directly comparable. The scientific hypothesis remains untested and scientific acceptance remains open.",
+    "Los datos externos examinados no eran directamente comparables. La hipótesis científica sigue sin probarse y su aceptación permanece abierta."
+  ],
+  [
+    "11 standalone software tests passed, with package and installation checks.",
+    "Superadas 11 pruebas del software autónomo, con controles de paquete e instalación."
+  ],
+  [
+    "Software checks only. Physical vehicle performance, safety and production readiness are not established.",
+    "Solo controles de software. No se demuestran rendimiento del vehículo físico, seguridad ni preparación para producción."
+  ],
+  [
+    "10 standalone software tests passed, with package and installation checks.",
+    "Superadas 10 pruebas del software autónomo, con controles de paquete e instalación."
+  ],
+  [
+    "The retained report records a pass for 38 technical gates in an offline and paper-trading validation.",
+    "El informe conservado registra 38 controles técnicos superados en validación sin conexión y negociación simulada."
+  ],
+  [
+    "No live trading occurred. The forward sample was insufficient; profitability and live deployment are not established.",
+    "No hubo negociación real. La muestra prospectiva era insuficiente; no se demuestran rentabilidad ni despliegue real."
+  ],
+  [
+    "19 technical integrity checks passed for one supplied video export, including complete decoding.",
+    "Superados 19 controles de integridad técnica de un vídeo exportado aportado, incluida la decodificación completa."
+  ],
+  [
+    "This does not establish laptop installation, the identity of the source recording, listening quality or production readiness.",
+    "No acredita instalación en el portátil, identidad de la grabación original, calidad auditiva ni preparación para producción."
+  ],
+  [
+    "The retained report records passing consistency and interruption checks on controlled task sequences.",
+    "El informe conservado registra controles de coherencia e interrupción superados en secuencias de tareas controladas."
+  ],
+  [
+    "Known fixtures and historical replay were used. No new blind task, general intelligence or power-loss durability is demonstrated.",
+    "Se usaron datos de prueba conocidos y repetición histórica. No se demuestra una nueva tarea ciega, inteligencia general ni durabilidad ante cortes eléctricos."
+  ],
+  [
+    "1844 local software tests passed. Controlled synthetic model comparisons were repeated locally and in hosted CPU runs.",
+    "Superadas 1844 pruebas locales de software. Se repitieron comparaciones controladas de modelos sintéticos localmente y en CPU alojadas."
+  ],
+  [
+    "Repository and private archive acceptance records agree. The tests were not rerun for this publication.",
+    "Coinciden los registros de aceptación del repositorio y del archivo privado. Las pruebas no se repitieron para esta publicación."
+  ],
+  [
+    "Synthetic evidence only; no real biological recordings or external scientific validation. The illustrative signal-gap pilot is a separate proposed experiment.",
+    "Solo evidencia sintética; sin grabaciones biológicas reales ni validación científica externa. El ensayo ilustrativo de lagunas de señal es otro experimento propuesto."
+  ],
+  [
+    "408 automated regression tests passed in the earlier recorded edition. Desktop navigation and project search were observed in six languages.",
+    "Superadas 408 pruebas automatizadas de regresión en la edición registrada anterior. Se observaron navegación de escritorio y búsqueda de proyectos en seis idiomas."
+  ],
+  [
+    "Earlier archive review retained: execution log and archive integrity checks agreed with the project record. No new test run is claimed.",
+    "Se conserva la revisión anterior del archivo: registro de ejecución y controles de integridad coincidían con el expediente del proyecto. No se afirma una nueva ejecución."
+  ],
+  [
+    "Historical edition only. Real multi-account use, physical device transfer, listening quality, mobile and enlarged-text checks remain open. An initial navigation error remains unresolved.",
+    "Solo la edición histórica. Pendientes uso real multicuenta, transferencia entre dispositivos físicos, calidad auditiva, móvil y texto ampliado. Un error inicial de navegación sigue sin resolver."
+  ],
+  [
+    "A retained acceptance report records passing package checks for nine template packages.",
+    "Un informe de aceptación conservado registra controles superados para nueve paquetes de plantillas."
+  ],
+  [
+    "Historical package scope only; the run date is not established in the inspected record. Later runtime work, real staging and production remain unqualified.",
+    "Solo alcance histórico de paquetes; el registro examinado no establece la fecha de ejecución. Sin acreditar el trabajo posterior de ejecución, la preproducción real ni la producción."
+  ],
+  [
+    "64 software tests passed; two optional checks were skipped. Installation and replay of a synthetic city simulation also passed.",
+    "Se superaron 64 pruebas de software; se omitieron dos comprobaciones opcionales. También se verificaron la instalación y la repetición de una simulación urbana sintética."
+  ],
+  [
+    "The retained internal execution report was inspected. Tests were not rerun for this publication.",
+    "Se examinó el informe interno de ejecución conservado. Las pruebas no se repitieron para esta publicación."
+  ],
+  [
+    "Schematic geometry and uncalibrated traffic. No real-world traffic accuracy or planning validation is established.",
+    "Geometría esquemática y tráfico sin calibrar. No se demuestra precisión sobre tráfico real ni validez para planificación."
+  ],
+  [
+    "The historical run passed 322 software tests in each of two Python environments, plus a separate database integration check.",
+    "La ejecución histórica superó 322 pruebas de software en cada uno de dos entornos Python, además de una comprobación separada de integración de base de datos."
+  ],
+  [
+    "These are repeated tests, not 644 distinct tests. Later development includes a recorded failing check; this result does not qualify the current build or production.",
+    "Son pruebas repetidas, no 644 pruebas distintas. Un desarrollo posterior registra una comprobación fallida; este resultado no valida la versión actual ni la producción."
+  ],
+  [
+    "29 internal tests passed for a local evidence and decision-governance prototype, including persistence and integrity checks.",
+    "Se superaron 29 pruebas internas de un prototipo local de gestión de evidencias y decisiones, incluidas persistencia e integridad."
+  ],
+  [
+    "Local reference storage only. No high-availability deployment, regulatory compliance or independent certification is established.",
+    "Solo almacenamiento local de referencia. No se demuestran alta disponibilidad, cumplimiento normativo ni certificación independiente."
+  ],
+  [
+    "72 local software tests passed. A separate installed-package check covered intake, review archives and verification.",
+    "Se superaron 72 pruebas locales de software. Una comprobación separada del paquete instalado cubrió la importación, los archivos de revisión y la verificación."
+  ],
+  [
+    "Synthetic local checks only. They do not establish hosted multi-user operation, safe execution of arbitrary code or ownership of reviewed material.",
+    "Solo comprobaciones locales sintéticas. No demuestran operación alojada multiusuario, ejecución segura de código arbitrario ni propiedad del material revisado."
+  ],
+  [
+    "A retained synthetic GPU experiment and 41 CPU tests recorded working learning and reconstruction components.",
+    "Un experimento sintético de GPU conservado y 41 pruebas de CPU documentaron el funcionamiento de componentes de aprendizaje y reconstrucción."
+  ],
+  [
+    "Synthetic component evidence only. A later comparative record did not establish a specific benefit over the plain comparator. No transfer or AGI is demonstrated.",
+    "Evidencia limitada a componentes sintéticos. Un registro comparativo posterior no estableció una ventaja específica frente al comparador simple. No se demuestran transferencia ni AGI."
+  ],
+  [
+    "The retained conformance report records 7,839 successful technical checks on synthetic protocol and workspace-control cases.",
+    "El informe de conformidad conservado registra 7.839 comprobaciones técnicas satisfactorias sobre casos sintéticos de protocolo y control del espacio de trabajo."
+  ],
+  [
+    "No live workspace actions were performed. Independent acceptance, full semantic coverage and measured credit savings remain unestablished. The run date was not established in this review.",
+    "No se realizaron acciones en un espacio de trabajo real. No se establecen aceptación independiente, cobertura semántica completa ni ahorro medido de créditos. La fecha de ejecución no se estableció en esta revisión."
+  ],
+  [
+    "A recovered software edition passed 61 acceptance checks and produced matching server-rendered output for 202 reference routes.",
+    "Una edición de software recuperada superó 61 comprobaciones de aceptación y produjo salidas de servidor coincidentes para 202 rutas de referencia."
+  ],
+  [
+    "Local compatibility replay on an older runtime than the declared supported version. No live hosting, search indexing, traffic or commercial performance was verified.",
+    "Repetición local de compatibilidad en un entorno anterior al declarado como compatible. No se verificaron alojamiento real, indexación, tráfico ni rendimiento comercial."
+  ],
+  [
+    "173 software tests passed when their groups were run separately. The complete uninterrupted suite did not finish before timeout.",
+    "Se superaron 173 pruebas de software al ejecutar sus grupos por separado. La suite completa e ininterrumpida agotó el tiempo disponible."
+  ],
+  [
+    "This is not a complete-suite pass. Production approval, cross-host acceptance and external security review remain open.",
+    "No es una aprobación de la suite completa. Siguen pendientes la autorización de producción, la aceptación entre hosts y la revisión externa de seguridad."
+  ],
+  [
+    "The recorded hosted run passed the software validation and robustness checks for the feedback prototype.",
+    "La ejecución alojada registrada superó las comprobaciones de validación de software y robustez del prototipo de retroalimentación."
+  ],
+  [
+    "The report identifies an uploaded source archive, not a Git commit. It establishes no sensor accuracy, device interoperability, clinical effectiveness or medical suitability.",
+    "El informe identifica un archivo de código subido, no un commit de Git. No demuestra precisión de sensores, interoperabilidad de dispositivos, eficacia clínica ni idoneidad médica."
+  ],
+  [
+    "253 software tests passed in the retained hosted CPU run, with unchanged source identity before and after execution.",
+    "Se superaron 253 pruebas de software en la ejecución de CPU alojada conservada, con identidad del código sin cambios antes y después."
+  ],
+  [
+    "Software regression evidence for that edition only. No field-signal accuracy, live satellite operation or independent scientific validation follows.",
+    "Evidencia de regresión de software solo para esa edición. No demuestra precisión de señales de campo, operación de satélites ni validación científica independiente."
+  ],
+  [
+    "1,291 distinct software tests passed. A bounded comparison agreed with published coordinate calculations.",
+    "Se superaron 1.291 pruebas distintas de software. Una comparación delimitada coincidió con cálculos de coordenadas publicados."
+  ],
+  [
+    "A separate velocity-reference check failed at nine stations. No physical sensor, tracking, trajectory or operational qualification is established.",
+    "Una comprobación separada de referencia de velocidad falló en nueve estaciones. No se demuestra cualificación de sensores físicos, seguimiento, trayectorias ni operación."
+  ],
+  [
+    "A recorded GPU training experiment improved its bounded validation result and reproduced the final model after checkpoint restoration.",
+    "Un experimento de entrenamiento GPU registrado mejoró su resultado de validación delimitado y reprodujo el modelo final tras restaurar un punto de control."
+  ],
+  [
+    "A small controlled training experiment. No broad intelligence, general transfer, model superiority or production readiness is demonstrated.",
+    "Pequeño experimento de entrenamiento controlado. No se demuestran inteligencia amplia, transferencia general, superioridad del modelo ni preparación para producción."
+  ],
+  [
+    "105 software tests passed. Separate reference calculations agreed with the comparator on bounded synthetic cases, including inconclusive outcomes.",
+    "Se superaron 105 pruebas de software. Cálculos de referencia separados coincidieron con el comparador en casos sintéticos delimitados, incluidos resultados no concluyentes."
+  ],
+  [
+    "Internal synthetic qualification only. It does not establish actual project value, real-world superiority or external certification.",
+    "Solo cualificación interna sintética. No establece el valor real del proyecto, superioridad práctica ni certificación externa."
+  ],
+  [
+    "The retained non-release report records 224 passing software tests for the content-acquisition runtime.",
+    "El informe conservado de un candidato no publicado registra 224 pruebas de software superadas para el entorno de adquisición de contenido."
+  ],
+  [
+    "The release qualification was not run. These checks do not establish factual truth of remote content, independent penetration-test acceptance or production deployment.",
+    "No se ejecutó la cualificación de publicación. Estas comprobaciones no establecen veracidad del contenido remoto, aceptación de pruebas de penetración independientes ni despliegue en producción."
+  ],
+  [
+    "627 software tests passed in a local CPU run. Isolated package installation and portable study replay also passed.",
+    "Se superaron 627 pruebas de software en una ejecución local de CPU. También se verificaron la instalación aislada del paquete y la repetición portable de un estudio."
+  ],
+  [
+    "Developer software evidence only. The earlier predictive-improvement criterion was not met. No new untouched dataset study, independent scientific replication or production approval is established.",
+    "Solo evidencia de software del desarrollador. No se cumplió el criterio anterior de mejora predictiva. No se establecen estudios nuevos con datos intactos, replicación científica independiente ni autorización de producción."
+  ],
+  [
+    "A retained dataset-intake report records verification of 234 files and headers for 78 recordings.",
+    "Un informe conservado de admisión de datos registra la verificación de 234 archivos y las cabeceras de 78 registros."
+  ],
+  [
+    "No model inference or performance metrics were computed in this check. It establishes no diagnostic or clinical performance. The run date was not established in this review.",
+    "No se calculó inferencia de modelos ni métricas de rendimiento en esta comprobación. No establece rendimiento diagnóstico ni clínico. La fecha de ejecución no se estableció en esta revisión."
+  ],
+  [
+    "561 automated software tests passed in one local Linux environment with controlled fixtures. All 12 recorded release checks passed.",
+    "Se superaron 561 pruebas automatizadas de software en un entorno Linux local con datos de prueba controlados. Se superaron los 12 controles de publicación registrados."
+  ],
+  [
+    "The retained execution report and handoff record agree on 561 passes. The log was inspected; the tests were not rerun for this publication.",
+    "El informe de ejecución conservado y el registro de entrega coinciden en 561 pruebas superadas. Se examinó el registro; las pruebas no se repitieron para esta publicación."
+  ],
+  [
+    "Historical evidence for the tested edition only. Later development and a different archived edition are not qualified by this run. No predictive performance, production acceptance or independent certification is established.",
+    "Evidencia histórica solo para la edición probada. Esta ejecución no valida desarrollos posteriores ni otra edición archivada. No se establecen rendimiento predictivo, aceptación de producción ni certificación independiente."
+  ],
+  [
+    "Read the project record · Ada",
+    "Leer la ficha del proyecto · Ada"
+  ],
+  [
+    "Read the project record · Agnes",
+    "Leer la ficha del proyecto · Agnes"
+  ],
+  [
+    "Read the project record · Aletheia",
+    "Leer la ficha del proyecto · Aletheia"
+  ],
+  [
+    "Read the project record · Alice",
+    "Leer la ficha del proyecto · Alice"
+  ],
+  [
+    "Read the project record · Alina",
+    "Leer la ficha del proyecto · Alina"
+  ],
+  [
+    "Read the project record · Allegra",
+    "Leer la ficha del proyecto · Allegra"
+  ],
+  [
+    "Read the project record · Althea",
+    "Leer la ficha del proyecto · Althea"
+  ],
+  [
+    "Read the project record · Amara",
+    "Leer la ficha del proyecto · Amara"
+  ],
+  [
+    "Read the project record · Amelia",
+    "Leer la ficha del proyecto · Amelia"
+  ],
+  [
+    "Read the project record · Ananke",
+    "Leer la ficha del proyecto · Ananke"
+  ],
+  [
+    "Read the project record · Anthea",
+    "Leer la ficha del proyecto · Anthea"
+  ],
+  [
+    "Read the project record · Aria",
+    "Leer la ficha del proyecto · Aria"
+  ],
+  [
+    "Read the project record · Ariadna",
+    "Leer la ficha del proyecto · Ariadna"
+  ],
+  [
+    "Read the project record · Ariadne",
+    "Leer la ficha del proyecto · Ariadne"
+  ],
+  [
+    "Read the project record · Artemis",
+    "Leer la ficha del proyecto · Artemis"
+  ],
+  [
+    "Read the project record · Asteria",
+    "Leer la ficha del proyecto · Asteria"
+  ],
+  [
+    "Read the project record · Astraea",
+    "Leer la ficha del proyecto · Astraea"
+  ],
+  [
+    "Read the project record · Astrid",
+    "Leer la ficha del proyecto · Astrid"
+  ],
+  [
+    "Read the project record · Athena",
+    "Leer la ficha del proyecto · Athena"
+  ],
+  [
+    "Read the project record · Atlasia",
+    "Leer la ficha del proyecto · Atlasia"
+  ],
+  [
+    "Read the project record · Aurelia",
+    "Leer la ficha del proyecto · Aurelia"
+  ],
+  [
+    "Read the project record · Aurora",
+    "Leer la ficha del proyecto · Aurora"
+  ],
+  [
+    "Read the project record · Ava",
+    "Leer la ficha del proyecto · Ava"
+  ],
+  [
+    "Read the project record · Aveline",
+    "Leer la ficha del proyecto · Aveline"
+  ],
+  [
+    "Read the project record · Beatrice",
+    "Leer la ficha del proyecto · Beatrice"
+  ],
+  [
+    "Read the project record · Bellona",
+    "Leer la ficha del proyecto · Bellona"
+  ],
+  [
+    "Read the project record · Billie",
+    "Leer la ficha del proyecto · Billie"
+  ],
+  [
+    "Read the project record · Bridget",
+    "Leer la ficha del proyecto · Bridget"
+  ],
+  [
+    "Read the project record · Cadence",
+    "Leer la ficha del proyecto · Cadence"
+  ],
+  [
+    "Read the project record · Caissa",
+    "Leer la ficha del proyecto · Caissa"
+  ],
+  [
+    "Read the project record · Calista",
+    "Leer la ficha del proyecto · Calista"
+  ],
+  [
+    "Read the project record · Calliope",
+    "Leer la ficha del proyecto · Calliope"
+  ],
+  [
+    "Read the project record · Caroline",
+    "Leer la ficha del proyecto · Caroline"
+  ],
+  [
+    "Read the project record · Cassandra",
+    "Leer la ficha del proyecto · Cassandra"
+  ],
+  [
+    "Read the project record · Cassia",
+    "Leer la ficha del proyecto · Cassia"
+  ],
+  [
+    "Read the project record · Cecilia",
+    "Leer la ficha del proyecto · Cecilia"
+  ],
+  [
+    "Read the project record · Cecily",
+    "Leer la ficha del proyecto · Cecily"
+  ],
+  [
+    "Read the project record · Celeste",
+    "Leer la ficha del proyecto · Celeste"
+  ],
+  [
+    "Read the project record · Celine",
+    "Leer la ficha del proyecto · Celine"
+  ],
+  [
+    "Read the project record · Chryseis",
+    "Leer la ficha del proyecto · Chryseis"
+  ],
+  [
+    "Read the project record · Clara",
+    "Leer la ficha del proyecto · Clara"
+  ],
+  [
+    "Read the project record · Clio",
+    "Leer la ficha del proyecto · Clio"
+  ],
+  [
+    "Read the project record · Clotho",
+    "Leer la ficha del proyecto · Clotho"
+  ],
+  [
+    "Read the project record · Cora",
+    "Leer la ficha del proyecto · Cora"
+  ],
+  [
+    "Read the project record · Cordelia",
+    "Leer la ficha del proyecto · Cordelia"
+  ],
+  [
+    "Read the project record · Cressida",
+    "Leer la ficha del proyecto · Cressida"
+  ],
+  [
+    "Read the project record · Dahlia",
+    "Leer la ficha del proyecto · Dahlia"
+  ],
+  [
+    "Read the project record · Daphne",
+    "Leer la ficha del proyecto · Daphne"
+  ],
+  [
+    "Read the project record · Diana",
+    "Leer la ficha del proyecto · Diana"
+  ],
+  [
+    "Read the project record · Diotima",
+    "Leer la ficha del proyecto · Diotima"
+  ],
+  [
+    "Read the project record · Dorothy",
+    "Leer la ficha del proyecto · Dorothy"
+  ],
+  [
+    "Read the project record · Echo",
+    "Leer la ficha del proyecto · Echo"
+  ],
+  [
+    "Read the project record · Elara",
+    "Leer la ficha del proyecto · Elara"
+  ],
+  [
+    "Read the project record · Eleanor",
+    "Leer la ficha del proyecto · Eleanor"
+  ],
+  [
+    "Read the project record · Elena",
+    "Leer la ficha del proyecto · Elena"
+  ],
+  [
+    "Read the project record · Eleni",
+    "Leer la ficha del proyecto · Eleni"
+  ],
+  [
+    "Read the project record · Elise",
+    "Leer la ficha del proyecto · Elise"
+  ],
+  [
+    "Read the project record · Elysia",
+    "Leer la ficha del proyecto · Elysia"
+  ],
+  [
+    "Read the project record · Emilie",
+    "Leer la ficha del proyecto · Emilie"
+  ],
+  [
+    "Read the project record · Emmy",
+    "Leer la ficha del proyecto · Emmy"
+  ],
+  [
+    "Read the project record · Eos",
+    "Leer la ficha del proyecto · Eos"
+  ],
+  [
+    "Read the project record · Erato",
+    "Leer la ficha del proyecto · Erato"
+  ],
+  [
+    "Read the project record · Estelle",
+    "Leer la ficha del proyecto · Estelle"
+  ],
+  [
+    "Read the project record · Eudora",
+    "Leer la ficha del proyecto · Eudora"
+  ],
+  [
+    "Read the project record · Eulalia",
+    "Leer la ficha del proyecto · Eulalia"
+  ],
+  [
+    "Read the project record · Eunomia",
+    "Leer la ficha del proyecto · Eunomia"
+  ],
+  [
+    "Read the project record · Euterpe",
+    "Leer la ficha del proyecto · Euterpe"
+  ],
+  [
+    "Read the project record · Eva",
+    "Leer la ficha del proyecto · Eva"
+  ],
+  [
+    "Read the project record · Eve",
+    "Leer la ficha del proyecto · Eve"
+  ],
+  [
+    "Read the project record · Fauna",
+    "Leer la ficha del proyecto · Fauna"
+  ],
+  [
+    "Read the project record · Fides",
+    "Leer la ficha del proyecto · Fides"
+  ],
+  [
+    "Read the project record · Flora",
+    "Leer la ficha del proyecto · Flora"
+  ],
+  [
+    "Read the project record · Florence",
+    "Leer la ficha del proyecto · Florence"
+  ],
+  [
+    "Read the project record · Freya",
+    "Leer la ficha del proyecto · Freya"
+  ],
+  [
+    "Read the project record · Gaia",
+    "Leer la ficha del proyecto · Gaia"
+  ],
+  [
+    "Read the project record · Galatea",
+    "Leer la ficha del proyecto · Galatea"
+  ],
+  [
+    "Read the project record · Grace",
+    "Leer la ficha del proyecto · Grace"
+  ],
+  [
+    "Read the project record · Harmonia",
+    "Leer la ficha del proyecto · Harmonia"
+  ],
+  [
+    "Read the project record · Helena",
+    "Leer la ficha del proyecto · Helena"
+  ],
+  [
+    "Read the project record · Héloïse",
+    "Leer la ficha del proyecto · Héloïse"
+  ],
+  [
+    "Read the project record · Hestia",
+    "Leer la ficha del proyecto · Hestia"
+  ],
+  [
+    "Read the project record · Honoria",
+    "Leer la ficha del proyecto · Honoria"
+  ],
+  [
+    "Read the project record · Hypatia",
+    "Leer la ficha del proyecto · Hypatia"
+  ],
+  [
+    "Read the project record · Ines",
+    "Leer la ficha del proyecto · Ines"
+  ],
+  [
+    "Read the project record · Ingrid",
+    "Leer la ficha del proyecto · Ingrid"
+  ],
+  [
+    "Read the project record · Iona · BIND-AI",
+    "Leer la ficha del proyecto · Iona · BIND-AI"
+  ],
+  [
+    "Read the project record · Irene",
+    "Leer la ficha del proyecto · Irene"
+  ],
+  [
+    "Read the project record · Iris",
+    "Leer la ficha del proyecto · Iris"
+  ],
+  [
+    "Read the project record · Isadora",
+    "Leer la ficha del proyecto · Isadora"
+  ],
+  [
+    "Read the project record · Isolde",
+    "Leer la ficha del proyecto · Isolde"
+  ],
+  [
+    "Read the project record · Ivy",
+    "Leer la ficha del proyecto · Ivy"
+  ],
+  [
+    "Read the project record · Jocelyn",
+    "Leer la ficha del proyecto · Jocelyn"
+  ],
+  [
+    "Read the project record · Julia",
+    "Leer la ficha del proyecto · Julia"
+  ],
+  [
+    "Read the project record · Justine",
+    "Leer la ficha del proyecto · Justine"
+  ],
+  [
+    "Read the project record · Keira",
+    "Leer la ficha del proyecto · Keira"
+  ],
+  [
+    "Read the project record · Kira",
+    "Leer la ficha del proyecto · Kira"
+  ],
+  [
+    "Read the project record · Lavinia",
+    "Leer la ficha del proyecto · Lavinia"
+  ],
+  [
+    "Read the project record · Lena",
+    "Leer la ficha del proyecto · Lena"
+  ],
+  [
+    "Read the project record · Leonora",
+    "Leer la ficha del proyecto · Leonora"
+  ],
+  [
+    "Read the project record · Lise",
+    "Leer la ficha del proyecto · Lise"
+  ],
+  [
+    "Read the project record · Livia",
+    "Leer la ficha del proyecto · Livia"
+  ],
+  [
+    "Read the project record · Lotte",
+    "Leer la ficha del proyecto · Lotte"
+  ],
+  [
+    "Read the project record · Lucia",
+    "Leer la ficha del proyecto · Lucia"
+  ],
+  [
+    "Read the project record · Lucinda",
+    "Leer la ficha del proyecto · Lucinda"
+  ],
+  [
+    "Read the project record · Luna",
+    "Leer la ficha del proyecto · Luna"
+  ],
+  [
+    "Read the project record · Luz",
+    "Leer la ficha del proyecto · Luz"
+  ],
+  [
+    "Read the project record · Lydia",
+    "Leer la ficha del proyecto · Lydia"
+  ],
+  [
+    "Read the project record · Mara",
+    "Leer la ficha del proyecto · Mara"
+  ],
+  [
+    "Read the project record · Margot · MARGINALIA",
+    "Leer la ficha del proyecto · Margot · MARGINALIA"
+  ],
+  [
+    "Read the project record · Marina",
+    "Leer la ficha del proyecto · Marina"
+  ],
+  [
+    "Read the project record · Maryam",
+    "Leer la ficha del proyecto · Maryam"
+  ],
+  [
+    "Read the project record · Matilda",
+    "Leer la ficha del proyecto · Matilda"
+  ],
+  [
+    "Read the project record · Maya",
+    "Leer la ficha del proyecto · Maya"
+  ],
+  [
+    "Read the project record · Melisande",
+    "Leer la ficha del proyecto · Melisande"
+  ],
+  [
+    "Read the project record · Melody",
+    "Leer la ficha del proyecto · Melody"
+  ],
+  [
+    "Read the project record · Mercia",
+    "Leer la ficha del proyecto · Mercia"
+  ],
+  [
+    "Read the project record · Metis",
+    "Leer la ficha del proyecto · Metis"
+  ],
+  [
+    "Read the project record · Mia",
+    "Leer la ficha del proyecto · Mia"
+  ],
+  [
+    "Read the project record · Mila",
+    "Leer la ficha del proyecto · Mila"
+  ],
+  [
+    "Read the project record · Minerva",
+    "Leer la ficha del proyecto · Minerva"
+  ],
+  [
+    "Read the project record · Mira",
+    "Leer la ficha del proyecto · Mira"
+  ],
+  [
+    "Read the project record · Mnemosyne",
+    "Leer la ficha del proyecto · Mnemosyne"
+  ],
+  [
+    "Read the project record · Nadia",
+    "Leer la ficha del proyecto · Nadia"
+  ],
+  [
+    "Read the project record · Noa",
+    "Leer la ficha del proyecto · Noa"
+  ],
+  [
+    "Read the project record · Noelle",
+    "Leer la ficha del proyecto · Noelle"
+  ],
+  [
+    "Read the project record · Nora",
+    "Leer la ficha del proyecto · Nora"
+  ],
+  [
+    "Read the project record · Nova",
+    "Leer la ficha del proyecto · Nova"
+  ],
+  [
+    "Read the project record · Nyx",
+    "Leer la ficha del proyecto · Nyx"
+  ],
+  [
+    "Read the project record · Octavia",
+    "Leer la ficha del proyecto · Octavia"
+  ],
+  [
+    "Read the project record · Odette",
+    "Leer la ficha del proyecto · Odette"
+  ],
+  [
+    "Read the project record · Ophelia",
+    "Leer la ficha del proyecto · Ophelia"
+  ],
+  [
+    "Read the project record · Paige",
+    "Leer la ficha del proyecto · Paige"
+  ],
+  [
+    "Read the project record · Pallas",
+    "Leer la ficha del proyecto · Pallas"
+  ],
+  [
+    "Read the project record · Paloma",
+    "Leer la ficha del proyecto · Paloma"
+  ],
+  [
+    "Read the project record · Penelope",
+    "Leer la ficha del proyecto · Penelope"
+  ],
+  [
+    "Read the project record · Petra",
+    "Leer la ficha del proyecto · Petra"
+  ],
+  [
+    "Read the project record · Petronella",
+    "Leer la ficha del proyecto · Petronella"
+  ],
+  [
+    "Read the project record · Phoebe",
+    "Leer la ficha del proyecto · Phoebe"
+  ],
+  [
+    "Read the project record · Portia",
+    "Leer la ficha del proyecto · Portia"
+  ],
+  [
+    "Read the project record · Psyche",
+    "Leer la ficha del proyecto · Psyche"
+  ],
+  [
+    "Read the project record · Regula",
+    "Leer la ficha del proyecto · Regula"
+  ],
+  [
+    "Read the project record · Rhea",
+    "Leer la ficha del proyecto · Rhea"
+  ],
+  [
+    "Read the project record · Rosalind",
+    "Leer la ficha del proyecto · Rosalind"
+  ],
+  [
+    "Read the project record · Sabina",
+    "Leer la ficha del proyecto · Sabina"
+  ],
+  [
+    "Read the project record · Sasha",
+    "Leer la ficha del proyecto · Sasha"
+  ],
+  [
+    "Read the project record · Scheherazade",
+    "Leer la ficha del proyecto · Scheherazade"
+  ],
+  [
+    "Read the project record · Selene",
+    "Leer la ficha del proyecto · Selene"
+  ],
+  [
+    "Read the project record · Seraphina",
+    "Leer la ficha del proyecto · Seraphina"
+  ],
+  [
+    "Read the project record · Serena",
+    "Leer la ficha del proyecto · Serena"
+  ],
+  [
+    "Read the project record · Shannon",
+    "Leer la ficha del proyecto · Shannon"
+  ],
+  [
+    "Read the project record · Sibyl",
+    "Leer la ficha del proyecto · Sibyl"
+  ],
+  [
+    "Read the project record · Simone",
+    "Leer la ficha del proyecto · Simone"
+  ],
+  [
+    "Read the project record · Skye",
+    "Leer la ficha del proyecto · Skye"
+  ],
+  [
+    "Read the project record · Sophia",
+    "Leer la ficha del proyecto · Sophia"
+  ],
+  [
+    "Read the project record · Sophie",
+    "Leer la ficha del proyecto · Sophie"
+  ],
+  [
+    "Read the project record · Stella",
+    "Leer la ficha del proyecto · Stella"
+  ],
+  [
+    "Read the project record · Talia",
+    "Leer la ficha del proyecto · Talia"
+  ],
+  [
+    "Read the project record · Terra",
+    "Leer la ficha del proyecto · Terra"
+  ],
+  [
+    "Read the project record · Thalia",
+    "Leer la ficha del proyecto · Thalia"
+  ],
+  [
+    "Read the project record · Thea",
+    "Leer la ficha del proyecto · Thea"
+  ],
+  [
+    "Read the project record · Themis",
+    "Leer la ficha del proyecto · Themis"
+  ],
+  [
+    "Read the project record · Urania",
+    "Leer la ficha del proyecto · Urania"
+  ],
+  [
+    "Read the project record · Ursula",
+    "Leer la ficha del proyecto · Ursula"
+  ],
+  [
+    "Read the project record · Valentina",
+    "Leer la ficha del proyecto · Valentina"
+  ],
+  [
+    "Read the project record · Valeria",
+    "Leer la ficha del proyecto · Valeria"
+  ],
+  [
+    "Read the project record · Vera",
+    "Leer la ficha del proyecto · Vera"
+  ],
+  [
+    "Read the project record · Verena",
+    "Leer la ficha del proyecto · Verena"
+  ],
+  [
+    "Read the project record · Verity",
+    "Leer la ficha del proyecto · Verity"
+  ],
+  [
+    "Read the project record · Vespera",
+    "Leer la ficha del proyecto · Vespera"
+  ],
+  [
+    "Read the project record · Vesta",
+    "Leer la ficha del proyecto · Vesta"
+  ],
+  [
+    "Read the project record · Victoria",
+    "Leer la ficha del proyecto · Victoria"
+  ],
+  [
+    "Read the project record · Viola",
+    "Leer la ficha del proyecto · Viola"
+  ],
+  [
+    "Read the project record · Violet",
+    "Leer la ficha del proyecto · Violet"
+  ],
+  [
+    "Read the project record · Vivian",
+    "Leer la ficha del proyecto · Vivian"
+  ],
+  [
+    "Read the project record · Vivienne",
+    "Leer la ficha del proyecto · Vivienne"
+  ]
+]
