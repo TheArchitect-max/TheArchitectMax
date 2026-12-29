@@ -1414,5 +1414,565 @@
   [
     "Read the project record · Vivienne",
     "Projektnachweis lesen · Vivienne"
+  ],
+  [
+    "The retained record reports 133 successful checks covering synthetic diagnostic software.",
+    "Das gespeicherte Protokoll meldet 133 erfolgreiche Prüfungen zu synthetischer Diagnosesoftware."
+  ],
+  [
+    "Synthetic diagnostics only. Real media, production isolation and resource enforcement remain unvalidated; broader acceptance is still open.",
+    "Nur synthetische Diagnostik. Reale Medien, Produktionsisolation und Ressourcendurchsetzung bleiben ungeprüft; die umfassendere Abnahme ist offen."
+  ],
+  [
+    "The retained record reports 11 successful checks covering flight-simulation software.",
+    "Das gespeicherte Protokoll meldet 11 erfolgreiche Prüfungen zu Flugsimulationssoftware."
+  ],
+  [
+    "Software simulation tests; no aircraft hardware, flight trial or airworthiness validation.",
+    "Software-Simulationstests; keine Validierung von Flugzeughardware, Flugversuchen oder Lufttüchtigkeit."
+  ],
+  [
+    "Retained acceptance records show successful scoped native and Chromium checks across three operating systems.",
+    "Gespeicherte Abnahmeprotokolle zeigen erfolgreiche begrenzte native und Chromium-Prüfungen auf drei Betriebssystemen."
+  ],
+  [
+    "Some platform-specific tests were skipped. Human accessibility review, other browser engines and production assurance remain open.",
+    "Einige plattformspezifische Tests wurden übersprungen. Menschliche Barrierefreiheitsprüfung, andere Browser-Engines und Produktionsabsicherung bleiben offen."
+  ],
+  [
+    "The retained local validation run passed 118 automated tests and five smoke checks for the vehicle-model software.",
+    "Der gespeicherte lokale Validierungslauf bestand 118 automatisierte Tests und fünf grundlegende Prüfungen der Fahrzeugmodell-Software."
+  ],
+  [
+    "External-data validation was not run. These software results do not establish physical vehicle performance or safety.",
+    "Eine Validierung mit externen Daten wurde nicht ausgeführt. Diese Softwareergebnisse belegen weder physische Fahrzeugleistung noch Sicherheit."
+  ],
+  [
+    "Retained execution logs document reproduction of 14 bounded software experiment packages for visual interpretation. Positive and negative findings are preserved.",
+    "Gespeicherte Ausführungsprotokolle dokumentieren die Reproduktion von 14 begrenzte Software-Experimentpakete zur visuellen Interpretation. Positive und negative Befunde bleiben erhalten."
+  ],
+  [
+    "Controlled reference problems only; no general advantage in human or AI visual understanding has been established.",
+    "Nur kontrollierte Referenzprobleme; ein allgemeiner Vorteil beim menschlichen oder KI-basierten Bildverständnis ist nicht nachgewiesen."
+  ],
+  [
+    "A retained CPU smoke test successfully saved, resumed and evaluated a training checkpoint.",
+    "Ein gespeicherter CPU-Smoke-Test hat einen Trainingscheckpoint erfolgreich gespeichert, fortgesetzt und ausgewertet."
+  ],
+  [
+    "This checks software continuity, not generated-audio quality, GPU qualification or production readiness.",
+    "Dies prüft die Softwarekontinuität; Audioqualität, GPU-Qualifikation und Produktionsreife sind nicht nachgewiesen."
+  ],
+  [
+    "The retained CPU acceptance run passed 1,527 assertions across 32 chess-software test suites.",
+    "Der gespeicherte CPU-Abnahmelauf bestand 1.527 Assertions in 32 Testsuiten für Schachsoftware."
+  ],
+  [
+    "This establishes bounded software checks, not playing strength, an Elo rating or superiority over other engines.",
+    "Dies belegt begrenzte Softwareprüfungen, keine Spielstärke, Elo-Wertung oder Überlegenheit gegenüber anderen Engines."
+  ],
+  [
+    "The retained record reports 289 successful checks covering CPU research-simulation software.",
+    "Das gespeicherte Protokoll meldet 289 erfolgreiche Prüfungen zu CPU-Forschungssimulationssoftware."
+  ],
+  [
+    "Internal synthetic simulation. Independent reproduction, production deployment and real-world validation remain open.",
+    "Interne synthetische Simulation. Unabhängige Reproduktion, Produktionseinsatz und reale Validierung bleiben offen."
+  ],
+  [
+    "The retained cosmology-software run passed 16 compiled test cases, 70 Python tests and a separate 72-case numerical reference check.",
+    "Der gespeicherte Lauf der Kosmologie-Software bestand 16 kompilierte Testfälle, 70 Python-Tests und eine separate numerische Referenzprüfung mit 72 Fällen."
+  ],
+  [
+    "Synthetic inputs only. No observational survey replication or new physical discovery was established.",
+    "Nur synthetische Eingaben. Weder die Replikation einer Beobachtungsstudie noch eine neue physikalische Entdeckung wurde belegt."
+  ],
+  [
+    "Retained local results report 178 passing software tests of synthetic governance workflows.",
+    "Gespeicherte lokale Ergebnisse berichten 178 bestandene Softwaretests synthetischer Governance-Abläufe."
+  ],
+  [
+    "Local helper-software checks only; no independent external execution, live workflow deployment, asset quality, ownership or valuation validation.",
+    "Nur lokale Prüfungen unterstützender Software; keine unabhängige externe Ausführung, Bereitstellung des Workflows im Echtbetrieb oder Validierung von Asset-Qualität, Eigentum oder Bewertung."
+  ],
+  [
+    "The retained record reports 604 successful checks covering computational research software, repeated across four Python environments and a separate hosted CPU run.",
+    "Das gespeicherte Protokoll meldet 604 erfolgreiche Prüfungen zu rechnergestützter Forschungssoftware, wiederholt in vier Python-Umgebungen und einem separaten gehosteten CPU-Lauf."
+  ],
+  [
+    "The repeated runs reuse the same test suite. Broader research claims, comparative performance and production operation are not established.",
+    "Die Wiederholungen verwenden dieselbe Testsuite. Weitergehende Forschungsaussagen, Vergleichsleistung und Produktionsbetrieb sind nicht belegt."
+  ],
+  [
+    "The retained audit reports 77 successful checks of vehicle-data research software, including rejection of inconsistent or unsupported evidence.",
+    "Der gespeicherte Audit berichtet 77 erfolgreiche Prüfungen der Forschungssoftware für Fahrzeugdaten, einschließlich der Zurückweisung widersprüchlicher oder unbelegter Nachweise."
+  ],
+  [
+    "Historical software and data-processing checks; vehicle-specific compatibility, manufacturer authentication and production use remain unverified.",
+    "Historische Software- und Datenverarbeitungsprüfungen; fahrzeugspezifische Kompatibilität, Herstellerbestätigung und Produktionseinsatz bleiben ungeprüft."
+  ],
+  [
+    "Retained automated checks passed for application tests, the production build and database migrations.",
+    "Gespeicherte automatisierte Prüfungen bestanden Anwendungstests, Produktionsbuild und Datenbankmigrationen."
+  ],
+  [
+    "Historical software result. Later readiness checks failed; live deployment and media quality are not validated.",
+    "Historisches Softwareergebnis. Spätere Bereitschaftsprüfungen scheiterten; Live-Betrieb und Medienqualität sind nicht validiert."
+  ],
+  [
+    "The retained record reports 733 successful checks covering synthetic-data research software in a hosted CPU run.",
+    "Das gespeicherte Protokoll meldet 733 erfolgreiche Prüfungen zu Forschungssoftware mit synthetischen Daten in einem gehosteten CPU-Lauf."
+  ],
+  [
+    "Synthetic software checks only. Real physiological data acquisition remained blocked; clinical accuracy and production use are unvalidated.",
+    "Nur synthetische Softwareprüfungen. Die Erfassung realer physiologischer Daten blieb blockiert; klinische Genauigkeit und Produktionseinsatz sind nicht validiert."
+  ],
+  [
+    "After correcting an earlier failed check, the retained calculation record passed 162 geometric checks across 18 hypothetical layouts and detected nine deliberately altered layouts.",
+    "Nach Korrektur einer zuvor fehlgeschlagenen Prüfung bestand das gespeicherte Berechnungsprotokoll 162 geometrische Prüfungen an 18 hypothetischen Anordnungen und erkannte neun absichtlich veränderte Anordnungen."
+  ],
+  [
+    "Geometric arithmetic only. Physical safety, ergonomic suitability, manufacturing feasibility and prototype acceptance remain unverified.",
+    "Nur geometrische Berechnungen. Physische Sicherheit, ergonomische Eignung, Fertigungsfähigkeit und Prototypabnahme bleiben ungeprüft."
+  ],
+  [
+    "The retained record reports 86 successful checks covering state-management software, repeated across six operating-system and Python environments.",
+    "Das gespeicherte Protokoll meldet 86 erfolgreiche Prüfungen zu Zustandsverwaltungssoftware, wiederholt in sechs Betriebssystem- und Python-Umgebungen."
+  ],
+  [
+    "The same finite test suite was repeated. This does not establish universal correctness or production reliability.",
+    "Dieselbe endliche Testsuite wurde wiederholt. Dies belegt weder universelle Korrektheit noch Produktionszuverlässigkeit."
+  ],
+  [
+    "A retained research run passed 191 software tests and ten diagnostic controls. A separate later empirical run failed its archive preflight check.",
+    "Ein gespeicherter Forschungslauf bestand 191 Softwaretests und zehn diagnostische Kontrollen. Ein separater späterer empirischer Lauf scheiterte bei der Archivvorprüfung."
+  ],
+  [
+    "Scoped software and diagnostic checks only; improved transcription accuracy was not established and model promotion remained blocked.",
+    "Nur begrenzte Software- und Diagnoseprüfungen; eine verbesserte Transkriptionsgenauigkeit wurde nicht nachgewiesen und die Modellfreigabe blieb gesperrt."
+  ],
+  [
+    "The retained record reports 15 successful checks covering local simulation restart and recovery software.",
+    "Das gespeicherte Protokoll meldet 15 erfolgreiche Prüfungen zu lokaler Simulationsneustart- und Wiederherstellungssoftware."
+  ],
+  [
+    "Synthetic test fixtures; the complete simulation was not rerun in these checks. Full-scale replication and consciousness claims are not validated.",
+    "Synthetische Testdaten; die vollständige Simulation wurde dabei nicht erneut ausgeführt. Replikation im vollen Umfang und Bewusstseinsaussagen sind nicht validiert."
+  ],
+  [
+    "The retained Linux evidence records 903 passing software tests in each of two runs and one completed two-hour audio-processing scale test.",
+    "Die gespeicherten Linux-Nachweise dokumentieren 903 bestandene Softwaretests in jedem von zwei Läufen und einen abgeschlossenen zweistündigen Skalierungstest zur Audioverarbeitung."
+  ],
+  [
+    "Controlled software validation only; listening quality, live storage integration and complete production acceptance were outside this result.",
+    "Nur kontrollierte Softwarevalidierung; Hörqualität, Integration mit aktivem Speicher und vollständige Produktionsabnahme waren nicht Teil dieses Ergebnisses."
+  ],
+  [
+    "The retained foundation precheck records 18 successful software checks executed in an isolated JavaScript environment.",
+    "Die gespeicherte Grundlagen-Vorprüfung dokumentiert 18 erfolgreiche Softwareprüfungen in einer isolierten JavaScript-Umgebung."
+  ],
+  [
+    "Preliminary checks only. The prescribed full runtime, external acceptance and real acoustic performance remain unverified.",
+    "Nur vorläufige Prüfungen. Die vorgeschriebene vollständige Laufzeitumgebung, externe Abnahme und reale akustische Leistung bleiben ungeprüft."
+  ],
+  [
+    "The retained evidence records 39 passing tests in each of two runs, with additional checks of provenance and rejected inputs in a fictional archive.",
+    "Die gespeicherten Nachweise dokumentieren 39 bestandene Tests in jedem von zwei Läufen sowie zusätzliche Prüfungen zur Herkunft und zu abgewiesenen Eingaben in einem fiktiven Archiv."
+  ],
+  [
+    "Synthetic institutional scenarios only; no findings about real institutions or independent scientific qualification.",
+    "Nur synthetische institutionelle Szenarien; keine Befunde zu realen Institutionen und keine unabhängige wissenschaftliche Qualifizierung."
+  ],
+  [
+    "A retained GPU simulation met its declared memory-and-navigation comparison gate.",
+    "Eine gespeicherte GPU-Simulation erfüllte ihre festgelegten Vergleichskriterien für Gedächtnis und Navigation."
+  ],
+  [
+    "A bounded engineered task; broad generalisation, biological equivalence and general intelligence are not demonstrated.",
+    "Eine begrenzte konstruierte Aufgabe; breite Generalisierung, biologische Gleichwertigkeit und allgemeine Intelligenz sind nicht nachgewiesen."
+  ],
+  [
+    "The retained software run passed 452 tests. A separate eight-query recognition pilot abstained on every query and did not meet acceptance.",
+    "Der gespeicherte Softwarelauf bestand 452 Tests. Ein separater Erkennungspilot mit acht Anfragen enthielt sich bei jeder Anfrage einer Antwort und erreichte die Abnahme nicht."
+  ],
+  [
+    "Passing software tests does not establish reliable object identification. Scientific and field validation remain on hold.",
+    "Bestandene Softwaretests belegen keine zuverlässige Objektidentifikation. Wissenschaftliche und praktische Validierung bleiben ausgesetzt."
+  ],
+  [
+    "The retained development record reports 25 passing software checks for evidence qualification and confirms that missing evidence does not authorize production.",
+    "Das gespeicherte Entwicklungsprotokoll berichtet 25 bestandene Softwareprüfungen zur Nachweisqualifizierung und bestätigt, dass fehlende Nachweise keinen Produktionseinsatz erlauben."
+  ],
+  [
+    "A limited development check; the complete historical suite and final release replay were not completed by this result. No live operational qualification.",
+    "Eine begrenzte Entwicklungsprüfung; die vollständige historische Testsuite und die abschließende Release-Wiederholung wurden mit diesem Ergebnis nicht abgeschlossen. Keine Qualifizierung für den Echtbetrieb."
+  ],
+  [
+    "The retained evidence records 344 passing unit tests and 24 foundation checks in each of two runs of a controlled editorial workflow.",
+    "Die gespeicherten Nachweise dokumentieren 344 bestandene Unit-Tests und 24 Grundlagenprüfungen in jedem von zwei Läufen eines kontrollierten redaktionellen Arbeitsablaufs."
+  ],
+  [
+    "Controlled test requests only; actual commissioning, rights clearance, media quality and public release remained outside acceptance.",
+    "Nur kontrollierte Testaufträge; reale Beauftragungen, Rechteklärung, Medienqualität und öffentliche Veröffentlichung blieben außerhalb der Abnahme."
+  ],
+  [
+    "The retained candidate evaluation passed 47 of 51 acceptance checks; four failed, so overall acceptance was not achieved.",
+    "Die gespeicherte Kandidatenbewertung bestand 47 von 51 Abnahmeprüfungen; vier schlugen fehl, sodass die Gesamtabnahme nicht erreicht wurde."
+  ],
+  [
+    "This is a failed experimental software candidate, not an accepted release or evidence of cognitive capability.",
+    "Dies ist ein gescheiterter experimenteller Softwarekandidat, keine abgenommene Veröffentlichung oder ein Nachweis kognitiver Fähigkeiten."
+  ],
+  [
+    "The retained acceptance record reports 43 passing software tests and eight successful checks of a synthetic geometry comparison, with repeatable outputs.",
+    "Das gespeicherte Abnahmeprotokoll berichtet 43 bestandene Softwaretests und acht erfolgreiche Prüfungen eines synthetischen Geometrievergleichs mit reproduzierbaren Ausgaben."
+  ],
+  [
+    "Synthetic geometry only; anatomical accuracy, production-scale operation and autonomous studio performance are not established.",
+    "Nur synthetische Geometrie; anatomische Genauigkeit, Betrieb im Produktionsmaßstab und autonome Studioleistung sind nicht nachgewiesen."
+  ],
+  [
+    "The retained record reports 212 successful checks covering local distributed-computing reference software.",
+    "Das gespeicherte Protokoll meldet 212 erfolgreiche Prüfungen zu lokaler Referenzsoftware für verteiltes Rechnen."
+  ],
+  [
+    "Network-isolated reconstruction and loopback tests; no qualified remote fleet, production network or GPU execution.",
+    "Netzwerkisolierte Rekonstruktion und Loopback-Tests; keine qualifizierte entfernte Flotte, kein Produktionsnetz und keine GPU-Ausführung."
+  ],
+  [
+    "The retained record reports 184 successful checks covering local media-import and permission-control software.",
+    "Das gespeicherte Protokoll meldet 184 erfolgreiche Prüfungen zu lokaler Medienimport- und Berechtigungskontrollsoftware."
+  ],
+  [
+    "Heavy processing was mocked in the integration test. These results do not certify media quality, rights clearance or production performance.",
+    "Aufwendige Verarbeitung wurde im Integrationstest simuliert. Die Ergebnisse zertifizieren weder Medienqualität noch Rechteklärung oder Produktionsleistung."
+  ],
+  [
+    "The retained game-prototype audit passed 268 compact checks and 12 continuous-campaign controls in the recorded repeated runs.",
+    "Die gespeicherte Prüfung des Spielprototyps bestand 268 kompakte Prüfungen und 12 Kontrollen fortlaufender Kampagnen in den dokumentierten wiederholten Läufen."
+  ],
+  [
+    "The full game remains on hold, with no production work package accepted. These checks do not establish complete gameplay or real-browser storage reliability.",
+    "Das vollständige Spiel bleibt ausgesetzt; kein Produktionsarbeitspaket wurde abgenommen. Diese Prüfungen belegen weder vollständiges Gameplay noch zuverlässige Speicherung in einem echten Browser."
+  ],
+  [
+    "The retained radio-observation replay record reports six byte-identical software outputs and no candidate surviving the final comparison filter.",
+    "Das gespeicherte Wiederholungsprotokoll der Radio-Beobachtungsverarbeitung berichtet sechs byteidentische Softwareausgaben und keinen Kandidaten nach dem letzten Vergleichsfilter."
+  ],
+  [
+    "A bounded reference replay; signal origin and a higher-resolution search were not established by this result.",
+    "Eine begrenzte Referenzwiederholung; Signalursprung und eine Suche mit höherer Auflösung wurden durch dieses Ergebnis nicht nachgewiesen."
+  ],
+  [
+    "The retained record reports 67 successful checks covering application software and its validation pipeline.",
+    "Das gespeicherte Protokoll meldet 67 erfolgreiche Prüfungen zu Anwendungssoftware und ihrer Validierungskette."
+  ],
+  [
+    "Historical software tests; the later release remains pending. Legal correctness and professional review are not established.",
+    "Historische Softwaretests; die spätere Freigabe steht aus. Rechtliche Richtigkeit und fachliche Prüfung sind nicht belegt."
+  ],
+  [
+    "The retained machine-readable results record 28 successful reference scenarios for custody-transfer software, with no reported mismatches.",
+    "Die gespeicherten maschinenlesbaren Ergebnisse dokumentieren 28 erfolgreiche Referenzszenarien für Software zur Übergabe der Obhut, ohne gemeldete Abweichungen."
+  ],
+  [
+    "Synthetic reference cases only. Live organisational use, operational continuity and the current development edition were not established by this record.",
+    "Nur synthetische Referenzfälle. Dieses Protokoll belegt weder den realen organisatorischen Einsatz noch die betriebliche Kontinuität oder die aktuelle Entwicklungsversion."
+  ],
+  [
+    "The retained record reports 26 successful checks covering local research-software compatibility and evidence checks.",
+    "Das gespeicherte Protokoll meldet 26 erfolgreiche Prüfungen zu lokalen Kompatibilitäts- und Nachweisprüfungen der Forschungssoftware."
+  ],
+  [
+    "Synthetic smoke evidence only; the scientific claim gate correctly remained closed. Required real-data comparisons are incomplete.",
+    "Nur synthetische Smoke-Test-Nachweise; die Freigabe wissenschaftlicher Aussagen blieb korrekt gesperrt. Erforderliche Vergleiche mit realen Daten sind unvollständig."
+  ],
+  [
+    "The retained acceptance record reports 302 passing browser checks across seven Windows and macOS profiles.",
+    "Das gespeicherte Abnahmeprotokoll berichtet 302 bestandene Browserprüfungen über sieben Windows- und macOS-Profile."
+  ],
+  [
+    "Scoped browser functionality only; comprehensive accessibility, physical print quality and human visual recognition are not established.",
+    "Nur begrenzte Browserfunktionalität; umfassende Barrierefreiheit, physische Druckqualität und menschliche visuelle Erkennung sind nicht nachgewiesen."
+  ],
+  [
+    "The retained record reports 388 successful checks covering offline application software in each of four Python environments.",
+    "Das gespeicherte Protokoll meldet 388 erfolgreiche Prüfungen zu Offline-Anwendungssoftware in jeweils vier Python-Umgebungen."
+  ],
+  [
+    "A historical accepted source version. Later candidates include unresolved tests; live providers and production security are not qualified.",
+    "Eine historisch abgenommene Quellversion. Spätere Kandidaten enthalten ungeklärte Tests; Live-Anbieter und Produktionssicherheit sind nicht qualifiziert."
+  ],
+  [
+    "The retained offline run passed its mandatory suite across 54 test files and checked the integrity of 100 stored drafts.",
+    "Der gespeicherte Offline-Lauf bestand die verpflichtende Testsuite mit 54 Testdateien und prüfte die Integrität von 100 gespeicherten Entwürfen."
+  ],
+  [
+    "Software checks do not establish editorial quality, legal clearance, source rights or successful live publication.",
+    "Softwareprüfungen belegen weder redaktionelle Qualität noch rechtliche Freigabe, Quellenrechte oder erfolgreiche Live-Veröffentlichung."
+  ],
+  [
+    "The retained record reports 656 successful checks covering numerical simulation software.",
+    "Das gespeicherte Protokoll meldet 656 erfolgreiche Prüfungen zu numerischer Simulationssoftware."
+  ],
+  [
+    "Other historical replays retain failures, and the later campaign is incomplete. No physical, fusion-energy, hardware or mission validation.",
+    "Andere historische Wiederholungen enthalten weiterhin Fehler; die spätere Kampagne ist unvollständig. Keine physikalische, Fusionsenergie-, Hardware- oder Missionsvalidierung."
+  ],
+  [
+    "Retained logs record 21 geometry cases and seven command-line cases passing in each of three native build configurations. Seven deliberate defects were detected.",
+    "Gespeicherte Protokolle dokumentieren 21 bestandene Geometriefälle und sieben bestandene Kommandozeilenfälle in jeder von drei nativen Build-Konfigurationen. Sieben absichtliche Fehler wurden erkannt."
+  ],
+  [
+    "Bounded mathematical software checks; this historical run did not qualify browser rendering, human perception or deployment.",
+    "Begrenzte mathematische Softwareprüfungen; dieser historische Lauf qualifizierte weder Browserdarstellung noch menschliche Wahrnehmung oder Bereitstellung."
+  ],
+  [
+    "The retained record reports 25 successful checks covering a focused local state-integrity test harness.",
+    "Das gespeicherte Protokoll meldet 25 erfolgreiche Prüfungen zu einem gezielten lokalen Testaufbau zur Zustandsintegrität."
+  ],
+  [
+    "Focused harness only; the full historical repository suite was not rerun. No independent security audit or hardware key-custody validation.",
+    "Nur gezielter Testaufbau; die vollständige historische Repository-Testsuite wurde nicht erneut ausgeführt. Kein unabhängiges Sicherheitsaudit und keine Validierung hardwaregestützter Schlüsselverwahrung."
+  ],
+  [
+    "The retained game-prototype run passed 378 automated tests across four partitions, with additional automated graphical save-and-resume checks.",
+    "Der gespeicherte Lauf des Spielprototyps bestand 378 automatisierte Tests in vier Teilgruppen sowie zusätzliche automatisierte grafische Speicher- und Fortsetzungsprüfungen."
+  ],
+  [
+    "Linux prototype scope only. Human accessibility testing, native Windows, real power-loss durability and the full campaign remain unverified.",
+    "Nur der Linux-Prototyp ist abgedeckt. Menschliche Barrierefreiheitstests, natives Windows, Beständigkeit bei echtem Stromausfall und die vollständige Kampagne bleiben ungeprüft."
+  ],
+  [
+    "The retained development-tooling logs show 128 automated software tests passed in each of two complete runs.",
+    "Die gespeicherten Protokolle der Entwicklungswerkzeuge zeigen 128 bestandene automatisierte Softwaretests in jedem von zwei vollständigen Läufen."
+  ],
+  [
+    "Development tooling and synthetic cases only. The broader blinded comparison remains on hold; no research superiority or production readiness is established.",
+    "Nur Entwicklungswerkzeuge und synthetische Fälle. Der umfassendere verblindete Vergleich bleibt ausgesetzt; weder Forschungsüberlegenheit noch Produktionsreife sind belegt."
+  ],
+  [
+    "The retained record reports 63 successful checks covering research-record software, alongside successful database and integration checks.",
+    "Das gespeicherte Protokoll meldet 63 erfolgreiche Prüfungen zu Forschungsdokumentationssoftware, neben erfolgreichen Datenbank- und Integrationsprüfungen."
+  ],
+  [
+    "Applies to the tested candidate; subsequent source changes require revalidation. No live deployment or professional-expertise certification.",
+    "Gilt für den getesteten Kandidaten; spätere Quelländerungen erfordern erneute Validierung. Kein Live-Einsatz und keine Zertifizierung fachlicher Expertise."
+  ],
+  [
+    "The retained acceptance record reports 294 passing software tests on each of three Python versions.",
+    "Das gespeicherte Abnahmeprotokoll berichtet 294 bestandene Softwaretests auf jeder von drei Python-Versionen."
+  ],
+  [
+    "Historical software regression only; later development remained on hold. No external security audit or production durability assurance.",
+    "Nur historische Softwareregression; die spätere Entwicklung blieb zurückgestellt. Kein externes Sicherheitsaudit und keine Zusicherung dauerhafter Zuverlässigkeit im Produktionsbetrieb."
+  ],
+  [
+    "The retained record reports 171 successful checks covering local adaptation-framework software.",
+    "Das gespeicherte Protokoll meldet 171 erfolgreiche Prüfungen zu lokaler Software des Anpassungsframeworks."
+  ],
+  [
+    "Reference and simulated adapters only. Later candidates, concrete deployment infrastructure and independent external qualification remain open.",
+    "Nur Referenz- und simulierte Adapter. Spätere Kandidaten, konkrete Betriebsinfrastruktur und unabhängige externe Qualifikation bleiben offen."
+  ],
+  [
+    "The retained evidence records 1835 passing software tests in each of two runs for a media-production reference milestone.",
+    "Die gespeicherten Nachweise dokumentieren 1835 bestandene Softwaretests in jedem von zwei Läufen für einen Referenzmeilenstein der Medienproduktion."
+  ],
+  [
+    "Technical workflow checks only; final artwork approval, perceptual quality and full production acceptance remained open.",
+    "Nur technische Workflow-Prüfungen; endgültige Freigabe der Bildgestaltung, Wahrnehmungsqualität und vollständige Produktionsabnahme blieben offen."
+  ],
+  [
+    "The retained record reports 390 successful checks covering offline evidence and recovery software.",
+    "Das gespeicherte Protokoll meldet 390 erfolgreiche Prüfungen zu Offline-Software zur Nachweisverwaltung und Wiederherstellung."
+  ],
+  [
+    "Internal synthetic CPU tests. Owner replay of this revision, independent acceptance, formal assessment and production operation remain open.",
+    "Interne synthetische CPU-Tests. Wiederholung dieser Revision durch den Eigentümer, unabhängige Abnahme, formale Bewertung und Produktionsbetrieb bleiben offen."
+  ],
+  [
+    "The retained acceptance run passed 143 automated software tests and 14 real-Chromium browser cases using an offline video-page fixture.",
+    "Der gespeicherte Abnahmelauf bestand 143 automatisierte Softwaretests und 14 Fälle im echten Chromium-Browser mit einer Offline-Testvideoseite."
+  ],
+  [
+    "The video service was simulated offline. Live service integration, production security and independent observation were not tested.",
+    "Der Videodienst wurde offline simuliert. Die Integration mit dem Live-Dienst, Produktionssicherheit und unabhängige Beobachtung wurden nicht geprüft."
+  ],
+  [
+    "Retained offline checks passed for 1056 generated brief combinations and ten budget inputs; six separate integrity regression tests also passed.",
+    "Gespeicherte Offline-Prüfungen bestanden für 1056 erzeugte Briefing-Kombinationen und zehn Budgeteingaben; auch sechs separate Integritätsregressionstests bestanden."
+  ],
+  [
+    "Simulated form fields only; browser rendering, live provider behavior and measured resource savings were not established by this run.",
+    "Nur simulierte Formularfelder; Browserdarstellung, Verhalten aktiver Anbieter und gemessene Ressourceneinsparungen wurden durch diesen Lauf nicht nachgewiesen."
+  ],
+  [
+    "The retained record reports 34 successful checks covering offline evaluation-protocol software.",
+    "Das gespeicherte Protokoll meldet 34 erfolgreiche Prüfungen zu Offline-Software für Bewertungsprotokolle."
+  ],
+  [
+    "Simulated labels only. No physical data, remote-perception experiment, object-recognition validation or independent laboratory trial.",
+    "Nur simulierte Bezeichnungen. Keine physischen Daten, kein Fernwahrnehmungsexperiment, keine Objekterkennungsvalidierung und kein unabhängiger Laborversuch."
+  ],
+  [
+    "The initial symbol-search test found the intended answer among the first five results for 61 of 100 queries and missed its target. A later 60-query set scored 55 of 60.",
+    "Der erste Symbolsuchtest fand die beabsichtigte Antwort bei 61 von 100 Anfragen unter den ersten fünf Ergebnissen und verfehlte sein Ziel. Eine spätere Gruppe von 60 Anfragen erreichte 55 von 60."
+  ],
+  [
+    "Partly overlapping synthetic tasks, not an independent user study. Repeating tuned cases is regression evidence; browser validation remains open.",
+    "Teilweise überlappende synthetische Aufgaben, keine unabhängige Nutzerstudie. Die Wiederholung angepasster Fälle liefert Regressionsnachweise; die Browservalidierung bleibt offen."
+  ],
+  [
+    "The retained validation report records 24 passing software tests in each of three compiler and diagnostic configurations. Repeated report exports were byte-identical.",
+    "Der gespeicherte Validierungsbericht dokumentiert 24 bestandene Softwaretests in jeder von drei Compiler- und Diagnosekonfigurationen. Wiederholte Berichtsexporte waren byteidentisch."
+  ],
+  [
+    "Software-side engineering and evidence checks only; physical vehicle performance, manufacturing feasibility and certification remain unverified.",
+    "Nur softwareseitige Engineering- und Nachweisprüfungen; physische Fahrzeugleistung, Fertigungsfähigkeit und Zertifizierung bleiben ungeprüft."
+  ],
+  [
+    "The retained record reports 56 successful checks covering numerical research software, repeated locally and in a hosted CPU run.",
+    "Das gespeicherte Protokoll meldet 56 erfolgreiche Prüfungen zu numerischer Forschungssoftware, lokal und in einem gehosteten CPU-Lauf wiederholt."
+  ],
+  [
+    "The two runs reuse the same suite. These are bounded numerical models, not empirical confirmation of a physical theory.",
+    "Die beiden Läufe verwenden dieselbe Suite. Es sind begrenzte numerische Modelle, keine empirische Bestätigung einer physikalischen Theorie."
+  ],
+  [
+    "The retained audit passed 756 existing automated tests in each of two runs. Additional internal checks identified six unresolved defects.",
+    "Die gespeicherte Prüfung bestand 756 bestehende automatisierte Tests in jedem von zwei Läufen. Zusätzliche interne Prüfungen identifizierten sechs ungelöste Fehler."
+  ],
+  [
+    "The passing test suite does not close the audit findings. Corrections, browser checks, user comprehension and commercial demand remain unverified.",
+    "Die bestandene Testsuite schließt die Prüfungsfeststellungen nicht ab. Korrekturen, Browserprüfungen, Nutzerverständnis und kommerzielle Nachfrage bleiben ungeprüft."
+  ],
+  [
+    "Retained results record agreement on 169 synthetic reference cases, with 11 passing tests and four deliberately incorrect rules detected.",
+    "Gespeicherte Ergebnisse dokumentieren Übereinstimmung bei 169 synthetischen Referenzfällen, mit 11 bestandenen Tests und vier erkannten absichtlich falschen Regeln."
+  ],
+  [
+    "A fixed reference rule was tested, not learned behavior. Consciousness, subjective experience and empirical generalization remain untested.",
+    "Geprüft wurde eine feste Referenzregel, kein erlerntes Verhalten. Bewusstsein, subjektives Erleben und empirische Verallgemeinerung bleiben ungetestet."
+  ],
+  [
+    "The retained record reports 186 successful checks covering offline record-management software in each of two clean runs.",
+    "Das gespeicherte Protokoll meldet 186 erfolgreiche Prüfungen zu Offline-Dokumentationssoftware in jeweils zwei sauberen Läufen."
+  ],
+  [
+    "Repeated internal software checks with simulated interactions. Independent review, commercial acceptance and real-world effectiveness remain open.",
+    "Wiederholte interne Softwareprüfungen mit simulierten Interaktionen. Unabhängige Prüfung, kommerzielle Abnahme und reale Wirksamkeit bleiben offen."
+  ],
+  [
+    "The retained record reports 22100 successful checks covering finite-state decision comparisons with no reference mismatches.",
+    "Das gespeicherte Protokoll meldet 22100 erfolgreiche Prüfungen zu Vergleichen endlicher Entscheidungszustände ohne Referenzabweichungen."
+  ],
+  [
+    "Backend logic only; the interface and deployment remain unfinished. This does not demonstrate gambling profit or eliminate losses.",
+    "Nur Backend-Logik; Oberfläche und Bereitstellung sind noch unvollständig. Dies belegt keinen Glücksspielgewinn und schließt Verluste nicht aus."
+  ],
+  [
+    "The retained local evidence records 20 passing tests of an asset-metadata registry, including invalid-input rejection.",
+    "Die gespeicherten lokalen Nachweise dokumentieren 20 bestandene Tests eines Registers für Asset-Metadaten, einschließlich der Zurückweisung ungültiger Eingaben."
+  ],
+  [
+    "Synthetic fixtures only; no demonstrated revenue, commercial performance, asset valuation or ownership qualification.",
+    "Nur synthetische Testdaten; keine nachgewiesenen Umsätze, kommerziellen Leistungen, Asset-Bewertungen oder Eigentumsqualifizierungen."
+  ],
+  [
+    "The retained CPU run passed 302 automated tests of bounded formal-model software and offline data-handling contracts.",
+    "Der gespeicherte CPU-Lauf bestand 302 automatisierte Tests begrenzter Software für formale Modelle und Offline-Datenverarbeitungsverträge."
+  ],
+  [
+    "A retained summary has a metadata omission. The run is software evidence only; empirical physics, live external data and independent peer review were not established.",
+    "Eine gespeicherte Zusammenfassung enthält eine Metadatenlücke. Der Lauf liefert nur Softwarenachweise; empirische Physik, aktuelle externe Daten und unabhängige Fachbegutachtung sind nicht belegt."
+  ],
+  [
+    "The retained recovery-validation record reports 150 passing software regression tests after source reconstruction.",
+    "Das gespeicherte Wiederherstellungsprotokoll berichtet 150 bestandene Softwareregressionstests nach Rekonstruktion des Quellcodes."
+  ],
+  [
+    "Historical software recovery only; physical device performance, calibration and real-world wearable qualification are not established.",
+    "Nur historische Softwarewiederherstellung; physische Geräteleistung, Kalibrierung und Qualifizierung tragbarer Geräte unter realen Bedingungen sind nicht nachgewiesen."
+  ],
+  [
+    "The retained record reports 7 successful checks covering targeted local experimental cognitive software.",
+    "Das gespeicherte Protokoll meldet 7 erfolgreiche Prüfungen zu gezielter lokaler experimenteller kognitiver Software."
+  ],
+  [
+    "A minimal CPU harness only. Full repository and GPU qualification remain pending; general intelligence is not demonstrated.",
+    "Nur ein minimaler CPU-Testaufbau. Vollständige Repository- und GPU-Qualifikation stehen aus; allgemeine Intelligenz ist nicht nachgewiesen."
+  ],
+  [
+    "The retained development-candidate log records 192 successful automated tests of the evidence-workflow software.",
+    "Das gespeicherte Protokoll des Entwicklungskandidaten dokumentiert 192 erfolgreiche automatisierte Tests der Software für Evidenzabläufe."
+  ],
+  [
+    "This historical candidate is separate from the current development edition. Production use, field validation and independent certification are not established.",
+    "Dieser historische Kandidat ist von der aktuellen Entwicklungsversion getrennt. Produktionseinsatz, Feldvalidierung und unabhängige Zertifizierung sind nicht belegt."
+  ],
+  [
+    "The retained record reports 8 successful checks covering deterministic numerical research software.",
+    "Das gespeicherte Protokoll meldet 8 erfolgreiche Prüfungen zu deterministischer numerischer Forschungssoftware."
+  ],
+  [
+    "Synthetic toy models only. Observational testing was not completed; no empirical physical-theory confirmation.",
+    "Nur synthetische vereinfachte Modelle. Beobachtungsprüfungen wurden nicht abgeschlossen; keine empirische Bestätigung einer physikalischen Theorie."
+  ],
+  [
+    "The retained CPU evidence records 1175 passing software tests in each of two runs, alongside repeated numerical comparisons on previously retained data.",
+    "Die gespeicherten CPU-Nachweise dokumentieren 1175 bestandene Softwaretests in jedem von zwei Läufen sowie wiederholte numerische Vergleiche mit zuvor gespeicherten Daten."
+  ],
+  [
+    "Numerical software qualification only; empirical predictive power, physical accuracy and the underlying scientific hypotheses remain unqualified.",
+    "Nur Qualifizierung numerischer Software; empirische Vorhersagekraft, physikalische Genauigkeit und die zugrunde liegenden wissenschaftlichen Hypothesen bleiben unqualifiziert."
+  ],
+  [
+    "The retained record reports 8 successful checks covering offline research-workflow software.",
+    "Das gespeicherte Protokoll meldet 8 erfolgreiche Prüfungen zu Offline-Software für Forschungsabläufe."
+  ],
+  [
+    "An executable software foundation with offline demonstrations; universal capability coverage and commercial production are unvalidated.",
+    "Eine ausführbare Softwaregrundlage mit Offline-Demonstrationen; universelle Fähigkeitsabdeckung und kommerzieller Produktionsbetrieb sind nicht validiert."
+  ],
+  [
+    "The retained CPU evidence records 528 passing software tests on each of two Python versions, including rejection of invalid or outdated evidence.",
+    "Die gespeicherten CPU-Nachweise dokumentieren 528 bestandene Softwaretests auf jeder von zwei Python-Versionen, einschließlich der Zurückweisung ungültiger oder veralteter Nachweise."
+  ],
+  [
+    "Software acceptance only; authentic external identities, actual delivery and physical actuation were not established.",
+    "Nur Softwareabnahme; authentische externe Identitäten, tatsächliche Zustellung und physische Betätigung wurden nicht nachgewiesen."
+  ],
+  [
+    "Retained local checks passed for authenticated transport, rejected invalid connections and local state consistency.",
+    "Gespeicherte lokale Prüfungen bestanden für authentifizierten Transport, Ablehnung ungültiger Verbindungen und lokale Zustandskonsistenz."
+  ],
+  [
+    "Limited local harness; the full linked and historical test suites were not executed. No independent auditor or hardware-custody qualification.",
+    "Begrenzter lokaler Testaufbau; vollständige verknüpfte und historische Testsuiten wurden nicht ausgeführt. Keine Qualifikation durch unabhängige Prüfer oder der Hardwareverwahrung."
+  ],
+  [
+    "The retained validation record reports 15 passing tests of property-data ingestion, reconciliation and export, including invalid-path rejection.",
+    "Das gespeicherte Validierungsprotokoll berichtet 15 bestandene Tests zur Übernahme, Abstimmung und Ausfuhr von Immobiliendaten, einschließlich der Zurückweisung ungültiger Pfade."
+  ],
+  [
+    "Reference-data software checks only; no certified property valuation, professional inspection or production security audit.",
+    "Nur Softwareprüfungen mit Referenzdaten; keine zertifizierte Immobilienbewertung, professionelle Inspektion oder Sicherheitsprüfung für den Produktionsbetrieb."
+  ],
+  [
+    "Retained software-in-the-loop command checks passed, including duplicate delivery producing only one recorded effect.",
+    "Gespeicherte Software-in-the-Loop-Befehlsprüfungen bestanden; doppelte Zustellung erzeugte nur eine protokollierte Wirkung."
+  ],
+  [
+    "A software target was used. Physical equipment, operational safety, real-time guarantees and production deployment are unvalidated.",
+    "Ein Softwareziel wurde verwendet. Physische Geräte, Betriebssicherheit, Echtzeitgarantien und Produktionseinsatz sind nicht validiert."
+  ],
+  [
+    "The retained record reports 163 successful checks covering commerce-workflow software.",
+    "Das gespeicherte Protokoll meldet 163 erfolgreiche Prüfungen zu Software für Handelsabläufe."
+  ],
+  [
+    "Historical automated result. Later policy-readiness checks failed; live commerce integration and profitability are not validated.",
+    "Historisches automatisiertes Ergebnis. Spätere Richtlinienbereitschaftsprüfungen scheiterten; Live-Handelsintegration und Rentabilität sind nicht validiert."
   ]
 ]
