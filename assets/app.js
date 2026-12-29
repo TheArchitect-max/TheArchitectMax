@@ -70,6 +70,25 @@
  }
 })();
 
+/* Observatory is a separate site. Set native links on every mount, before dictionaries load. */
+(() => {
+ const home = document.querySelector('header .brand')?.href;
+ if (!home) return;
+ const legacy = new URL('observatory/index.html',home);
+ const requested = new URLSearchParams(location.search).get('lang');
+ const language = ['en','nl','de','fr','es','it'].includes(requested)
+   ? requested : document.documentElement.lang.slice(0,2);
+ const entrance = 'https://thearchitectmax-observatory.vicodinzanax.chatgpt.site/' + language + '/';
+ for (const link of document.querySelectorAll('header a[href*="observatory/index.html"], a[data-observatory]')) {
+   const url = new URL(link.href);
+   if (!link.hasAttribute('data-observatory') &&
+       (url.origin !== legacy.origin || url.pathname !== legacy.pathname)) continue;
+   link.href = entrance + (url.hash === '#research-heading' || url.hash === '#guide' ? '#guide' : '');
+   link.hreflang = language;
+   link.relList.add('external','noreferrer');
+ }
+})();
+
 /* Each branch is an ordinary list of links. Small screens can reveal one branch at a time. */
 (() => {
  const menu=document.querySelector('header .allmenu');
