@@ -238,6 +238,7 @@
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
  if(document.querySelector('main .project-stage') || ['index.html','collection','portfolio','interviews','assurance','search','applications','about'].includes(path[0]))dictionaries.push(read('portfolio'));
  if(document.querySelector('main [data-mg-copy]'))dictionaries.push(read('marginalia'));
+ if(document.querySelector('[data-results-copy]'))dictionaries.push(read('results'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
     const msg=document.createElement('div');msg.className='edition-message wrap';msg.lang=opt;msg.setAttribute('role','status');
     msg.textContent=({
