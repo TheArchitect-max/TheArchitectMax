@@ -95,7 +95,20 @@ async def check_directory(browser,base,lang):
         assert '#recorded-results' in page.url,'result navigation'
         assert await page.locator('#result-heading').inner_text()==LABELS['title'][LANGS.index(lang)]
         if lang not in ['en','nl']: assert 'lang='+lang in page.url,'directory language persistence'
+        # A tall mobile card can exceed the viewport. Expand only capture height
+        # so the browser paints the whole card; preserve the tested layout width.
+        card=page.locator('#recorded-results')
+        bounds=await card.bounding_box()
+        await page.set_viewport_size({'width':width,'height':max(900,int(bounds['height'])+600)})
+        await page.evaluate('''async()=>{
+          const el=document.querySelector('#recorded-results');
+          document.documentElement.style.scrollBehavior='auto';
+          window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:'instant'});
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        }''')
+        assert await card.evaluate('e=>[...e.children].every(c=>c.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+1)'),'result card clipping'
         await page.locator('#recorded-results').screenshot(path=str(OUT/f'result-{lang}-{width}.png'))
+        await page.set_viewport_size({'width':width,'height':900})
         await page.goto(url)
         await page.evaluate('async()=>{await window.readingReady}')
         await page.locator('.result-directory').screenshot(path=str(OUT/f'directory-{lang}-{width}.png'))

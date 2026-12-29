@@ -9,6 +9,12 @@ on:
       - 'tests/publication.py'
       - '.github/workflows/publication-checks.yml'
   workflow_dispatch:
+    inputs:
+      target:
+        description: Check the local candidate or the published website
+        type: choice
+        options: [local, published]
+        default: local
 
 permissions:
   contents: read
@@ -49,8 +55,12 @@ jobs:
           python -m playwright install --with-deps chromium --only-shell
       - name: Check all project surfaces and result navigation
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 > /tmp/publication-http.log 2>&1 &
-          python tests/publication.py --lang '${{ matrix.language }}' --workers 3 --output 'views-${{ matrix.language }}.json'
+          if [ '${{ github.event_name }}' = 'workflow_dispatch' ] && [ '${{ inputs.target }}' = 'published' ]; then
+            python tests/publication.py --base 'https://thearchitect-max.github.io/TheArchitectMax' --smoke --lang '${{ matrix.language }}' --workers 2 --output 'views-${{ matrix.language }}.json'
+          else
+            python -m http.server 8765 --bind 127.0.0.1 > /tmp/publication-http.log 2>&1 &
+            python tests/publication.py --lang '${{ matrix.language }}' --workers 3 --output 'views-${{ matrix.language }}.json'
+          fi
       - name: Retain publication checks
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
