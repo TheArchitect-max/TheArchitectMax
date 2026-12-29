@@ -1974,5 +1974,37 @@
   [
     "Historical automated result. Later policy-readiness checks failed; live commerce integration and profitability are not validated.",
     "Resultado automatizado histórico. Fallaron controles posteriores de preparación de políticas; la integración comercial real y la rentabilidad no están validadas."
+  ],
+  [
+    "1,844 distinct local software tests passed, with zero skips after recovery of interrupted or failed attempts.",
+    "Se superaron 1.844 pruebas locales de software distintas, sin omitir ninguna tras recuperar las ejecuciones interrumpidas o fallidas."
+  ],
+  [
+    "A selected CPU test suite passed 537 tests per round in two local rounds and two hosted CPU rounds. This suite is included in the 1,844 tests; repeated rounds are not additional distinct tests.",
+    "Una suite de pruebas CPU seleccionada superó 537 pruebas por ronda en dos rondas locales y dos rondas en CPU alojada. Esta suite está incluida en las 1.844 pruebas; las rondas repetidas no cuentan como pruebas distintas adicionales."
+  ],
+  [
+    "The retained result panels and reports are byte-for-byte identical across all four CPU rounds.",
+    "Los cuadros de resultados y los informes conservados son idénticos byte a byte en las cuatro rondas CPU."
+  ],
+  [
+    "Repository records and original private archives were checked for this summary. Archive integrity, recorded test results and cross-round equality were verified. The research experiments were not rerun.",
+    "Para este resumen se revisaron los registros del repositorio y los archivos privados originales. Se verificaron la integridad de los archivos, los resultados de las pruebas registrados y su igualdad entre rondas. Los experimentos de investigación no se volvieron a ejecutar."
+  ],
+  [
+    "The results concern controlled synthetic model comparisons. The steady-beat versus skipped-beat example is a separate proposed pilot: no recognition rates by gap width are established here.",
+    "Los resultados corresponden a comparaciones controladas de modelos con datos sintéticos. El ejemplo de un ritmo regular frente a un ritmo con un pulso omitido es un estudio piloto propuesto por separado: aquí no se establecen tasas de reconocimiento según la anchura de las interrupciones."
+  ],
+  [
+    "Test counts are not recognition accuracy or evidence of general intelligence. No performance on real biological recordings or independent scientific validation is established.",
+    "El número de pruebas no representa la exactitud del reconocimiento ni demuestra inteligencia general. No se acredita rendimiento con registros biológicos reales ni validación científica independiente."
+  ],
+  [
+    "Initial interrupted or failed attempts are retained in the private record. The acceptance does not establish a timing guarantee under concurrent load.",
+    "Los intentos iniciales interrumpidos o fallidos se conservan en el registro privado. La aceptación no garantiza el tiempo de ejecución bajo carga simultánea."
+  ],
+  [
+    "This owner-provided summary is not a publicly reproducible notebook or independent certification. Source code, methods, inputs, raw logs and private links remain undisclosed. No source or licence rights are granted.",
+    "Este resumen facilitado por el propietario no es un notebook reproducible públicamente ni una certificación independiente. El código fuente, los métodos, las entradas, los registros sin procesar y los enlaces privados siguen sin divulgarse. No se conceden derechos sobre el código fuente ni derechos de licencia."
   ]
 ]
