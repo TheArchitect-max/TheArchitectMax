@@ -2006,5 +2006,89 @@
   [
     "This owner-provided summary is not a publicly reproducible notebook or independent certification. Source code, methods, inputs, raw logs and private links remain undisclosed. No source or licence rights are granted.",
     "Diese vom Eigentümer bereitgestellte Zusammenfassung ist weder ein öffentlich reproduzierbares Notebook noch eine unabhängige Zertifizierung. Quellcode, Methoden, Eingaben, unbearbeitete Protokolle und private Links bleiben unveröffentlicht. Es werden keine Quellcode- oder Lizenzrechte eingeräumt."
+  ],
+  [
+    "Bounded gap pilot",
+    "Begrenzte Pilotstudie zu Beobachtungslücken"
+  ],
+  [
+    "This component pilot tests whether one designated pulse is present or skipped inside a known observation window. It does not discover an unknown rhythm.",
+    "Diese Komponentenstudie prüft, ob ein bestimmter Zielpuls innerhalb eines bekannten Beobachtungsfensters vorhanden ist oder ausfällt. Sie entdeckt keinen unbekannten Rhythmus."
+  ],
+  [
+    "Gap width is normalized: 100 equals the nominal target-pulse duration. No physical-time or biological tolerance is established.",
+    "Die Lückenbreite ist normiert: 100 entspricht der nominalen Dauer des Zielpulses. Weder eine Toleranz in physikalischen Zeiteinheiten noch eine biologische Toleranz ist nachgewiesen."
+  ],
+  [
+    "Gap width",
+    "Lückenbreite"
+  ],
+  [
+    "Cases (N)",
+    "Fälle (N)"
+  ],
+  [
+    "Correct (%)",
+    "Richtig (%)"
+  ],
+  [
+    "Wrong (%)",
+    "Falsch (%)"
+  ],
+  [
+    "Undetermined (%)",
+    "Unbestimmt (%)"
+  ],
+  [
+    "All percentages in the table use every planned case. An undetermined case is an explicit abstention, not a correct classification. No in-model cases were rejected.",
+    "Alle Prozentangaben in der Tabelle beziehen sich auf sämtliche geplanten Fälle. Ein unbestimmter Fall ist ein ausdrücklicher Verzicht auf eine Entscheidung, keine richtige Klassifikation. Kein Fall innerhalb des Modells wurde zurückgewiesen."
+  ],
+  [
+    "Among cases with a definite decision, all decisions were correct on this grid. When no decision was possible, that conditional accuracy is undefined.",
+    "Bei den Fällen mit einer eindeutigen Entscheidung waren alle Entscheidungen auf diesem Raster richtig. Wenn keine Entscheidung möglich war, ist diese bedingte Genauigkeit nicht definiert."
+  ],
+  [
+    "N counts designed paired scenarios, including repeated absent-pulse fixtures. It is not a count of independent recordings or unique signals.",
+    "N zählt konstruierte, gepaarte Szenarien einschließlich wiederholter Testfälle ohne Puls. Es ist keine Anzahl unabhängiger Aufzeichnungen oder einzigartiger Signale."
+  ],
+  [
+    "Each width uses all permitted gap positions on its predefined grid. Wider gaps have fewer available positions; these rows are not a width-only tolerance curve.",
+    "Jede Breite verwendet alle zulässigen Lückenpositionen auf ihrem vorab festgelegten Raster. Breitere Lücken haben weniger verfügbare Positionen; diese Zeilen bilden keine ausschließlich von der Breite abhängige Toleranzkurve."
+  ],
+  [
+    "The exact template baseline produced the same decisions. This pilot establishes no advantage over that baseline, learned recognition, general intelligence, or real-world neural performance.",
+    "Die exakte schablonenbasierte Referenzmethode lieferte dieselben Entscheidungen. Diese Pilotstudie weist weder einen Vorteil gegenüber dieser Referenzmethode noch erlernte Erkennung, allgemeine Intelligenz oder neuronale Leistung unter realen Bedingungen nach."
+  ],
+  [
+    "Two fresh CPU runs and a clean unpacked notebook replay produced identical decisions and summaries. These checks cover this bounded component pilot.",
+    "Zwei frische CPU-Durchläufe und eine Notebook-Wiederholung aus einem frisch entpackten Paket lieferten identische Entscheidungen und Zusammenfassungen. Diese Prüfungen betreffen diese begrenzte Komponentenstudie."
+  ],
+  [
+    "The implementation, inputs and notebook remain private. This owner-run synthetic pilot is not independent certification or publicly reproducible evidence.",
+    "Implementierung, Eingaben und Notebook bleiben privat. Diese vom Eigentümer ausgeführte synthetische Pilotstudie ist weder eine unabhängige Zertifizierung noch ein öffentlich reproduzierbarer Nachweis."
+  ],
+  [
+    "View the bounded gap pilot",
+    "Begrenzte Pilotstudie zu Beobachtungslücken ansehen"
+  ],
+  [
+    "The 27 December records did not measure gap recognition. A separate, limited target-pulse pilot was run on 29 December and is reported below.",
+    "Die Aufzeichnungen vom 27. Dezember maßen keine Erkennung bei Beobachtungslücken. Am 29. Dezember wurde eine separate, begrenzte Zielpulsstudie durchgeführt; sie wird nachfolgend dargestellt."
+  ],
+  [
+    "Exact synthetic signals, known pulse family and reliable timestamps. Noise, unknown waveforms and real biological recordings were not tested.",
+    "Exakte synthetische Signale, eine bekannte Pulsfamilie und zuverlässige Zeitstempel. Rauschen, unbekannte Wellenformen und echte biologische Aufzeichnungen wurden nicht getestet."
+  ],
+  [
+    "When the gap hides all distinguishing evidence, the result is undetermined. Missing samples are not treated as observed zeros.",
+    "Wenn die Lücke sämtliche unterscheidenden Informationen verdeckt, bleibt das Ergebnis unbestimmt. Fehlende Messwerte werden nicht als beobachtete Nullen behandelt."
+  ],
+  [
+    "Additional bounded pilot",
+    "Zusätzliche begrenzte Pilotstudie"
+  ],
+  [
+    "The results concern controlled synthetic model comparisons. The broader steady-beat versus skipped-beat example remains a proposed pilot; a separate bounded target-pulse test is reported below.",
+    "Die Ergebnisse betreffen kontrollierte synthetische Modellvergleiche. Das umfassendere Beispiel eines gleichmäßigen Rhythmus im Vergleich zu einem Rhythmus mit ausgelassenem Schlag bleibt eine vorgeschlagene Pilotstudie; nachfolgend wird ein separater, begrenzter Zielpulstest dargestellt."
   ]
 ]

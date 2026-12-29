@@ -24,6 +24,20 @@ for slug in WORKS:
             sentences=[TRANSLATIONS[lang][s] for s in sentences]
         EXPECTED_SUMMARIES[(slug,lang)]=sentences
 PUBLISHED_COUNT=sum(bool(EXPECTED_SUMMARIES[(slug,'en')]) for slug in WORKS)
+EXPECTED_GAP_COPY={}
+EXPECTED_GAP_ROWS={}
+for lang in LANGS:
+    root='nl' if lang=='nl' else 'en'
+    source=(ROOT/f'{root}/collection/iona/index.html').read_text()
+    section=re.search(r'<section class="project-results gap-pilot"[^>]*>.*?</section>',source,re.S).group(0)
+    copy=[html.unescape(s) for s in re.findall(r'<(?:h2|p|th)\b[^>]*\bdata-gap-copy[^>]*>(.*?)</(?:h2|p|th)>',section,re.S)]
+    if lang not in ['en','nl']:
+        assert all(s in TRANSLATIONS[lang] for s in copy),('missing gap translation',lang)
+        copy=[TRANSLATIONS[lang][s] for s in copy]
+    EXPECTED_GAP_COPY[lang]=copy
+    body=re.search(r'<tbody>(.*?)</tbody>',section,re.S).group(1)
+    EXPECTED_GAP_ROWS[lang]=[re.findall(r'<td[^>]*>(.*?)</td>',row) for row in re.findall(r'<tr>(.*?)</tr>',body,re.S)]
+    assert len(EXPECTED_GAP_ROWS[lang])==14
 def url_for(base,slug,view,lang):
     root='nl' if lang=='nl' else 'en'
     path=f'{root}/interviews/{slug}/index.html' if view=='interview' else f'{root}/collection/{slug}/'+('' if view=='profile' else view+'/')+'index.html'
@@ -43,6 +57,10 @@ async def check_page(page,base,slug,view,lang,width):
       tabs:[...document.querySelectorAll('.project-tabs a')].map(a=>({text:a.textContent.trim(),href:a.href})),
       result:document.querySelector('#recorded-results')?.textContent,
       summaries:[...document.querySelectorAll('.project-results .result-details > div > p')].map(n=>n.textContent.trim()),
+      gapCopy:[...document.querySelectorAll('#gap-pilot [data-gap-copy]')].map(n=>n.textContent.trim()),
+      gapRows:[...document.querySelectorAll('#gap-pilot tbody tr')].map(n=>[...n.querySelectorAll('td')].map(c=>c.textContent.trim())),
+      gapLinks:[...document.querySelectorAll('a[href*="#gap-pilot"]')].map(a=>a.href),
+      gapClipped:(()=>{const e=document.querySelector('#gap-pilot');return e?[...e.querySelectorAll('th,td')].some(c=>c.getBoundingClientRect().right>e.getBoundingClientRect().right+1):false})(),
       resultClipped:(()=>{const e=document.querySelector('#recorded-results');return e?[...e.children].some(c=>c.getBoundingClientRect().bottom>e.getBoundingClientRect().bottom+1||c.getBoundingClientRect().right>e.getBoundingClientRect().right+1):false})(),
       heading:document.querySelector('#result-heading')?.textContent,
       imgs:[...document.querySelectorAll('.intro img, header .brand img')].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),
@@ -57,6 +75,13 @@ async def check_page(page,base,slug,view,lang,width):
     assert '#recorded-results' in state['tabs'][-1]['href'],'result route'
     if lang not in ['en','nl']: assert 'lang='+lang in state['tabs'][-1]['href'],'language persistence'
     for img in state['imgs']:assert img['ok'],('image',img['src'])
+    if slug=='iona':
+        assert state['gapLinks'],'missing bounded-pilot entry'
+        if lang not in ['en','nl']: assert all('lang='+lang in link for link in state['gapLinks']),'gap link language persistence'
+        if view=='profile':
+            assert state['gapCopy']==EXPECTED_GAP_COPY[lang],('gap text/translation differs',lang)
+            assert state['gapRows']==EXPECTED_GAP_ROWS[lang],('gap table differs',lang)
+            assert not state['gapClipped'],'gap table clipping'
     if view=='profile':
         assert state['heading']==LABELS['title'][LANGS.index(lang)],('result heading',state['heading'])
         assert len(state['result'])>100,'empty record'
@@ -76,7 +101,7 @@ async def check_page(page,base,slug,view,lang,width):
         assert len(state['questions'])>=5 and all(q['q'] and q['a'] for q in state['questions']),'unanswered interview question'
     assert not errors,('javascript',errors)
     page.remove_listener('pageerror',pageerror)
-    return {'slug':slug,'view':view,'lang':lang,'width':width,'status':'PASS','seconds':round(time.monotonic()-started,3)}
+    return {'slug':slug,'view':view,'lang':lang,'width':width,'status':'PASS','seconds':round(time.monotonic()-started,3),**({'gap_pilot':'PASS'} if slug=='iona' else {})}
 
 async def check_directory(browser,base,lang):
     context=await browser.new_context()
@@ -130,6 +155,15 @@ async def check_directory(browser,base,lang):
         }''')
         assert await card.evaluate('e=>[...e.children].every(c=>c.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+1)'),'result card clipping'
         await page.locator('#recorded-results').screenshot(path=str(OUT/f'result-{lang}-{width}.png'))
+        gap=page.locator('#gap-pilot')
+        bounds=await gap.bounding_box()
+        await page.set_viewport_size({'width':width,'height':max(900,int(bounds['height'])+600)})
+        await page.evaluate('''async()=>{
+          const el=document.querySelector('#gap-pilot');
+          window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:'instant'});
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        }''')
+        await gap.screenshot(path=str(OUT/f'gap-{lang}-{width}.png'))
         await page.set_viewport_size({'width':width,'height':900})
         await page.goto(url)
         await page.evaluate('async()=>{await window.readingReady}')

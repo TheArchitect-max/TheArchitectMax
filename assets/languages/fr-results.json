@@ -2006,5 +2006,89 @@
   [
     "This owner-provided summary is not a publicly reproducible notebook or independent certification. Source code, methods, inputs, raw logs and private links remain undisclosed. No source or licence rights are granted.",
     "Cette synthèse fournie par le propriétaire n’est ni un notebook publiquement reproductible ni une certification indépendante. Le code source, les méthodes, les entrées, les journaux bruts et les liens privés restent confidentiels. Aucun droit sur le code source ni aucun droit de licence n’est accordé."
+  ],
+  [
+    "Bounded gap pilot",
+    "Étude pilote limitée sur les interruptions"
+  ],
+  [
+    "This component pilot tests whether one designated pulse is present or skipped inside a known observation window. It does not discover an unknown rhythm.",
+    "Cette étude pilote d’un composant teste si une impulsion cible désignée est présente ou omise dans une fenêtre d’observation connue. Elle ne découvre pas un rythme inconnu."
+  ],
+  [
+    "Gap width is normalized: 100 equals the nominal target-pulse duration. No physical-time or biological tolerance is established.",
+    "La largeur de l’interruption est normalisée : 100 correspond à la durée nominale de l’impulsion cible. Aucune tolérance exprimée en temps physique ni aucune tolérance biologique n’est établie."
+  ],
+  [
+    "Gap width",
+    "Largeur de l’interruption"
+  ],
+  [
+    "Cases (N)",
+    "Cas (N)"
+  ],
+  [
+    "Correct (%)",
+    "Corrects (%)"
+  ],
+  [
+    "Wrong (%)",
+    "Erronés (%)"
+  ],
+  [
+    "Undetermined (%)",
+    "Indéterminés (%)"
+  ],
+  [
+    "All percentages in the table use every planned case. An undetermined case is an explicit abstention, not a correct classification. No in-model cases were rejected.",
+    "Tous les pourcentages du tableau utilisent l’ensemble des cas prévus comme dénominateur. Un cas indéterminé est une abstention explicite, et non une classification correcte. Aucun cas conforme au modèle n’a été rejeté."
+  ],
+  [
+    "Among cases with a definite decision, all decisions were correct on this grid. When no decision was possible, that conditional accuracy is undefined.",
+    "Parmi les cas ayant donné lieu à une décision définitive, toutes les décisions étaient correctes sur cette grille. Lorsqu’aucune décision n’était possible, cette exactitude conditionnelle n’est pas définie."
+  ],
+  [
+    "N counts designed paired scenarios, including repeated absent-pulse fixtures. It is not a count of independent recordings or unique signals.",
+    "N compte des scénarios appariés conçus pour l’étude, y compris des cas de test répétés sans impulsion. Il ne s’agit pas d’un nombre d’enregistrements indépendants ou de signaux uniques."
+  ],
+  [
+    "Each width uses all permitted gap positions on its predefined grid. Wider gaps have fewer available positions; these rows are not a width-only tolerance curve.",
+    "Chaque largeur utilise toutes les positions d’interruption autorisées sur sa grille prédéfinie. Les interruptions plus larges ont moins de positions disponibles ; ces lignes ne constituent pas une courbe de tolérance dépendant uniquement de la largeur."
+  ],
+  [
+    "The exact template baseline produced the same decisions. This pilot establishes no advantage over that baseline, learned recognition, general intelligence, or real-world neural performance.",
+    "La méthode de référence fondée sur des gabarits exacts a produit les mêmes décisions. Cette étude pilote n’établit aucun avantage sur cette référence, aucune reconnaissance apprise, aucune intelligence générale ni aucune performance neuronale en conditions réelles."
+  ],
+  [
+    "Two fresh CPU runs and a clean unpacked notebook replay produced identical decisions and summaries. These checks cover this bounded component pilot.",
+    "Deux nouvelles exécutions CPU et une réexécution du notebook à partir d’un paquet fraîchement décompressé ont produit des décisions et des synthèses identiques. Ces vérifications couvrent cette étude limitée du composant."
+  ],
+  [
+    "The implementation, inputs and notebook remain private. This owner-run synthetic pilot is not independent certification or publicly reproducible evidence.",
+    "L’implémentation, les entrées et le notebook restent privés. Cette étude pilote synthétique exécutée par le propriétaire ne constitue ni une certification indépendante ni une preuve publiquement reproductible."
+  ],
+  [
+    "View the bounded gap pilot",
+    "Consulter l’étude pilote limitée sur les interruptions"
+  ],
+  [
+    "The 27 December records did not measure gap recognition. A separate, limited target-pulse pilot was run on 29 December and is reported below.",
+    "Les enregistrements du 27 décembre ne mesuraient pas la reconnaissance en présence d’interruptions. Une étude limitée et distincte sur une impulsion cible a été exécutée le 29 décembre ; elle est présentée ci-dessous."
+  ],
+  [
+    "Exact synthetic signals, known pulse family and reliable timestamps. Noise, unknown waveforms and real biological recordings were not tested.",
+    "Signaux synthétiques exacts, famille d’impulsions connue et horodatages fiables. Le bruit, les formes d’onde inconnues et les véritables enregistrements biologiques n’ont pas été testés."
+  ],
+  [
+    "When the gap hides all distinguishing evidence, the result is undetermined. Missing samples are not treated as observed zeros.",
+    "Lorsque l’interruption masque toutes les informations permettant de distinguer les cas, le résultat est indéterminé. Les échantillons manquants ne sont pas traités comme des zéros observés."
+  ],
+  [
+    "Additional bounded pilot",
+    "Étude pilote limitée supplémentaire"
+  ],
+  [
+    "The results concern controlled synthetic model comparisons. The broader steady-beat versus skipped-beat example remains a proposed pilot; a separate bounded target-pulse test is reported below.",
+    "Les résultats portent sur des comparaisons contrôlées de modèles sur des données synthétiques. L’exemple plus large d’un rythme régulier comparé à un rythme comportant un battement omis reste une étude pilote proposée ; un test distinct et limité sur une impulsion cible est présenté ci-dessous."
   ]
 ]
