@@ -1,7 +1,7 @@
 """Publication regression: real Chromium with desktop/mobile viewport emulation.
 Does not execute research software or claim physical-device validation.
 """
-import asyncio,json,time,argparse,base64,gzip
+import asyncio,json,time,argparse,base64,gzip,re,html
 from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,6 +10,19 @@ OUT.mkdir(exist_ok=True)
 WORKS=json.loads((ROOT/'assets/editions/en.json').read_text())['works']
 LABELS={'tab':['Results','Resultaten','Ergebnisse','Résultats','Resultados','Risultati'], 'title':['Results and evidence','Resultaten en bewijs','Ergebnisse und Nachweise','Résultats et preuves','Resultados y pruebas','Risultati e prove']}
 LANGS=['en','nl','de','fr','es','it']
+TRANSLATIONS={lang:dict(json.loads((ROOT/f'assets/languages/{lang}-results.json').read_text())) for lang in LANGS[2:]}
+EXPECTED_SUMMARIES={}
+for slug in WORKS:
+    for lang in LANGS:
+        root='nl' if lang=='nl' else 'en'
+        source=(ROOT/f'{root}/collection/{slug}/index.html').read_text()
+        section=re.search(r'<section class="project-results"[^>]*>.*?</section>',source,re.S).group(0)
+        sentences=[html.unescape(s) for s in re.findall(r'<div><h3>.*?</h3><p>(.*?)</p></div>',section,re.S)]
+        if lang not in ['en','nl']:
+            assert all(s in TRANSLATIONS[lang] for s in sentences),('missing approved translation',slug,lang)
+            sentences=[TRANSLATIONS[lang][s] for s in sentences]
+        EXPECTED_SUMMARIES[(slug,lang)]=sentences
+PUBLISHED_COUNT=sum(bool(EXPECTED_SUMMARIES[(slug,'en')]) for slug in WORKS)
 def url_for(base,slug,view,lang):
     root='nl' if lang=='nl' else 'en'
     path=f'{root}/interviews/{slug}/index.html' if view=='interview' else f'{root}/collection/{slug}/'+('' if view=='profile' else view+'/')+'index.html'
@@ -28,6 +41,8 @@ async def check_page(page,base,slug,view,lang,width):
       overflow:document.documentElement.scrollWidth>innerWidth+2,
       tabs:[...document.querySelectorAll('.project-tabs a')].map(a=>({text:a.textContent.trim(),href:a.href})),
       result:document.querySelector('#recorded-results')?.textContent,
+      summaries:[...document.querySelectorAll('.project-results .result-details > div > p')].map(n=>n.textContent.trim()),
+      resultClipped:(()=>{const e=document.querySelector('#recorded-results');return e?[...e.children].some(c=>c.getBoundingClientRect().bottom>e.getBoundingClientRect().bottom+1||c.getBoundingClientRect().right>e.getBoundingClientRect().right+1):false})(),
       heading:document.querySelector('#result-heading')?.textContent,
       imgs:[...document.querySelectorAll('.intro img, header .brand img')].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),
       facts:[...document.querySelectorAll('dl.facts dd')].map(n=>n.textContent.trim()),
@@ -44,6 +59,8 @@ async def check_page(page,base,slug,view,lang,width):
     if view=='profile':
         assert state['heading']==LABELS['title'][LANGS.index(lang)],('result heading',state['heading'])
         assert len(state['result'])>100,'empty record'
+        assert state['summaries']==EXPECTED_SUMMARIES[(slug,lang)],('result text/translation differs from approved source',slug,lang)
+        assert not state['resultClipped'],'result content exceeds its card'
     elif view=='display':
         choices=page.locator('.ex-control');assert await choices.count()==2,'scene choices'
         for i in [0,1]:
@@ -76,6 +93,10 @@ async def check_directory(browser,base,lang):
         await page.locator('[data-next]').click()
         assert 'page=2' in page.url,'page state'
         await page.locator('[data-prev]').click()
+        await page.locator('.result-controls select').select_option('published')
+        assert await page.locator('[data-result-row][data-status="recorded"], [data-result-row][data-status="historical"]').count()==PUBLISHED_COUNT,'published directory coverage'
+        assert str(PUBLISHED_COUNT) in await page.locator('[data-result-count]').inner_text(),'published filter count'
+        await page.locator('.result-controls select').select_option('')
         await page.locator('.result-controls input').fill('BIND AI')
         assert await page.locator('[data-result-row]:visible').count()==1,'alias search'
         assert await page.locator('[data-result-row="iona"]').is_visible(),'alias maps to Iona'
@@ -147,7 +168,7 @@ async def main():
             try: directories.append(await check_directory(browser,args.base,lang))
             except Exception as e: directories.append({'lang':lang,'directory':'FAIL','error':str(e)[:800]})
         await browser.close()
-    report={'base':args.base,'test_kind':'Chromium desktop/mobile viewport emulation; research suites not rerun','views':len(results),'failures':sum(x['status']=='FAIL' for x in results)+sum(x['directory']=='FAIL' for x in directories),'seconds':round(time.monotonic()-start,1),'directories':directories,'results':results}
+    report={'base':args.base,'test_kind':'Chromium desktop/mobile viewport emulation; research suites not rerun','published_project_records':PUBLISHED_COUNT,'views':len(results),'failures':sum(x['status']=='FAIL' for x in results)+sum(x['directory']=='FAIL' for x in directories),'seconds':round(time.monotonic()-start,1),'directories':directories,'results':results}
     (OUT/args.output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='results'}),flush=True)
     # These receipts contain only this public website and its presentation checks.
