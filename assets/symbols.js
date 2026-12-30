@@ -191,7 +191,7 @@
   backup=null;
   const f=$('draft');
   on($('search'),'input',()=>{clearTimeout(timer);$('clear').hidden=!$('search').value;timer=setTimeout(()=>refresh(),90)});
-  on($('search'),'keydown',e=>{if(e.key==='Escape'){e.preventDefault();choose('featured')}if(e.key==='Enter'){clearTimeout(timer);refresh();$('grid').querySelector('button')?.focus()}});
+  on($('search'),'keydown',e=>{if(e.key==='Escape'){e.preventDefault();choose('featured')}if(e.key==='Enter'){e.preventDefault();clearTimeout(timer);refresh();$('grid').querySelector('button')?.focus()}});
   on($('clear'),'click',()=>{choose(cat);$('search').focus()});
   on($('cats'),'change',e=>choose(e.target.value));
   for(const b of host.querySelectorAll('[data-group]'))on(b,'click',()=>choose(b.dataset.group));

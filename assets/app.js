@@ -1090,7 +1090,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    const tasks=[ready];
    if (extras.some(src=>src.includes('/assets/catalogue.js'))) tasks.push(supplement('catalogue.js?v=b9e2cde760'));
    if (extras.some(src=>src.includes('/assets/observatory.js'))) tasks.push(supplement('observatory.js?v=d3c1bb9d5d'));
-   if(document.querySelector('[data-palette]'))tasks.push(supplement('symbols.js?v=8f3f41d5ba'));
+   if(document.querySelector('[data-palette]'))tasks.push(supplement('symbols.js?v=99bd944577'));
    ready=Promise.all(tasks).then(()=>{
      if(signal.aborted)return;
      // This initializer normally runs on DOMContentLoaded in the contact page.
