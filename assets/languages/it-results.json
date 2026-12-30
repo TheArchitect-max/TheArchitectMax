@@ -2090,5 +2090,8 @@
   [
     "The results concern controlled synthetic model comparisons. The broader steady-beat versus skipped-beat example remains a proposed pilot; a separate bounded target-pulse test is reported below.",
     "I risultati riguardano confronti controllati tra modelli su dati sintetici. L’esempio più ampio di un ritmo regolare confrontato con un ritmo con un battito saltato resta uno studio pilota proposto; qui sotto viene riportato un test separato e circoscritto su un impulso bersaglio."
-  ]
+  ],
+  ["On 21 December, the initial search test scored 61 of 100 and a later set scored 55 of 60. On 30 December, a separate test of the offline edition found a requested symbol in the first five results for 68 of 100 queries. The target was 80.","Il 21 dicembre, la prima prova di ricerca ha ottenuto 61 risposte corrette su 100 e una successiva 55 su 60. Il 30 dicembre, in una prova distinta della versione offline, 68 ricerche su 100 hanno restituito un simbolo richiesto tra i primi cinque risultati. L’obiettivo era 80."],
+  ["I reviewed the saved test results. After removing 22 repeated queries, 46 of the remaining 78 gave an accepted result in the first five.","Ho verificato i risultati conservati. Escluse 22 ricerche ripetute, 46 delle 78 rimanenti hanno dato una risposta accettata tra i primi cinque risultati."],
+  ["These synthetic tests concern the offline edition. The public library uses a separate search tool. User testing and full browser checks remain open.","Queste prove sintetiche riguardano la versione offline. La biblioteca pubblica ha una propria funzione di ricerca. Restano da svolgere i test con gli utenti e le verifiche complete nei browser."]
 ]

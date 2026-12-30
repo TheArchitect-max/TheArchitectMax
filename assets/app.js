@@ -70,6 +70,47 @@
  }
 })();
 
+/* Paloma is a standalone public tool. Keep its catalogue off other pages. */
+(() => {
+ const home=document.querySelector('header .brand')?.href;
+ if(!home)return;
+ const lang=new URLSearchParams(location.search).get('lang');
+ const strings={"en":{"title":"Symbol library","nav":"Symbols","tag":"Find a symbol and copy it in one click.","open":"Open symbol library","info":"Choose a symbol to copy it. Open its code for details and favourites."},"nl":{"title":"Symboolbibliotheek","nav":"Symbolen","tag":"Vind een teken en kopieer het met één klik.","open":"Open symboolbibliotheek","info":"Kies een teken om het te kopiëren. Open de code voor details en favorieten."},"de":{"title":"Symbolbibliothek","nav":"Symbole","tag":"Ein Symbol finden und mit einem Klick kopieren.","open":"Symbolbibliothek öffnen","info":"Zum Kopieren ein Symbol wählen. Der Code öffnet Details und Favoriten."},"fr":{"title":"Bibliothèque de symboles","nav":"Symboles","tag":"Trouvez un symbole et copiez-le en un clic.","open":"Ouvrir la bibliothèque","info":"Cliquez sur un symbole pour le copier ou sur son code pour les détails et les favoris."},"es":{"title":"Biblioteca de símbolos","nav":"Símbolos","tag":"Busca un símbolo y cópialo con un clic.","open":"Abrir la biblioteca","info":"Elige un símbolo para copiarlo. Abre su código para ver los detalles y añadirlo a favoritos."},"it":{"title":"Biblioteca di simboli","nav":"Simboli","tag":"Trova un simbolo e copialo con un clic.","open":"Apri la biblioteca","info":"Scegli un simbolo per copiarlo. Apri il codice per i dettagli e i preferiti."}};
+ const current=Object.hasOwn(strings,lang)?lang:document.documentElement.lang.slice(0,2);
+ const words=strings[current]||strings.en;
+ const target=new URL('symbols/index.html',home);
+ if(['fr','es','de','it'].includes(current))target.searchParams.set('lang',current);
+ const link=()=>{
+  const a=document.createElement('a');
+  a.href=target.href;a.translate=false;a.textContent=words.nav;
+  if(document.querySelector('[data-palette]'))a.setAttribute('aria-current','page');
+  return a;
+ };
+ const bar=document.querySelector('header .major.map-short'),row=document.querySelector('header .mg-route');
+ if(bar&&!bar.querySelector('[href*="symbols/index.html"]')){
+  const entry=link(),anchor=bar.querySelector('[href*="marginalia/index.html"]');
+  if(anchor)anchor.after(entry);else bar.append(entry)
+ }
+ if(row&&!document.querySelector('header .symbols-route')){
+  const block=document.createElement('div');block.className='route-top symbols-route';
+  block.append(link());row.after(block)
+ }
+ for(const x of document.querySelectorAll('[data-paloma-label]'))x.textContent=words[x.dataset.palomaLabel];
+ if(bar){
+  bar.style.flexWrap='wrap';bar.style.rowGap='0';
+ }
+ const original=document.querySelector('.browse a[data-entry][href*="collection/paloma/index.html"]');
+ if(original&&!document.querySelector('.browse a[href*="symbols/index.html"]')){
+  const extra=original.cloneNode(true);
+  extra.href=target.href;
+  extra.querySelector('strong').firstChild.data='Paloma · '+words.title+' ';
+  const desc=extra.querySelector('small');
+  desc.textContent=words.tag+' · Unicode';desc.translate=false;
+  original.before(extra)
+ }
+})();
+
+
 /* Observatory is a separate site. Set native links on every mount, before dictionaries load. */
 (() => {
  const home = document.querySelector('header .brand')?.href;
@@ -232,7 +273,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'2912gap1':file==='marginalia'?'2812mg1':file==='portfolio'?'2812quote1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'3012paloma':file==='marginalia'?'2812mg1':file==='portfolio'?'2812quote1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
@@ -825,7 +866,7 @@
    const select=(e,sel)=>Array.from(e.querySelectorAll(sel));
    function entry(node,parent=''){
      const key=parent+' '+norm(node.querySelector(':scope>summary span').textContent);
-     const items=node.classList.contains('sector')?select(node,'.subfield').map(n=>entry(n,key)):select(node,'.leaf').map(a=>({node:a,key:key+' '+norm(a.firstElementChild.textContent+' '+a.lastElementChild.textContent)}));
+     const items=node.classList.contains('sector')?select(node,'.subfield').map(n=>entry(n,key)):select(node,'.leaf').map(a=>({node:a,key:key+' '+norm(a.firstElementChild.textContent+' '+a.lastElementChild.textContent+(a.pathname.includes('/collection/paloma/')?' Unicode symbols symbolen symbool symboles Symbole símbolos simboli':''))}));
      return {node,items,b:node.querySelector(':scope>summary b')};
    }
    const tree=select(document,'.sector').map(n=>entry(n));
@@ -1001,7 +1042,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    // Shared styles and icons stay loaded. Pin them before the page depth changes.
    for(const node of document.head.querySelectorAll('link[href]')){
      if (node.rel==='canonical'||node.rel==='alternate'||node.hasAttribute('data-page-css')||
-         /\/(?:catalogue|research|marginalia|results)\.css(?:\?|$)/.test(node.href)) node.remove();
+         /\/(?:catalogue|research|marginalia|results|symbols)\.css(?:\?|$)/.test(node.href)) node.remove();
      else if (!node.getAttribute('href').startsWith('http')) node.href=node.href;
    }
    document.head.querySelectorAll('meta[name=description],style,script[data-page-script]').forEach(n=>n.remove());
@@ -1009,7 +1050,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    for (const n of next.head.querySelectorAll('link[rel=canonical],link[rel=alternate],meta[name=description],style,link[rel=stylesheet]')){
      if(n.rel==='stylesheet'){
        const href=new URL(n.getAttribute('href'),url);
-       if(!['research.css','catalogue.css','marginalia.css','results.css'].some(file=>href.pathname===new URL(file,appURL).pathname) ||
+       if(!['research.css','catalogue.css','marginalia.css','results.css','symbols.css'].some(file=>href.pathname===new URL(file,appURL).pathname) ||
           href.origin!==location.origin)continue;
        n.href=href.href;n.dataset.pageCss='';
      } else if(n.hasAttribute('href')) n.href=new URL(n.getAttribute('href'),url).href;
@@ -1049,6 +1090,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    const tasks=[ready];
    if (extras.some(src=>src.includes('/assets/catalogue.js'))) tasks.push(supplement('catalogue.js?v=b9e2cde760'));
    if (extras.some(src=>src.includes('/assets/observatory.js'))) tasks.push(supplement('observatory.js?v=d3c1bb9d5d'));
+   if(document.querySelector('[data-palette]'))tasks.push(supplement('symbols.js?v=8f3f41d5ba'));
    ready=Promise.all(tasks).then(()=>{
      if(signal.aborted)return;
      // This initializer normally runs on DOMContentLoaded in the contact page.
