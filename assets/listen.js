@@ -45,7 +45,7 @@ const listenNow=()=>{
       if (!panel.hidden) return;
       collapse();
       const menu=mast.querySelector('.allmenu');
-      if (menu) menu.open=false;
+      if (menu && !mast.closest('.portal-home')) menu.open=false;
       expanded={trigger,panel,group};
       panel.hidden=false;
       trigger.setAttribute('aria-expanded','true');

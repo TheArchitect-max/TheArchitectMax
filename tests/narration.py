@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from portal import check_portal
+
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / 'assets' / 'neural'
 LOCALES = dict(en='en-GB', nl='nl-NL', de='de-DE', fr='fr-FR', es='es-ES', it='it-IT')
@@ -82,7 +84,7 @@ async def check_narration(browser, base, lang, smoke=False):
     prefix = base.rstrip('/') + '/' + root + '/'
     voice = 'builtin:' + LOCALES[lang]
     entries = pronunciations(lang)
-    routes = ['index.html', 'collection/wheel/index.html', 'agi/index.html',
+    routes = ['index.html', 'project-index/index.html', 'miniatures/index.html', 'kiddie-corner/index.html', 'collection/wheel/index.html', 'agi/index.html',
               'assurance/results/index.html', 'interviews/iona/index.html']
     if not smoke:
         routes = sorted(p.relative_to(ROOT / root).as_posix()
@@ -100,6 +102,8 @@ async def check_narration(browser, base, lang, smoke=False):
             for path in part:
                 result = await page.goto(prefix + path + suffix, wait_until='domcontentloaded')
                 assert result and result.ok, path
+                if path == 'kiddie-corner/index.html':
+                    await page.wait_for_url(prefix + 'miniatures/index.html' + suffix)
                 data = await page.evaluate(READ)
                 assert data['lang'] == lang and not data['fallback'], ('translation', path)
                 assert data.get('voice') == voice, ('built-in voice', path)
@@ -109,9 +113,14 @@ async def check_narration(browser, base, lang, smoke=False):
             await page.close()
 
     try:
+        for width in (390, 1440):
+            page = await ctx.new_page()
+            await check_portal(page, prefix, suffix, lang, width)
+            await page.close()
         # Exercise the actual transport, not just the presence of a menu item.
         page = await ctx.new_page()
         await page.goto(prefix + 'collection/wheel/index.html' + suffix)
+        assert await page.locator('#homeLink').evaluate('a=>a.href') == prefix + 'project-index/index.html' + suffix
         await page.locator('[data-inline-reader] .lp-toggle').click()
         for _ in range(600):
             frames = await page.evaluate('() => window.testBuffers[0]')

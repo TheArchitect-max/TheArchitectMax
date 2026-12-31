@@ -1,0 +1,94 @@
+/* Entrance. Keep the approved mark at its native aspect ratio. */
+body.portal-home {
+  background:#070604;
+  color:#eee5d6;
+}
+.portal-home .skip,.portal-home footer,
+.portal-home:has(.portal-button:not([hidden])) header#top:not(:has(.allmenu[open])) {display:none}
+.portal-home header#top:has(.allmenu[open]) {position:fixed;inset:0 0 auto;z-index:90}
+.portal-home:has(.allmenu[open]) .portal-stage {visibility:hidden}
+.portal-home .portal-stage {
+  isolation:isolate;position:relative;
+  min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  text-align:center;padding:clamp(2rem,7svh,5rem) 1.5rem;
+  background:radial-gradient(ellipse at 50% 40%,#21180d80,transparent 58%),#070604;
+  --margin:clamp(12px,2.4vmin,32px);
+}
+.portal-stage::before,.portal-stage::after {
+  content:"";position:absolute;inset:var(--margin);pointer-events:none;z-index:-1;
+}
+.portal-stage::before {border:1px solid #c9a46844}
+.portal-stage::after {
+  --gold-line:linear-gradient(#c9a468,#c9a468);
+  --leg:clamp(18px,4.4vmin,55px);
+  background:
+    var(--gold-line) left top,var(--gold-line) right top,var(--gold-line) right bottom,var(--gold-line) left bottom,
+    var(--gold-line) left top,var(--gold-line) right top,var(--gold-line) right bottom,var(--gold-line) left bottom;
+  background-size:var(--leg) 1px,var(--leg) 1px,var(--leg) 1px,var(--leg) 1px,
+    1px var(--leg),1px var(--leg),1px var(--leg),1px var(--leg);
+  background-repeat:no-repeat;
+}
+.portal-stage .entrance-mark {margin:0;padding:0;width:auto;border:0;display:grid;justify-items:center;gap:clamp(1.4rem,5.2svh,4rem)}
+.portal-stage .entrance-mark h1 {margin:0;padding:0;line-height:0;max-width:none}
+.portal-stage h1 img {display:block;width:min(78vw,62svh,620px);height:auto}
+.portal-stage .portal-button:not([hidden]) {
+  display:flex;align-items:center;justify-content:center;gap:.9rem;
+  font:600 1.05rem/1.3 system-ui,sans-serif;letter-spacing:.07em;
+  min-width:clamp(11.25rem,16vw,14rem);min-height:3.55rem;padding:.8rem 1.9rem;
+  border-radius:3px;border:1px solid #e6ca8e;
+  color:#1e150a;background:linear-gradient(#f6e5bb,#ddc18b);
+  box-shadow:inset 0 0 0 3px #f4e3bf,0 5px 24px #0005;
+  cursor:pointer;
+}
+.portal-stage .portal-button svg {width:1.28rem;height:1.28rem}
+.portal-stage .portal-button:hover {background:#fff0cd}
+.portal-stage .portal-button:focus-visible {outline:2px solid #f6e5bb;outline-offset:6px}
+.portal-stage .portal-spoken {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.portal-stage .listen:empty {display:none}
+/* A short, consistent directory. Only the chosen list expands. */
+header#top .bar nav.directory.section-map {
+  background:#0d0a07;overflow-y:auto;overscroll-behavior:contain;
+  max-height:calc(100dvh - 100%);padding:clamp(1.75rem,5vmin,4rem) 0;
+  scroll-padding:1rem;
+}
+.portal-home header#top .bar nav.directory.section-map {height:calc(100dvh - 100%);background:linear-gradient(#0d0a07,#070604)}
+header#top .directory .section-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;
+  column-gap:clamp(1.2rem,3.8vw,4.6rem);row-gap:2rem;
+}
+header#top .section-grid section {min-width:0;margin:0;padding:0;border:none}
+header#top .section-grid h2 {
+  display:block;margin:0 0 .45rem;padding:0 0 1.05rem;
+  color:#d5b579;font:600 .79rem/1.5 system-ui,sans-serif;
+  letter-spacing:.15em;text-transform:uppercase;
+  border-bottom:1px solid #c9a468a6;overflow-wrap:anywhere
+}
+header#top .section-grid .section-row {display:flex;align-items:center;min-height:4rem;border-bottom:1px solid #c9a46833}
+header#top .bar .section-grid a {border:0;
+  display:flex;align-items:center;min-height:44px;
+  color:#eee5d6;text-decoration:none;overflow-wrap:anywhere;
+  padding:.55rem 0;flex:1;min-width:0;
+  font:400 clamp(1.14rem,1.56vw,1.6rem)/1.22 Georgia,serif;
+}
+header#top .section-grid button {
+  position:relative;height:44px;flex:0 0 44px;background:transparent;
+  margin-right:-.5rem;border:0;color:#d6b87f;cursor:pointer;
+}
+.section-row button::before,.section-row button::after {
+  content:"";display:block;width:14px;height:1.5px;position:absolute;
+  top:50%;left:50%;background:currentColor;transform:translate(-50%,-50%)
+}
+.section-row button[aria-expanded=false]::after {transform:translate(-50%,-50%) rotate(90deg)}
+header#top .section-grid button:hover {background:#c9a4681c}
+header#top .section-grid .section-links:not([hidden]) {display:grid;padding:.45rem 0 .6rem;border-bottom:1px solid #c9a46866}
+header#top .bar .section-grid .section-links a {color:#ebd5af;font:400 .95rem/1.45 system-ui,sans-serif}
+header#top .section-grid a:is(:hover,[aria-current=page],:focus-visible) {color:#e5c181;text-decoration:underline;text-underline-offset:.25em}
+@media (max-width:68rem) {
+  header#top .directory .section-grid {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+  header#top .section-grid .section-row {min-height:3.35rem}
+}
+@media (max-width:39rem) {
+  header#top .directory .section-grid {grid-template-columns:1fr}
+  header#top .bar nav.directory.section-map {padding:1.5rem 0 3rem}
+  header#top .section-grid h2 {padding-bottom:.8rem}
+}
