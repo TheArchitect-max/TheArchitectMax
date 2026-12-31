@@ -1,13 +1,28 @@
 """Exercise the published reader without device voices, using only site assets."""
 import asyncio
 import base64
+import hashlib
 import gzip
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / 'assets' / 'neural'
 LOCALES = dict(en='en-GB', nl='nl-NL', de='de-DE', fr='fr-FR', es='es-ES', it='it-IT')
+
+
+# Listen to these short titles again before accepting new pronunciation data.
+# The signatures prevent accidental reversions. They do not measure intelligibility.
+TITLES = ('Iona.', 'Billie.', 'Psyche.', 'Mnemosyne.', 'Athena.', 'Phoebe.')
+TITLE_SIGNATURES = {
+    'en': '691ab257a48bd7fe',
+    'nl': '1d4bfd41726e6ee0',
+    'de': 'b843dc484893fa7b',
+    'fr': 'bf1303fbc72600f2',
+    'es': '219b3e20b0c72241',
+    'it': '61e90f6fe0ad3ee5',
+}
 
 # Use the production sentence boundaries. Preserve the browser's real layout,
 # translation, audio context, WebAssembly engine, worker and audio playback.
@@ -51,6 +66,13 @@ def pronunciations(lang):
         entries.update(json.loads(extra.read_text(encoding='utf-8')))
     for sequences in entries.values():
         assert sequences and all(len(base64.b64decode(s, validate=True)) >= 3 for s in sequences)
+    # Cover every project even if the corresponding index sector is collapsed.
+    edition = ROOT / 'assets' / 'editions' / (lang + '.json')
+    profiles = json.loads(edition.read_text(encoding='utf-8'))['works']
+    for profile in profiles.values():
+        assert profile['name'] + '.' in entries, (lang, profile['name'])
+    sample = b''.join(base64.b64decode(v) for title in TITLES for v in entries[title])
+    assert hashlib.sha256(sample).hexdigest()[:16] == TITLE_SIGNATURES[lang], lang
     return entries.keys()
 
 
@@ -106,7 +128,7 @@ async def check_narration(browser, base, lang, smoke=False):
             if clip:
                 break
             await page.wait_for_timeout(100)
-        assert clip and clip.endswith('/intro-' + lang + '.mp3'), ('sampler narration', lang)
+        assert clip and urlsplit(clip).path.endswith('/intro-' + lang + '.mp3'), ('sampler narration', lang)
         await page.close()
         workers = 1 if smoke else 3
         await asyncio.gather(*(verify(routes[i::workers]) for i in range(workers)))

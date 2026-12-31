@@ -581,7 +581,7 @@ const listenNow=()=>{
   const sourceURL = readerURL;
   const localModule = sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=a42fb1c88ac4',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=d5443127b49c',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';
@@ -591,8 +591,8 @@ const listenNow=()=>{
   }[lang];
   const alternative = builtin && !narrator ? builtin + (nl ? ':deep' : ':warm') : '';
   const internal = key => !!builtin && (key === builtin || (!!alternative && key === alternative));
-  const builtinLabel = narrator || t('British · Deep', 'Nederlands · Warm');
-  const alternativeLabel = t('British · Warm','Nederlands · Laag');
+  const builtinLabel = narrator || t('British · Deep', 'Nederlands · Pim');
+  const alternativeLabel = t('British · Warm','Nederlands · Alex');
   const browser = t('Local voice', 'Lokale stem');
   const original = player.hasAttribute('data-synthetic') ? t('Synthetic recording','Synthetische opname') : t('Recording','Opname');
   const listen = t('Listen', 'Luister');
@@ -688,10 +688,10 @@ const listenNow=()=>{
     const samples = document.createElement('p');
     samples.className = 'lp-note';
     samples.append(t('Compare the narrators · ', 'Vergelijk de vertellers · '));
-    for (const [file,label] of [['deep', t('Deep','Laag')],['warm',t('Warm','Warm')]]) {
+    for (const [file,label] of [['deep', t('Deep','Alex')],['warm',t('Warm','Pim')]]) {
       const link = document.createElement('a');
       link.textContent = label;
-      link.href = new URL(lang.slice(0,2)+'-'+file+'.mp3',localModule).href;
+      link.href = new URL(lang.slice(0,2)+'-'+file+'.mp3?v=8020e68b92',localModule).href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.onclick = () => { if (active) toggle.click(); };
@@ -821,7 +821,7 @@ const listenNow=()=>{
     const find = id => voices.find(v => matched(v) === id);
     const prefer = role => {
       const old = recall('voice.'+role);
-      // A choice of the retired voice should never hide a newly available George.
+      // An explicit choice takes precedence over the edition default.
       return overrides[role] ?? recall('narrator.'+role) ?? (old === builtin ? null : old);
     };
     const saved = role => internal(prefer(role)) ? prefer(role) : find(prefer(role));
@@ -830,13 +830,11 @@ const listenNow=()=>{
     const previous = find(requested);
     missingAnswer = !previous && sameLanguage(requested);
     // Only the confirmed, same-language, local inventory is eligible here.
-    if (narrator && builtin && !a) a = builtin;
+    // Editorial pronunciations belong to the built-in voices.
+    // Preserve a listener's explicit local-voice preference.
+    a ||= previous || builtin;
     const options = voices.filter(v => v !== q && george(v));
     a ||= options.find(v => /\bmicrosoft\b/i.test(v.name)) || options[0];
-    if (!a && previous && previous !== q) a = previous;
-    if (!a && !nl && builtin) {
-      a = voices.find(v => v !== q && enhanced.test(v.name) && likely(v,'a')) || builtin;
-    }
     a ||= voices.find(v => v !== q && likely(v,'a')) || voices.find(v => v !== q) || q || builtin;
     if (!dialogue) return {a};
     if (!q && internal(a)) q = builtin;
@@ -952,7 +950,8 @@ const listenNow=()=>{
     const line = lines[index];
     if (!line || !internal(selected[line.role])) return;
     const parts = line.parts ??= chunks(line.text);
-    const variant = selected[line.role] === alternative ? (nl ? 'deep' : 'warm') : 'base';
+    // The Dutch narrator also reads the questions at a different pace.
+    const variant = selected[nl ? 'a' : line.role] === alternative ? (nl ? 'deep' : 'warm') : 'base';
     return {text:parts[offset], lang, role:line.role, rate:Number(speed.value), variant};
   }
   function prepare(job) {
