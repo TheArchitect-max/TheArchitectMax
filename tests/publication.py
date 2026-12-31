@@ -186,7 +186,9 @@ async def main():
     for job in tasks:queue.put_nowait(job)
     results=[];directories=[];sampler=[];narration=[];start=time.monotonic()
     async with async_playwright() as pw:
-        browser=await pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--mute-audio'])
+        # Use actual space-consuming scrollbars. Chromium normally hides them in headless mode.
+        browser=await pw.chromium.launch(headless=True,ignore_default_args=['--hide-scrollbars'],
+            args=['--disable-overlay-scrollbar','--disable-features=OverlayScrollbar','--no-sandbox','--disable-dev-shm-usage','--mute-audio'])
         async def worker(i):
             context=await browser.new_context(ignore_https_errors=False)
             page=await context.new_page()
