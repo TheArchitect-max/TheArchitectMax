@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090705">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Load your own sounds. Play the pads and make a one-bar loop.">
+<title>Billie · Rhythm sampler · TheArchitectMax</title>
+<link rel="icon" href="../../media/brand/touch.png">
+<link rel="stylesheet" href="../../assets/sampler/instrument.css?v=039d5724c062">
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" id="home" href="../index.html"><img src="../../media/brand/logo.png" width="44" height="44" alt="">TheArchitectMax</a>
+<nav><a id="profile" data-t="profile" href="../collection/billie/index.html"></a>
+<a aria-label="Save for offline use" id="download" href="../../assets/sampler/Billie.html" download="Billie.html"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-t="offline">Save for offline use</span></a>
+<select id="lang" data-label="language"><option value="en" lang="en">English</option><option value="nl" lang="nl">Nederlands</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="it" lang="it">Italiano</option></select></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="kicker" data-t="tag">Rhythm sampler</div><h1>Billie</h1><p data-t="intro">Load your own sounds. Play the pads and make a one-bar loop.</p></div>
+<img src="../../media/projects/billie.webp" alt="">
+</section>
+<noscript>Billie requires JavaScript. Enable JavaScript to play samples on this device.</noscript>
+<section class="desk">
+<div class="bus">
+<div class="transport">
+<button id="play" data-control class="fill" aria-pressed="false"><svg viewBox="0 0 24 24" class="triangle"><path d="M6 4v16l13-8z"/></svg><span data-t="play">Play</span></button>
+<button id="record" data-control aria-pressed="false"><i></i><span data-t="record">Record</span></button>
+</div>
+<div class="timing">
+<label class="tempo"><input id="bpm" data-control type="number" min="60" max="180" inputmode="numeric" value="100" step="1" aria-label="BPM"> BPM</label>
+<label class="swing"><span>Swing</span><input id="swing" data-control type="range" min="0" max="60" value="0"><output id="swingValue"></output></label>
+</div>
+<div class="actions">
+<button data-control id="undo" data-label="undo" disabled><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-2"/></svg></button>
+<button data-control id="redo" data-label="redo" disabled><svg viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12h2"/></svg></button>
+<button data-control id="export"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-t="export">Export WAV</span></button></div>
+</div>
+<div class="status"><span id="status" role="status" aria-live="polite"></span><span id="clock">1 · 01</span></div>
+<div class="work">
+<div class="bank">
+<div class="row"><h2 data-t="pads">Sample pads</h2><button class="text" data-control id="load">＋ <span data-t="load">Load audio</span></button></div>
+<div id="pads"></div>
+<input id="files" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aif,.aiff" multiple hidden>
+<p class="hint" data-t="padHelp">Click a pad or press 1–8 to play it. Drop a file on a pad to replace its sound.</p>
+</div>
+<div class="editor">
+<div class="row"><h2 id="name"></h2><button class="text" id="replace" data-control data-t="replace">Replace</button></div>
+<div class="scope" id="drop">
+<canvas id="wave" aria-hidden="true"></canvas>
+<button id="import" class="empty" data-control><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-17v14m4-11v8m4-6v4"/></svg><span data-t="drop">Drop audio here or choose a file</span></button>
+<button id="preview" data-control data-label="preview" hidden><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg></button>
+<span id="duration"></span>
+</div>
+<div class="trim">
+<label><span data-t="start">Start</span><output id="startValue"></output><input data-edit id="start" type="range" min="0" max="999" value="0"></label>
+<label><span data-t="end">End</span><output id="endValue"></output><input data-edit id="end" type="range" min="1" max="1000" value="1000"></label>
+<label><span data-t="gain">Level</span><output id="gainValue"></output><input data-edit id="gain" type="range" min="0" max="100" value="100"></label>
+</div>
+<div class="edits"><button data-edit id="reverse" aria-pressed="false" data-t="reverse">Reverse</button><button data-edit id="chop" data-t="chop">Slice into 8</button><button data-edit id="remove" data-t="remove">Remove</button></div>
+</div></div>
+<div class="pattern">
+<div class="row"><h2><span data-t="pattern">Sequencer</span> <span id="lane"></span></h2>
+<button class="text" id="clear" data-edit data-t="clear">Clear steps</button></div>
+<div id="steps"></div>
+<p class="hint" data-t="stepHelp">Select steps for this pad. Each group of four is one beat. A dot marks a hit on another pad.</p>
+</div>
+<div class="files">
+<div class="pair"><button data-control id="save" data-t="save">Save project</button><button data-control id="open" data-t="open">Open project</button>
+<input hidden id="session" type="file" accept=".billie"></div>
+<div class="stamp"><span></span><span data-t="local">Your audio stays on this device.</span></div>
+</div>
+</section>
+<details id="manual"><summary data-t="guide">How to play Billie</summary>
+<div><section><h3 data-t="load">Load audio</h3><p data-t="infoLoad">Choose up to eight audio files, each up to 30 seconds and 16 MB. WAV is a good starting point. Other formats depend on your browser. Trim with Start and End, then use Slice into 8 to spread the selection across all pads.</p></section><section><h3 data-t="record">Record</h3><p data-t="infoRecord">Press Record and play the pads. Billie places each hit on the nearest step. Press Record again to keep listening or Stop to finish. Swing delays every second step. Space starts or stops playback. Esc stops all sounds.</p></section><section><h3 data-t="save">Save project</h3><p data-t="infoSave">Export WAV saves one bar in stereo. Sounds stop at the bar line. Save project includes the original recordings and your edits in a .billie file. Save before closing the page. The offline download only contains the empty sampler.</p></section></div></details>
+<footer><span>© TheArchitectMax</span><a class="offline-copy" href="../../assets/sampler/Billie.html" download="Billie.html" data-t="offline">Save for offline use</a><a id="back" data-t="back" href="../index.html"></a><a id="paloma" href="../symbols/index.html">Paloma ↗︎</a></footer>
+</main>
+<script src="../../assets/sampler/instrument.js?v=80ed1b0070d2"></script>
+</body></html>
