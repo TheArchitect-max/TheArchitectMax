@@ -31,7 +31,7 @@
     const lang = language.value;
     notice.textContent = '';
     button.textContent = words()[1];
-    const item = playback = new Audio(new URL('neural/intro-' + lang + '.mp3', base).href);
+    const item = playback = new Audio(new URL('neural/intro-' + lang + '.mp3?v=1b12428cfd', base).href);
     item.volume = 0.24;
     item.onended = () => finish(item);
     item.onerror = () => finish(item, true);

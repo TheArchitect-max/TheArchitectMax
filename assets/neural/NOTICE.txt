@@ -61,6 +61,17 @@ https://arxiv.org/abs/2104.01497
 
 Dutch / Nederlands
 
+nl_NL-pim-medium-MODEL_CARD.txt
+nl_NL-alex-medium-MODEL_CARD.txt
+Source snapshot and unmodified model cards
+https://huggingface.co/rhasspy/piper-voices/tree/8d2c956a41f53fda9e69322732b123196795ab29/nl/nl_NL
+Pim and Alex, OHF Voice datasets, CC0. Their rdh base is also CC0.
+https://github.com/OHF-Voice/voice-datasets
+https://creativecommons.org/publicdomain/zero/1.0/
+The models are quantized and split into four parts each. The Dutch
+introductions and voice previews use these models and the site's text.
+
+Previous Dutch model for cached versions of the reader
 nl_NL-mls-medium
 nl_NL-mls-medium-MODEL_CARD.txt
 https://huggingface.co/rhasspy/piper-voices/tree/main/nl/nl_NL/mls/medium

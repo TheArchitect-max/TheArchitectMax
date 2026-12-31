@@ -7,12 +7,12 @@ ort.env.logLevel = 'error';
 const sampleRate = 22050;
 // Number of model parts and the revision of the matching pronunciation data.
 const editions = new Map([
-  ['en-GB', ['en', 5, '837680097f']],
-  ['nl-NL', ['nl', 5, '481a066e30']],
-  ['de-DE', ['de', 4, 'fdb2bdfe98']],
-  ['fr-FR', ['fr', 4, 'e20e088a90']],
-  ['es-ES', ['es', 5, '6ac2cdb9f8']],
-  ['it-IT', ['it', 4, '8cf8a51f13']]
+  ['en-GB', ['en', 5, '55c2eeafb4']],
+  ['nl-NL', ['nl', 4, 'f8dd6d25bd']],
+  ['de-DE', ['de', 4, '087c78e0f4']],
+  ['fr-FR', ['fr', 4, 'ab6a67575c']],
+  ['es-ES', ['es', 5, '1ce3343a27']],
+  ['it-IT', ['it', 4, 'd46b3a7df3']]
 ]);
 
 async function asset(name) {
@@ -61,9 +61,9 @@ async function dictionary(code, revision) {
   const response = await asset(code+'.bin?v='+revision);
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
 }
-async function openVoice([code, count, revision]) {
+async function openVoice([code, count, revision], profile) {
   const [wasm, model, lexicon] = await Promise.all([
-    loadParts('ort',3), loadParts(code,count), dictionary(code,revision)
+    loadParts('ort',3), loadParts(profile,count), dictionary(code,revision)
   ]);
   ort.env.wasm.wasmBinary = wasm.buffer;
   const graph = unpack(model);
@@ -75,7 +75,7 @@ async function openVoice([code, count, revision]) {
   });
   // The initialized WebAssembly session now owns the weights.
   graph.buffer.transfer?.(0);
-  return {code,session,lexicon};
+  return {code,profile,session,lexicon};
 }
 
 function pcm(chunks,volume) {
@@ -103,7 +103,7 @@ function pcm(chunks,volume) {
 }
 const scalar = n => new ort.Tensor('int64',BigInt64Array.of(BigInt(n)),[1]);
 // The original lexicon remains available even if an update cannot load.
-const revisions={"en": "f920ba8f0123", "nl": "7e354d36ebe9"};
+const revisions={"en": "98cc02dafb03", "nl": "ebcd116c4f05"};
 async function pronunciation(v,text) {
   if (Object.hasOwn(v.lexicon,text)) return v.lexicon[text];
   if (!Object.hasOwn(revisions,v.code)) throw Error('Unknown passage');
@@ -120,7 +120,14 @@ async function read({text,lang,role,rate,variant}) {
   const edition = editions.get(lang);
   const code = edition?.[0];
   if (!code || !Number.isFinite(rate) || rate<.8 || rate>1.3) throw Error('Invalid reading');
-  if (!voice) voice = await openVoice(edition);
+  // The Dutch narrators are separate single-speaker models. Fetch only
+  // the selected one and keep at most one graph in memory.
+  const profile = code === 'nl' ? (variant === 'deep' ? 'nl-alex' : 'nl-pim') : code;
+  if (voice && voice.code === code && voice.profile !== profile) {
+    await voice.session.release();
+    voice = undefined;
+  }
+  if (!voice) voice = await openVoice(edition,profile);
   if (voice.code!==code) throw Error('Voice language changed');
   const phonemes=await pronunciation(voice,text);
   const question = role==='q';
@@ -130,10 +137,12 @@ async function read({text,lang,role,rate,variant}) {
     [sid,length] = question ? [90,1.08] : variant==='warm' ? [95,1.19] : [10,1.15];
     length *= .9; noise = .333; width = .5;
   } else if (code === 'nl') {
-    [sid,length] = question ? [14,1.05] : variant==='deep' ? [21,1.2] : [36,1.09];
-    length *= .9; noise = .333;
+    length *= profile === 'nl-alex' ? 1.10 : .92;
   } else if (code === 'es') {
     sid = question ? 1 : 0;
+    length *= 1.08;
+  } else if (code === 'it') {
+    length *= 1.10;
   }
   const scales = new ort.Tensor('float32',Float32Array.of(noise,length/rate,width),[3]);
   const chunks = [];
