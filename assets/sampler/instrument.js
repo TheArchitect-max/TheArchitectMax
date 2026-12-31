@@ -774,7 +774,9 @@ listen('save','click',()=>{
  if(!exists())return status('missing');
  const sounds=[...new Set(pads.filter(Boolean).map(p=>p.source))];
  const index={tempo,swing,selected,files:sounds.map(({file})=>[file.name.slice(0,255),file.size]),
-  pads:pads.map(p=>p&&{...p,source:sounds.indexOf(p.source)})};
+  // Persist only the public pad fields, in the same order after a reload.
+  pads:pads.map(p=>p&&({source:sounds.indexOf(p.source),lo:p.lo,hi:p.hi,
+   start:p.start,end:p.end,reverse:p.reverse,gain:p.gain,mask:p.mask}))};
  const encoded=new TextEncoder().encode(JSON.stringify(index));
  const header=new DataView(new ArrayBuffer(8));header.setUint32(0,0x42494c4c);header.setUint32(4,encoded.length);
  download(new Blob([header,encoded,...sounds.map(s=>s.file)],{type:'application/octet-stream'}),'Billie.billie');
