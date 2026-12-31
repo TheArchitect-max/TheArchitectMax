@@ -92,3 +92,46 @@ header#top .section-grid a:is(:hover,[aria-current=page],:focus-visible) {color:
   header#top .bar nav.directory.section-map {padding:1.5rem 0 3rem}
   header#top .section-grid h2 {padding-bottom:.8rem}
 }
+
+/* Section illustrations share a quiet gilt edge. Keep filters and links in
+   document order and reserve space while the images are being decoded. */
+main .section-art {
+  width:100%;max-width:39rem;min-width:0;margin:0 auto;
+  border:1px solid #c9a46875;padding:5px;background:#0d0a07;align-self:center
+}
+main .section-art img {display:block;width:100%;aspect-ratio:2/1;height:auto;object-fit:cover}
+main .section-heading,main .intro.illustrated {
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:clamp(1.5rem,5vw,5rem);align-items:center
+}
+main .section-heading > div,main .illustrated .introtext {min-width:0;overflow-wrap:anywhere;hyphens:auto}
+main .result-intro:has(.section-art) {max-width:none}
+main .section-heading h1,main .intro.illustrated h1 {font-size:clamp(2.4rem,4.2vw,4.5rem);text-wrap:balance}
+main .brief-card .section-art,main .ex-quote .section-art {margin:1rem 0 1.3rem}
+main .ex-quote .section-art {margin-top:0}
+main.atrium .section-heading {margin-bottom:1.75rem}
+main.atrium .section-art img {aspect-ratio:1942/809}
+main.atrium .section-heading .tree-head {display:block;padding-bottom:1rem}
+main.atrium .section-heading .tree-search {margin-top:1.25rem;width:min(100%,30rem)}
+main.atrium .section-heading .names-wheel-entry {margin:1.2rem 0 0}
+main .names-wheel-entry a[rel=external] {
+  display:inline-flex;align-items:center;gap:.7rem;max-width:100%;
+  border:1px solid #c9a46899;padding:.55rem .95rem;min-height:44px;
+  color:#efd3a1;text-decoration:none;background:#c9a4680b
+}
+main .names-wheel-entry a[rel=external]:hover {background:#c9a46820}
+main .names-wheel-entry a::before,header#top .section-grid #section-17::after {
+  content:"";height:1.25rem;flex:none;aspect-ratio:1;border:1px solid #d5b579;border-radius:50%;
+  background:radial-gradient(circle,#d5b579 0 14%,transparent 16% 52%,#d5b579 54% 59%,transparent 61%),
+    repeating-conic-gradient(#d5b579 0deg 4deg,transparent 4deg 30deg)
+}
+header#top .section-grid #section-17::after {margin-left:auto;margin-right:.25rem}
+header#top .section-grid #section-17 {gap:.6rem}
+@media (max-width:52rem) {
+  main .section-heading,main .intro.illustrated {grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  main .section-heading .section-art,main .intro.illustrated .section-art {max-width:32rem}
+}
+@media print {
+  main .section-art {display:none}
+  main .section-heading,main .intro.illustrated {display:block}
+}

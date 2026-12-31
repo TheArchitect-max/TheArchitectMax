@@ -30,7 +30,7 @@ async def check_portal(page, prefix, suffix, lang, width):
     await page.keyboard.press('Enter')
     await nav.wait_for(state='visible')
     assert await nav.locator('.section-grid > section').count() == 4
-    assert await nav.locator('.section-row').count() == 16
+    assert await nav.locator('.section-row').count() == 17
     assert await nav.locator('.section-links:visible').count() == 0
     assert await nav.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     assert await nav.locator('#section-13').text_content() == TITLES[lang]
@@ -40,7 +40,10 @@ async def check_portal(page, prefix, suffix, lang, width):
     assert tools == [urljoin(prefix, p + '/index.html' + suffix) for p in ('symbols', 'sampler')], tools
     await nav.locator('button[aria-controls="routes-1"]').click()
     assert not await nav.locator('#routes-13').is_visible()
-    assert await nav.locator('#routes-1 a[href*="/collection/wheel/"]').is_visible()
+    wheel = nav.locator('#section-17')
+    assert await wheel.is_visible()
+    assert await wheel.evaluate('a=>a.href') == urljoin(prefix, 'collection/wheel/index.html' + suffix)
+    assert await nav.locator('a[href*="/collection/wheel/"]').count() == 1
     await page.keyboard.press('Escape')
     await button.wait_for(state='visible')
     assert await button.evaluate('e=>document.activeElement===e')
@@ -49,6 +52,11 @@ async def check_portal(page, prefix, suffix, lang, width):
     await page.wait_for_url(prefix + 'project-index/index.html' + suffix)
     await page.evaluate('async () => {await window.readingReady}')
     assert await page.locator('.project-tree .leaf').count() == 175
+    cover = page.locator('#projects .section-art img')
+    await cover.evaluate('img=>img.decode()')
+    assert await cover.is_visible()
+    assert await page.locator('.names-wheel-entry a').evaluate('a=>a.href') == urljoin(
+        prefix, 'collection/wheel/index.html' + suffix)
     await page.locator('#tree-query').fill('Iona')
     assert await page.locator('.project-tree .leaf:visible').count() == 1
     await page.locator('#tree-clear').click()

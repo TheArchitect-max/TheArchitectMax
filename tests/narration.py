@@ -33,8 +33,11 @@ SOURCE = (ROOT / 'assets/listen.js').read_text(encoding='utf-8')
 CHUNK = SOURCE[SOURCE.index('  function chunks(text)'):SOURCE.index('  // The model, engine')]
 READ = """async () => {
     await window.readingReady;
+    const art = [...document.querySelectorAll('main .section-art img')];
+    await Promise.all(art.map(img=>img.decode()));
     """ + CHUNK + """
     return {
+        illustrated: art.length,
         lang: document.documentElement.lang.slice(0, 2),
         fallback: !!document.querySelector('.edition-message[role=status]'),
         voice: document.querySelector('.lp-a')?.value,
@@ -95,11 +98,11 @@ async def check_narration(browser, base, lang, smoke=False):
     ctx = await browser.new_context(service_workers='block')
     await ctx.add_init_script('(' + PROBE + ')()')
     await ctx.add_init_script('(' + WATCH + ')()')
-    count = 0
+    count = art_pages = 0
     records = {}
 
     async def verify(part):
-        nonlocal count
+        nonlocal count, art_pages
         page = await ctx.new_page()
         session = await ctx.new_cdp_session(page)
         try:
@@ -109,6 +112,15 @@ async def check_narration(browser, base, lang, smoke=False):
                 if path == 'kiddie-corner/index.html':
                     await page.wait_for_url(prefix + 'miniatures/index.html' + suffix)
                 data = await page.evaluate(READ)
+                if data['illustrated']:
+                    art_pages += 1
+                if path in ('project-index/index.html', 'applications/index.html', 'contact/index.html',
+                            'about/independent-development/index.html', 'assurance/results/index.html') or (
+                        path.startswith(('interviews/', 'portfolio/')) and path != 'interviews/index.html'
+                        or path.endswith('/factsheet/index.html')):
+                    assert data['illustrated'] == 1, ('missing or duplicate artwork', path)
+                if path == 'compare/index.html':
+                    assert data['illustrated'] == 2, ('comparison artwork', path)
                 assert data['lang'] == lang and not data['fallback'], ('translation', path)
                 assert data.get('voice') == voice, ('built-in voice', path)
                 assert data['parts'] and all(s in entries for s in data['parts']), ('pronunciation', path)
@@ -153,6 +165,6 @@ async def check_narration(browser, base, lang, smoke=False):
         output.mkdir(exist_ok=True)
         zoom = report_zoom(records, lang, routes + ['sampler/index.html'], output)
         return dict(status='FAIL' if zoom['failures'] else 'PASS', zoom=zoom, lang=lang, pages=len(routes) + 1,
-                    fragments=count, wheel_frames=frames)
+                    fragments=count, wheel_frames=frames, illustrated_pages=art_pages)
     finally:
         await ctx.close()

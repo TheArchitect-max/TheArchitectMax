@@ -80,6 +80,55 @@
  }
 })();
 
+/* Each illustration is decorative. Use the same public artwork as the linked
+   projects. Resolve from the script so navigation works under any base path. */
+function projectArt(id){
+ const frame=document.createElement('figure'), image=new Image();
+ frame.className='section-art';frame.setAttribute('aria-hidden','true');
+ image.alt='';image.decoding='async';
+ image.src=new URL('../media/projects/'+id+'.webp',appURL).href;
+ frame.append(image);
+ return frame;
+}
+(()=>{
+ const covers={
+   'applications':'ursula','applications/strategic-fit':'mnemosyne','applications/elon-musk':'astrid',
+   'applications/connections':'ariadne','applications/commercialisation':'lavinia',
+   'applications/opportunity':'chryseis','applications/buyers':'portia',
+   'about/independent-development':'vesta','about/portfolio-thesis':'athena',
+   'about/professional-profile':'odette','about/strategy':'caissa',
+   'agi/research':'ada','agi/studies':'matilda',
+   'assurance/source-review':'helena','assurance/results':'clio','assurance/proof':'galatea',
+   'assurance/evidence':'minerva','assurance/portfolio-evaluation':'themis','assurance/assurance':'diana',
+   'collection':'nova','collection/displays':'asteria','collection/disciplines':'atlasia',
+   'collection/identities':'flora','collection/updates':'noelle',
+   'contact':'paige','contact/acquisition':'cassandra','contact/dossier':'verena','contact/transaction':'portia',
+   'services/professional-services':'eudora','services/governance':'regula',
+   'rights/transfer':'fides','rights/brand-independence':'vesta',
+   'privacy':'vera','copyright':'julia','sources':'verity','search':'nora'
+ };
+ const path=location.pathname.split(/\/(?:en|nl)\//).pop().replace(/\/(index\.html)?$/,'');
+ const main=document.querySelector('main');
+ if(!main||main.querySelector('img'))return;
+ const bucket=main.querySelector('.bucket'),intro=main.querySelector('.intro');
+ const linked=(bucket||intro?.classList.contains('textonly')) &&
+   main.querySelector('a[href*="/collection/"]')?.pathname.match(/\/collection\/([a-z0-9-]+)\/index\.html$/)?.[1];
+ const id=Object.hasOwn(covers,path)?covers[path]:linked;
+ if(!id)return;
+ if(intro){
+   intro.classList.add('illustrated');intro.append(projectArt(id));
+   return;
+ }
+ const heading=bucket||main.querySelector('.result-intro');
+ if(!heading)return;
+ const first=heading.querySelector('.kicker'),last=heading.querySelector('.lead');
+ if(!first||!last||last.parentNode!==heading||first.parentNode!==heading)return;
+ const row=document.createElement('div'),copy=document.createElement('div');
+ row.className='section-heading';first.before(row);row.append(copy,projectArt(id));
+ const stop=last.nextSibling;
+ while(row.nextSibling&&row.nextSibling!==stop)copy.append(row.nextSibling);
+})();
+
 /* One section directory, shared by ordinary page loads and music-preserving visits.
    Reuse the published links, translations and anchors in the static navigation. */
 (() => {
@@ -141,7 +190,7 @@
  if(document.querySelector('main.kc-page'))document.title=miniatures+' · TheArchitectMax';
  if(!document.querySelector('[data-site-menu]')){
    const css=document.createElement('link');
-   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=71f28af8e9',appURL).href;
+   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=54e7bae49c',appURL).href;
    document.head.append(css);
  }
  const groups=new Map();
@@ -157,7 +206,7 @@
  };
  const mainIndex=groups.get(1);
  mainIndex[0]=link('project-index/',index);
- mainIndex[1].push(link('collection/wheel/',wheel,true));
+ groups.set(17,[link('collection/wheel/',wheel,true),[]]);
  const journal=groups.get(7)[1];
  const music=journal.find(a=>a.href.includes('/music/'));
  if(music){journal.splice(journal.indexOf(music),1);groups.set(15,[music,[]]);}
@@ -173,7 +222,7 @@
      toggle.parentElement.nextElementSibling.hidden=true;
    }
  };
- const order=[[1,2,3,13],[4,5,6,9],[7,14,8,15],[10,11,12,16]];
+ const order=[[1,17,2,3,13],[4,5,6,9],[7,14,8,15],[10,11,12,16]];
  order.forEach((ids,column)=>{
    const block=document.createElement('section'), heading=document.createElement('h2');
    heading.translate=false;heading.textContent=labels[column];block.append(heading);
@@ -529,7 +578,7 @@
       const id=sels[i].value, v=works[id], box=cards[i];
       const links=el('div','ex-links');
       links.append(link(route(id,''),t.brief_go),link(route(id,'factsheet')+'#evidence',t.brief_evidence));
-      box.replaceChildren(el('h3','',v.title));
+      box.replaceChildren(projectArt(id),el('h3','',v.title));
       for(const [k,value] of [['target',v.audience],['basis',v.limit],['pilot',v.scene[6]],['metric',v.metric]]){
         box.append(el('h4','eyebrow',t['brief_'+k]),say(el('p','',value)));
       }
@@ -603,6 +652,7 @@
       if(type==='display'){
         intro.append(scene(record,id));
       }else if(type==='factsheet'){
+        intro.classList.add('illustrated');intro.append(projectArt(id));
         q('.kicker',intro).textContent=q('[aria-current]',tabs).textContent.trim()+' · '+ (record.date||t.today);
         const dl=q('dl.facts'),lead=q('.lead',txt),goal=q('dd[data-say]',dl);
         if(lead&&goal&&goal.previousElementSibling?.localName==='dt'){
@@ -615,7 +665,7 @@
         const first=q('.turn .question',main);
         if(first){
           const qlink=el('a','ex-quote');qlink.href='#'+first.closest('.turn').id;
-          qlink.append(el('span','ex-sub',record.name),el('span','ex-pull',first.textContent));
+          qlink.append(projectArt(id),el('span','ex-sub',record.name),el('span','ex-pull',first.textContent));
           intro.append(qlink);
         }
         const tail=el('div','ex-links ex-talk-links');tail.append(show,proof);q('article.dialogue')?.after(tail);
