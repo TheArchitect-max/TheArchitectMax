@@ -273,7 +273,7 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'2812quote1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?(document.querySelector('[data-billie-link]')?'billiesampler':'2812quote1'):file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
