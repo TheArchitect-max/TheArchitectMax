@@ -153,6 +153,14 @@ function projectArt(id){
    return url;
  };
  const base=new URL(home);
+ // A return is a link to the directory, even with browser storage disabled.
+ for(const brand of document.querySelectorAll('a.brand'))brand.hash='menu';
+ // The two independently hosted publications also link to the bare home URL.
+ // Remember only whether this tab has entered, never its route or identity.
+ const enteredKey='TheArchitectMax:entered';
+ const remember=()=>{try{sessionStorage.setItem(enteredKey,'1')}catch{}};
+ const returning=()=>{try{return sessionStorage.getItem(enteredKey)==='1'}catch{return false}};
+ if(!portal)remember();
  const isProject=hash=>/^#(?:projects$|tree-query$|field-|group-)/.test(hash);
  for(const a of document.querySelectorAll('a[href$="index.html"],a[href*="#field-"],a[href*="#group-"],a[href$="#projects"]')){
    if(a.matches('.brand,[hreflang]') || a.closest('.lang,.map-short,.directory'))continue;
@@ -168,18 +176,20 @@ function projectArt(id){
      const legacy={'#kiddie-corner':'miniatures/','#billie-sampler':'miniatures/','#marginalia':'marginalia/',
        '#observatory':'observatory/','#compare':'compare/','#results':'assurance/results/'};
      const path=portal&&isProject(hash)?'project-index/':legacy[hash];
-     if(!path)return;
+     if(!path)return false;
      if(hash==='#observatory'){
        location.replace('https://thearchitectmax-observatory.vicodinzanax.chatgpt.site/'+language+'/');
-       return;
+       return true;
      }
      const dest=urlFor(path);
      dest.search=location.search;
      if(isProject(hash))dest.hash=hash;
      if(hash==='#billie-sampler')dest.hash='billie';
      location.replace(dest.href);
+     return true;
    }
-   forward();on(window,'hashchange',forward);
+   if(forward())return;
+   on(window,'hashchange',forward);
  }
  if(portal){
    const descriptions={de:'Projekte, Forschung und Publikationen von TheArchitectMax.',fr:'Projets, recherches et publications de TheArchitectMax.',es:'Proyectos, investigaciones y publicaciones de TheArchitectMax.',it:'Progetti, ricerche e pubblicazioni di TheArchitectMax.'};
@@ -190,7 +200,7 @@ function projectArt(id){
  if(document.querySelector('main.kc-page'))document.title=miniatures+' · TheArchitectMax';
  if(!document.querySelector('[data-site-menu]')){
    const css=document.createElement('link');
-   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=54e7bae49c',appURL).href;
+   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=7bb0fbe19c',appURL).href;
    document.head.append(css);
  }
  const groups=new Map();
@@ -255,25 +265,49 @@ function projectArt(id){
  });
  directory.className='directory section-map';directory.id='sections';
  directory.replaceChildren(grid);
- document.querySelector('header .map-short')?.remove();
- menu.addEventListener('toggle',()=>{
-   if(!menu.open){collapse();directory.scrollTop=0;}
-   if(portal){
-     portal.setAttribute('aria-expanded',String(menu.open));
-     if(!menu.open){
-       if(location.hash==='#menu')updateURL(history.state,'',location.pathname+location.search);
-       portal.focus({preventScroll:true});
-     }
+ const shortcuts=document.querySelector('header .map-short');
+ if(!portal){
+   if(shortcuts){
+     // Clone the first route of each column, without duplicating fragment IDs.
+     const links=order.map(([id])=>{
+       const a=groups.get(id)[0].cloneNode(true);
+       a.removeAttribute('id');
+       return a;
+     });
+     shortcuts.replaceChildren(...links);
+     shortcuts.className='section-shortcuts';
+     document.querySelector('header#top').after(shortcuts);
    }
- });
- if(portal){
-   portal.querySelector('span').textContent=buttonName;
-   document.querySelector('.portal-spoken').textContent=spoken;
-   portal.hidden=false;
-   const open=()=>{menu.open=true;menu.querySelector('summary').focus({preventScroll:true});};
-   portal.addEventListener('click',open);
-   if(location.hash==='#menu')open();
+   menu.addEventListener('toggle',()=>{
+     if(!menu.open){collapse();directory.scrollTop=0;}
+   });
+   return;
  }
+ shortcuts?.remove();
+ // Once entered, the directory IS this page. Escape may collapse a group,
+ // but it must never strand a visitor behind the welcome emblem.
+ menu.classList.add('directory-home');
+ portal.setAttribute('aria-label',buttonName);
+ document.querySelector('.portal-spoken').textContent=spoken;
+ function enter(focus){
+   remember();
+   portal.hidden=true;
+   menu.open=true;
+   if(!location.hash){
+     try{updateURL(history.state,'',location.pathname+location.search+'#menu');}catch{}
+   }
+   if(focus)grid.querySelector('a').focus({preventScroll:true});
+ }
+ portal.addEventListener('click',()=>enter(true));
+ on(window,'hashchange',()=>{if(location.hash==='#menu')enter(true);});
+ on(window,'pageshow',e=>{if(e.persisted&&!menu.open&&returning())enter(false);});
+ on(document,'keydown',e=>{
+   if(e.key!=='Escape'||document.querySelector('.media-popup:not([hidden])'))return;
+   const expanded=grid.querySelector('button[aria-expanded=true]');
+   if(expanded){collapse();expanded.focus();}
+ });
+ if(location.hash||returning())enter(false);
+ else portal.hidden=false;
 })();
 
 /* Four pretranslated, same-origin reading editions. The two HTML originals remain usable without scripting. */
@@ -315,7 +349,7 @@ function projectArt(id){
       if(!n.parentElement.closest('script,style,svg,.lang,[translate=no],code,pre,textarea,#bitcoin-address,figcaption cite,.sources a[rel],.volume h3')&&n.data.trim())queue.push(n);
    }
    for(const node of queue){
-      if(node.parentElement.closest('.map-short,.map31,.section-map,.footline nav,.folio31 .kicker,.folio31 a') && table.has('nav/'+clean(node.data))){
+      if(node.parentElement.closest('.map-short,.section-shortcuts,.map31,.section-map,.footline nav,.folio31 .kicker,.folio31 a') && table.has('nav/'+clean(node.data))){
         node.data=table.get('nav/'+clean(node.data));
       }else if(node.parentElement.classList.contains('issue') && /^Journal [0-9]{1,3}$/.test(node.data)){
         node.data=get('Journal')+node.data.slice(7);
@@ -699,7 +733,7 @@ function projectArt(id){
  document.documentElement.classList.remove('nojs');
  const $=(s,node=document)=>node.querySelector(s), $$=(s,node=document)=>Array.from(node.querySelectorAll(s));
  const nl=document.documentElement.lang==='nl', t=(a,b)=>nl?b:(window.readWord?window.readWord(a):a);
- const drops=$$('header details');
+ const drops=$$('header details:not(.directory-home)');
  const switches=$$('.switches button');
  for (const btn of switches)btn.addEventListener('click',()=>{
    for (const s of switches){
@@ -720,7 +754,7 @@ function projectArt(id){
  on(document,'keydown',e=>{
    if(e.key==='Escape'){
      const d=drops.find(d=>d.open);
-     if(d&&!document.querySelector('.media-popup:not([hidden])')){close();(document.querySelector('.portal-button')||$('summary',d)).focus();}
+     if(d&&!document.querySelector('.media-popup:not([hidden])')){close();$('summary',d).focus();}
    }
  });
  const gallery=$('#gallery');
@@ -1154,7 +1188,7 @@ document.querySelectorAll('a[href="#top"]').forEach(link=>{
    }
    const main = document.querySelector('main');
    const anchor = document.getElementById(location.hash.slice(1));
-   const target = anchor || main;
+   const target = document.querySelector('.directory-home[open] .section-row a') || anchor || main;
    if (!target.hasAttribute('tabindex') && target.tabIndex<0) target.tabIndex=-1;
    target.focus({preventScroll:true});
    if (view) window.scrollTo({top:view.scroll,left:0,behavior:'instant'});
