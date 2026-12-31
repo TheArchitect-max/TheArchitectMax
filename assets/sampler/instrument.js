@@ -2,8 +2,9 @@
 'use strict';
 const locales = {
  "en":{
-  "tag":"Rhythm sampler",
-  "intro":"Load your own sounds. Play the pads and make a one-bar loop.",
+  "tag":"Public sampler",
+  "intro":"Load your own sounds onto eight pads and export one bar as a stereo WAV file.",
+  "scope":"The full Billie studio, including multitrack export, remains private.",
   "profile":"About Billie",
   "offline":"Save for offline use",
   "language":"Language",
@@ -71,8 +72,9 @@ const locales = {
   "file":"Audio file"
  },
  "nl":{
-  "tag":"Ritmesampler",
-  "intro":"Laad je eigen geluiden. Speel op de pads en maak een loop van één maat.",
+  "tag":"Openbare sampler",
+  "intro":"Laad je eigen geluiden op acht pads en exporteer één maat als stereo-WAV.",
+  "scope":"De volledige Billie-studio, inclusief export van losse sporen, blijft privé.",
   "profile":"Over Billie",
   "offline":"Opslaan voor offline gebruik",
   "language":"Taal",
@@ -140,8 +142,9 @@ const locales = {
   "file":"Audiobestand"
  },
  "de":{
-  "tag":"Rhythmus-Sampler",
-  "intro":"Laden Sie eigene Sounds und spielen Sie auf den Pads einen Loop von einem Takt ein.",
+  "tag":"Öffentlicher Sampler",
+  "intro":"Belegen Sie acht Pads mit eigenen Klängen und exportieren Sie einen Takt als Stereo-WAV-Datei.",
+  "scope":"Das vollständige Billie-Studio mit Mehrspurexport bleibt privat.",
   "profile":"Über Billie",
   "offline":"Für die Offline-Nutzung speichern",
   "language":"Sprache",
@@ -209,8 +212,9 @@ const locales = {
   "file":"Audiodatei"
  },
  "fr":{
-  "tag":"Sampler rythmique",
-  "intro":"Chargez vos sons et jouez sur les pads pour créer une boucle d’une mesure.",
+  "tag":"Sampler public",
+  "intro":"Répartissez vos sons sur huit pads et exportez une mesure au format WAV stéréo.",
+  "scope":"Le studio Billie complet, avec export multipiste, reste privé.",
   "profile":"À propos de Billie",
   "offline":"Enregistrer pour une utilisation hors ligne",
   "language":"Langue",
@@ -278,8 +282,9 @@ const locales = {
   "file":"Fichier audio"
  },
  "es":{
-  "tag":"Sampler de ritmos",
-  "intro":"Carga tus sonidos y toca los pads para crear un bucle de un compás.",
+  "tag":"Sampler público",
+  "intro":"Asigna tus sonidos a ocho pads y exporta un compás como archivo WAV estéreo.",
+  "scope":"El estudio completo de Billie, con exportación multipista, sigue siendo privado.",
   "profile":"Acerca de Billie",
   "offline":"Guardar para usar sin conexión",
   "language":"Idioma",
@@ -347,8 +352,9 @@ const locales = {
   "file":"Archivo de audio"
  },
  "it":{
-  "tag":"Sampler ritmico",
-  "intro":"Carica i tuoi suoni e suona i pad per creare un loop di una battuta.",
+  "tag":"Sampler pubblico",
+  "intro":"Assegna i tuoi suoni a otto pad ed esporta una battuta in formato WAV stereo.",
+  "scope":"Lo studio Billie completo, con esportazione multitraccia, rimane privato.",
   "profile":"Scopri Billie",
   "offline":"Salva per l’uso offline",
   "language":"Lingua",
@@ -438,7 +444,7 @@ const listen=(id,event,fn)=>$(id).addEventListener(event,fn);
 function localize(){
  words=locales[lang];$('lang').value=lang;document.documentElement.lang=lang;
  document.title='Billie · '+words.tag+' · TheArchitectMax';
- document.querySelector('meta[name=description]').content=words.intro;
+ document.querySelector('meta[name=description]').content=words.intro+' '+words.scope;
  all('[data-t]').forEach(n=>n.textContent=words[n.dataset.t]);
  all('[data-label]').forEach(n=>label(n,words[n.dataset.label]));
  if($('download')){
