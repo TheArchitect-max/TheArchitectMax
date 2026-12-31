@@ -75,7 +75,7 @@
  const home=document.querySelector('header .brand')?.href;
  if(!home)return;
  const lang=new URLSearchParams(location.search).get('lang');
- const strings={"en":{"title":"Symbol library","nav":"Symbols","tag":"Find a symbol and copy it in one click.","open":"Open symbol library","info":"Select a symbol to copy it. Open its code for details and favourites.","pastime":"Kiddie Corner","aside":"I got bored, so I built Paloma.","invitation":"Try the free library. Find a symbol, inspect a line of text or make a decorative divider.","cornerLine":"For when fundamental physics gets boring."},"nl":{"title":"Symboolbibliotheek","nav":"Symbolen","tag":"Vind een teken en kopieer het met één klik.","open":"Open symboolbibliotheek","info":"Kies een teken om te kopiëren. Open de code voor details en favorieten.","pastime":"Kiddie Corner","aside":"Ik verveelde me, dus bouwde ik Paloma.","invitation":"Probeer de gratis bibliotheek. Zoek een symbool, bekijk de tekens in een zin of maak een sierlijn.","cornerLine":"Voor als fundamentele natuurkunde gaat vervelen."},"de":{"title":"Symbolbibliothek","nav":"Symbole","tag":"Ein Symbol finden und mit einem Klick kopieren.","open":"Symbolbibliothek öffnen","info":"Symbol zum Kopieren wählen. Der Code zeigt Details und Favoriten.","pastime":"Kiddie Corner","aside":"Mir war langweilig. Also habe ich Paloma gebaut.","invitation":"In der kostenlosen Bibliothek kannst du Symbole suchen, Text untersuchen oder eine Zierlinie gestalten.","cornerLine":"Falls die Grundlagenphysik mal langweilig wird."},"fr":{"title":"Bibliothèque de symboles","nav":"Symboles","tag":"Trouvez un symbole et copiez-le en un clic.","open":"Ouvrir la bibliothèque","info":"Touchez le symbole pour le copier ou le code pour les détails et favoris.","pastime":"Kiddie Corner","aside":"Je m’ennuyais, alors j’ai créé Paloma.","invitation":"La bibliothèque est gratuite. Cherchez un symbole, examinez les caractères d’une phrase ou créez un filet décoratif.","cornerLine":"Quand la physique fondamentale devient ennuyeuse."},"es":{"title":"Biblioteca de símbolos","nav":"Símbolos","tag":"Busca un símbolo y cópialo con un clic.","open":"Abrir la biblioteca","info":"Elige un símbolo para copiarlo. Abre el código para ver detalles y favoritos.","pastime":"Kiddie Corner","aside":"Me aburría, así que creé Paloma.","invitation":"La biblioteca es gratuita. Busca un símbolo, examina los caracteres de una frase o crea un separador decorativo.","cornerLine":"Para cuando la física fundamental se vuelva aburrida."},"it":{"title":"Biblioteca di simboli","nav":"Simboli","tag":"Trova un simbolo e copialo con un clic.","open":"Apri la biblioteca","info":"Scegli un simbolo per copiarlo. Apri il codice per i dettagli e i preferiti.","pastime":"Kiddie Corner","aside":"Mi annoiavo, così ho creato Paloma.","invitation":"La biblioteca è gratuita. Cerca un simbolo, esamina i caratteri di una frase o crea un separatore decorativo.","cornerLine":"Per quando la fisica fondamentale diventa noiosa."}};
+ const strings={"en":{"title":"Symbol library","nav":"Symbols","tag":"Find a symbol and copy it in one click.","open":"Open symbol library","info":"Select a symbol to copy it. Open its code for details and favourites.","invitation":"Try the free library. Find a symbol, inspect a line of text or make a decorative divider."},"nl":{"title":"Symboolbibliotheek","nav":"Symbolen","tag":"Vind een teken en kopieer het met één klik.","open":"Open symboolbibliotheek","info":"Kies een teken om te kopiëren. Open de code voor details en favorieten.","invitation":"Probeer de gratis bibliotheek. Zoek een symbool, bekijk de tekens in een zin of maak een sierlijn."},"de":{"title":"Symbolbibliothek","nav":"Symbole","tag":"Ein Symbol finden und mit einem Klick kopieren.","open":"Symbolbibliothek öffnen","info":"Symbol zum Kopieren wählen. Der Code zeigt Details und Favoriten.","invitation":"In der kostenlosen Bibliothek kannst du Symbole suchen, Text untersuchen oder eine Zierlinie gestalten."},"fr":{"title":"Bibliothèque de symboles","nav":"Symboles","tag":"Trouvez un symbole et copiez-le en un clic.","open":"Ouvrir la bibliothèque","info":"Touchez le symbole pour le copier ou le code pour les détails et favoris.","invitation":"La bibliothèque est gratuite. Cherchez un symbole, examinez les caractères d’une phrase ou créez un filet décoratif."},"es":{"title":"Biblioteca de símbolos","nav":"Símbolos","tag":"Busca un símbolo y cópialo con un clic.","open":"Abrir la biblioteca","info":"Elige un símbolo para copiarlo. Abre el código para ver detalles y favoritos.","invitation":"La biblioteca es gratuita. Busca un símbolo, examina los caracteres de una frase o crea un separador decorativo."},"it":{"title":"Biblioteca di simboli","nav":"Simboli","tag":"Trova un simbolo e copialo con un clic.","open":"Apri la biblioteca","info":"Scegli un simbolo per copiarlo. Apri il codice per i dettagli e i preferiti.","invitation":"La biblioteca è gratuita. Cerca un simbolo, esamina i caratteri di una frase o crea un separatore decorativo."}};
  const current=Object.hasOwn(strings,lang)?lang:document.documentElement.lang.slice(0,2);
  const words=strings[current]||strings.en;
  const target=new URL('symbols/index.html',home);
@@ -95,17 +95,24 @@
   const block=document.createElement('div');block.className='route-top symbols-route';
   block.append(link());row.after(block)
  }
- // The section is on the index, including when the menu is opened from a project.
+ // Keep earlier bookmarks usable after moving the tools to their own page.
+ const section=new URL('kiddie-corner/index.html',home);
+ if(['de','fr','it','es'].includes(current))section.searchParams.set('lang',current);
+ if(document.querySelector('main.atrium')){
+  const redirect=()=>{
+   if(location.hash==='#kiddie-corner')location.replace(section.href);
+   if(location.hash==='#billie-sampler')location.replace(section.href+'#billie');
+  };
+  redirect();
+  on(window,'hashchange',redirect);
+ }
  const route=document.querySelector('header .symbols-route');
  if(route&&!document.querySelector('header .kc-route')){
   const entry=document.createElement('a'),block=document.createElement('div');
-  const url=new URL(home);
-  url.hash='kiddie-corner';
-  if(['de','fr','it','es'].includes(current))url.searchParams.set('lang',current);
-  entry.href=url.href;entry.textContent='Kiddie Corner';entry.translate=false;entry.lang='en';
+  entry.href=section.href;entry.textContent='Kiddie Corner';entry.translate=false;entry.lang='en';
+  if(document.querySelector('main.kc-page'))entry.setAttribute('aria-current','page');
   block.className='route-top kc-route';block.append(entry);route.after(block);
  }
- for(const x of document.querySelectorAll('[data-kc-line]'))x.textContent=words.cornerLine;
  for(const x of document.querySelectorAll('[data-paloma-label]'))x.textContent=words[x.dataset.palomaLabel];
  if(bar){
   bar.style.flexWrap='wrap';bar.style.rowGap='0';
@@ -284,11 +291,11 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?(document.querySelector('[data-billie-link]')?'billiesampler':'2812quote1'):file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'kiddiecorner':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
- if(document.querySelector('main .project-stage') || ['index.html','collection','portfolio','interviews','assurance','search','applications','about'].includes(path[0]))dictionaries.push(read('portfolio'));
+ if(document.querySelector('main .project-stage') || ['index.html','collection','portfolio','interviews','assurance','search','applications','about','kiddie-corner'].includes(path[0]))dictionaries.push(read('portfolio'));
  if(document.querySelector('main [data-mg-copy]'))dictionaries.push(read('marginalia'));
  if(document.querySelector('[data-results-copy]'))dictionaries.push(read('results'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
@@ -877,7 +884,7 @@
    const select=(e,sel)=>Array.from(e.querySelectorAll(sel));
    function entry(node,parent=''){
      const key=parent+' '+norm(node.querySelector(':scope>summary span').textContent);
-     const items=node.classList.contains('sector')?select(node,'.subfield').map(n=>entry(n,key)):select(node,'.leaf').map(a=>({node:a,key:key+' '+norm(a.firstElementChild.textContent+' '+a.lastElementChild.textContent+' '+(a.dataset.sectionName||'')+(a.pathname.includes('/collection/paloma/')?' Unicode symbols symbolen symbool symboles Symbole símbolos simboli':''))}));
+     const items=node.classList.contains('sector')?select(node,'.subfield').map(n=>entry(n,key)):select(node,'.leaf').map(a=>({node:a,key:key+' '+norm(a.firstElementChild.textContent+' '+a.lastElementChild.textContent+' '+(/\/collection\/(paloma|billie)\//.test(a.pathname)?'Kiddie Corner':'')+(a.pathname.includes('/collection/paloma/')?' Unicode symbols symbolen symbool symboles Symbole símbolos simboli':''))}));
      return {node,items,b:node.querySelector(':scope>summary b')};
    }
    const tree=select(document,'.sector').map(n=>entry(n));

@@ -444,6 +444,7 @@ function localize(){
  if($('download')){
   label($('download'),words.offline);
   const base='../../'+(lang==='nl'?'nl':'en')+'/', tail=['en','nl'].includes(lang)?'':'?lang='+lang;
+  if($('corner'))$('corner').href=base+'kiddie-corner/index.html'+tail;
   for(const [id,path] of Object.entries({home:'',back:'',profile:'collection/billie/',paloma:'symbols/'}))$(id).href=base+path+'index.html'+tail;
  }
  status(message); render();
