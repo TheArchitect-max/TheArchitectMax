@@ -5,6 +5,15 @@ ort.env.wasm.proxy = false;
 ort.env.wasm.wasmPaths = new URL('./',import.meta.url).href;
 ort.env.logLevel = 'error';
 const sampleRate = 22050;
+// Number of model parts and the revision of the matching pronunciation data.
+const editions = new Map([
+  ['en-GB', ['en', 5, '837680097f']],
+  ['nl-NL', ['nl', 5, '481a066e30']],
+  ['de-DE', ['de', 4, 'fdb2bdfe98']],
+  ['fr-FR', ['fr', 4, 'e20e088a90']],
+  ['es-ES', ['es', 5, '6ac2cdb9f8']],
+  ['it-IT', ['it', 4, '8cf8a51f13']]
+]);
 
 async function asset(name) {
   const url = new URL(name,import.meta.url);
@@ -48,18 +57,24 @@ function unpack(bytes) {
   output.set(bytes.subarray(pos),written);
   return output;
 }
-async function dictionary(code) {
-  const response = await asset(code+'.bin?v='+(code==='nl'?'481a066e30':'837680097f'));
+async function dictionary(code, revision) {
+  const response = await asset(code+'.bin?v='+revision);
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
 }
-async function openVoice(code) {
+async function openVoice([code, count, revision]) {
   const [wasm, model, lexicon] = await Promise.all([
-    loadParts('ort',3), loadParts(code,5), dictionary(code)
+    loadParts('ort',3), loadParts(code,count), dictionary(code,revision)
   ]);
   ort.env.wasm.wasmBinary = wasm.buffer;
-  const session = await ort.InferenceSession.create(unpack(model), {
-    executionProviders:['wasm'], graphOptimizationLevel:'all', enableCpuMemArena:false
+  const graph = unpack(model);
+  // Release the compressed copy before allocating the runtime's model.
+  model.buffer.transfer?.(0);
+  const session = await ort.InferenceSession.create(graph, {
+    executionProviders:['wasm'], graphOptimizationLevel:'all', enableCpuMemArena:false,
+    enableMemPattern:false, extra:{session:{disable_prepacking:'1'}}
   });
+  // The initialized WebAssembly session now owns the weights.
+  graph.buffer.transfer?.(0);
   return {code,session,lexicon};
 }
 
@@ -91,6 +106,7 @@ const scalar = n => new ort.Tensor('int64',BigInt64Array.of(BigInt(n)),[1]);
 const revisions={"en": "f920ba8f0123", "nl": "7e354d36ebe9"};
 async function pronunciation(v,text) {
   if (Object.hasOwn(v.lexicon,text)) return v.lexicon[text];
+  if (!Object.hasOwn(revisions,v.code)) throw Error('Unknown passage');
   if (!v.additional) {
     const file = v.code+'-extra.json?v='+revisions[v.code];
     const response = await asset(file);
@@ -101,21 +117,32 @@ async function pronunciation(v,text) {
 }
 let voice;
 async function read({text,lang,role,rate,variant}) {
-  const code = lang==='en-GB' ? 'en' : lang==='nl-NL' ? 'nl' : '';
+  const edition = editions.get(lang);
+  const code = edition?.[0];
   if (!code || !Number.isFinite(rate) || rate<.8 || rate>1.3) throw Error('Invalid reading');
-  if (!voice) voice = await openVoice(code);
+  if (!voice) voice = await openVoice(edition);
   if (voice.code!==code) throw Error('Voice language changed');
   const phonemes=await pronunciation(voice,text);
   const question = role==='q';
-  const [sid,length] = code==='en'
-    ? question ? [90,1.08] : variant==='warm' ? [95,1.19] : [10,1.15]
-    : question ? [14,1.05] : variant==='deep' ? [21,1.2] : [36,1.09];
-  const scales = new ort.Tensor('float32',Float32Array.of(.333,length*.9/rate,code==='en'?.5:.333),[3]);
+  // Single-speaker models have no speaker input. Spanish uses distinct roles.
+  let sid, length = question ? .97 : 1, noise = .5, width = .333;
+  if (code === 'en') {
+    [sid,length] = question ? [90,1.08] : variant==='warm' ? [95,1.19] : [10,1.15];
+    length *= .9; noise = .333; width = .5;
+  } else if (code === 'nl') {
+    [sid,length] = question ? [14,1.05] : variant==='deep' ? [21,1.2] : [36,1.09];
+    length *= .9; noise = .333;
+  } else if (code === 'es') {
+    sid = question ? 1 : 0;
+  }
+  const scales = new ort.Tensor('float32',Float32Array.of(noise,length/rate,width),[3]);
   const chunks = [];
   for (const part of phonemes) {
     const ids = BigInt64Array.from(atob(part),c=>BigInt(c.charCodeAt(0)));
     const input = new ort.Tensor('int64',ids,[1,ids.length]);
-    const result = await voice.session.run({input,input_lengths:scalar(ids.length),scales,sid:scalar(sid)});
+    const feeds = {input,input_lengths:scalar(ids.length),scales};
+    if (sid !== undefined) feeds.sid = scalar(sid);
+    const result = await voice.session.run(feeds);
     chunks.push(result.output.data);
   }
   return pcm(chunks,question?.095:.11);

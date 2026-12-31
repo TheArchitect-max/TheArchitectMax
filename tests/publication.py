@@ -5,6 +5,7 @@ import asyncio,json,time,argparse,base64,gzip,re,html
 from pathlib import Path
 from playwright.async_api import async_playwright
 from sampler_isolation import check_sampler
+from narration import check_narration
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'publication-checks'
 OUT.mkdir(exist_ok=True)
@@ -183,7 +184,7 @@ async def main():
     tasks=[(s,v,l,w) for s in slugs for v in ['profile','display','factsheet','interview'] for l in ([args.lang] if args.lang else LANGS) for w in [390,1440]]
     queue=asyncio.Queue()
     for job in tasks:queue.put_nowait(job)
-    results=[];directories=[];sampler=[];start=time.monotonic()
+    results=[];directories=[];sampler=[];narration=[];start=time.monotonic()
     async with async_playwright() as pw:
         browser=await pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--mute-audio'])
         async def worker(i):
@@ -201,12 +202,14 @@ async def main():
             await context.close()
         await asyncio.gather(*(worker(i) for i in range(args.workers)))
         for lang in ([args.lang] if args.lang else LANGS):
+            try: narration.append(await check_narration(browser,args.base,lang,args.smoke))
+            except Exception as e: narration.append({'lang':lang,'status':'FAIL','error':str(e)[:800]})
             try: sampler.append(await check_sampler(browser,args.base,lang))
             except Exception as e: sampler.append({'lang':lang,'status':'FAIL','error':str(e)[:800]})
             try: directories.append(await check_directory(browser,args.base,lang))
             except Exception as e: directories.append({'lang':lang,'directory':'FAIL','error':str(e)[:800]})
         await browser.close()
-    report={'base':args.base,'test_kind':'Chromium desktop/mobile viewport emulation; research suites not rerun','published_project_records':PUBLISHED_COUNT,'views':len(results),'failures':sum(x['status']=='FAIL' for x in results)+sum(x['directory']=='FAIL' for x in directories)+sum(x['status']=='FAIL' for x in sampler),'sampler':sampler,'seconds':round(time.monotonic()-start,1),'directories':directories,'results':results}
+    report={'base':args.base,'test_kind':'Chromium desktop/mobile viewport emulation; research suites not rerun','published_project_records':PUBLISHED_COUNT,'views':len(results),'failures':sum(x['status']=='FAIL' for x in results)+sum(x['directory']=='FAIL' for x in directories)+sum(x['status']=='FAIL' for x in sampler+narration),'narration':narration,'sampler':sampler,'seconds':round(time.monotonic()-start,1),'directories':directories,'results':results}
     (OUT/args.output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='results'}),flush=True)
     # These receipts contain only this public website and its presentation checks.
