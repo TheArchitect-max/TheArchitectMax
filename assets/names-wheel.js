@@ -7,7 +7,7 @@ for(const a of document.querySelectorAll('#homeLink,#projectNamesLink,.name-node
 const canonical=document.querySelector('link[rel=canonical]');if(canonical&&lang!=='nl'&&lang!=='en')canonical.href+='?lang='+lang;
 const byId=id=>document.getElementById(id);
 const nodes=[...document.querySelectorAll('.name-node')],spokes=[...document.querySelectorAll('.spoke')];
-const stage=byId('stage'),canvas=byId('canvas'),wheel=byId('wheel'),query=byId('search');
+const stage=byId('stage'),canvas=byId('canvas'),query=byId('search');
 const items=[...byId('nameList').children],choice=byId('selectedName'),count=byId('matchCount');
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const names=nodes.map(n=>fold(n.dataset.name));
@@ -102,10 +102,10 @@ stage.addEventListener('focusin',e=>{
   if(i>=0&&i!==selected&&e.target.matches(':focus-visible'))select(i);
 });
 function resize(){
-  const size=Math.round(Math.min(stage.clientWidth,stage.clientHeight)*zoom);
-  wheel.style.width=wheel.style.height=size+'px';
-  canvas.style.width=Math.max(stage.clientWidth,size)+'px';
-  canvas.style.height=Math.max(stage.clientHeight,size)+'px';
+  // The border box stays constant when a scrollbar takes up space. Never
+  // feed a rounded scrollport measurement back into its own content size.
+  const size=zoom===1?'100%':Math.round(Math.min(stage.offsetWidth,stage.offsetHeight)*zoom)+'px';
+  canvas.style.width=canvas.style.height=size;
   byId('zoomLevel').textContent=Math.round(zoom*100)+'%';
   byId('minus').disabled=zoom<=1;
   byId('plus').disabled=zoom>=6||!matches.length;
@@ -125,7 +125,7 @@ byId('plus').addEventListener('click',()=>changeZoom(zoom+.5));
 byId('minus').addEventListener('click',()=>changeZoom(zoom-.5));
 byId('fit').addEventListener('click',()=>changeZoom(1));
 byId('clear').addEventListener('click',()=>{query.value='';filter()});
-if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage,{box:'border-box'});
 else window.addEventListener('resize',resize);
 filter();
 })();

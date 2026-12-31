@@ -36,38 +36,6 @@
    const src = new URL(link.href);
    if (src.origin===directory.origin && src.pathname===directory.pathname) link.href=comparison(src).href;
  }
- if(document.querySelector('main.atrium')){
-   const forward=()=>{
-     if (location.hash==='#compare' && !follow(comparison(location))) location.replace(comparison(location).href);
-   };
-   forward();
-   on(window,'hashchange',forward);
- }
-})();
-
-/* Add the same publication link on older portfolio pages, including in-page visits. */
-(() => {
- const home = document.querySelector('header .brand')?.href;
- if(!home)return;
- const target = new URL('marginalia/index.html',home);
- const link = () => {
-   const a=document.createElement('a');
-   a.href=target.href;
-   a.translate=false;
-   a.textContent='Marginalia';
-   if(location.pathname===target.pathname)a.setAttribute('aria-current','page');
-   return a;
- };
- const bar=document.querySelector('header .major.map-short');
- const journal=bar?.querySelector('a[href$="/journal/index.html"],a[href="journal/index.html"]');
- if(journal&&!bar.querySelector('[href*="marginalia/index.html"]'))journal.after(link());
- const branch=document.querySelector('header #section-7')?.closest('.route-group');
- if(branch&&!document.querySelector('header .map31 .mg-route')){
-   const row=document.createElement('div');
-   row.className='route-top mg-route';
-   row.append(link());
-   branch.after(row);
- }
 })();
 
 /* Paloma is a standalone public tool. Keep its catalogue off other pages. */
@@ -80,43 +48,7 @@
  const words=strings[current]||strings.en;
  const target=new URL('symbols/index.html',home);
  if(['fr','es','de','it'].includes(current))target.searchParams.set('lang',current);
- const link=()=>{
-  const a=document.createElement('a');
-  a.href=target.href;a.translate=false;a.textContent=words.nav;
-  if(document.querySelector('[data-palette]'))a.setAttribute('aria-current','page');
-  return a;
- };
- const bar=document.querySelector('header .major.map-short'),row=document.querySelector('header .mg-route');
- if(bar&&!bar.querySelector('[href*="symbols/index.html"]')){
-  const entry=link(),anchor=bar.querySelector('[href*="marginalia/index.html"]');
-  if(anchor)anchor.after(entry);else bar.append(entry)
- }
- if(row&&!document.querySelector('header .symbols-route')){
-  const block=document.createElement('div');block.className='route-top symbols-route';
-  block.append(link());row.after(block)
- }
- // Keep earlier bookmarks usable after moving the tools to their own page.
- const section=new URL('kiddie-corner/index.html',home);
- if(['de','fr','it','es'].includes(current))section.searchParams.set('lang',current);
- if(document.querySelector('main.atrium')){
-  const redirect=()=>{
-   if(location.hash==='#kiddie-corner')location.replace(section.href);
-   if(location.hash==='#billie-sampler')location.replace(section.href+'#billie');
-  };
-  redirect();
-  on(window,'hashchange',redirect);
- }
- const route=document.querySelector('header .symbols-route');
- if(route&&!document.querySelector('header .kc-route')){
-  const entry=document.createElement('a'),block=document.createElement('div');
-  entry.href=section.href;entry.textContent='Kiddie Corner';entry.translate=false;entry.lang='en';
-  if(document.querySelector('main.kc-page'))entry.setAttribute('aria-current','page');
-  block.className='route-top kc-route';block.append(entry);route.after(block);
- }
  for(const x of document.querySelectorAll('[data-paloma-label]'))x.textContent=words[x.dataset.palomaLabel];
- if(bar){
-  bar.style.flexWrap='wrap';bar.style.rowGap='0';
- }
  const original=document.querySelector('.browse a[data-entry][href*="collection/paloma/index.html"]');
  if(original&&!document.querySelector('.browse a[href*="symbols/index.html"]')){
   const extra=original.cloneNode(true);
@@ -148,35 +80,148 @@
  }
 })();
 
-/* Each branch is an ordinary list of links. Small screens can reveal one branch at a time. */
+/* One section directory, shared by ordinary page loads and music-preserving visits.
+   Reuse the published links, translations and anchors in the static navigation. */
 (() => {
- const menu=document.querySelector('header .allmenu');
- if(!menu)return;
- const small=matchMedia('(max-width: 700px)');
- const branches=[...menu.querySelectorAll('.route-group')];
- function sync(){
-   for(const node of branches){
-     const key=node.querySelector('button');
-     const children=node.querySelector('.route-list');
-     key.hidden=!small.matches;
-     children.hidden=small.matches;
-     key.setAttribute('aria-expanded',String(!children.hidden));
+ const home=document.querySelector('header .brand')?.href;
+ const menu=document.querySelector('header .allmenu'), directory=menu?.querySelector('.directory');
+ if(!home||!directory)return;
+ const lang=new URLSearchParams(location.search).get('lang');
+ const language=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
+ const labels={
+  en:['Portfolio','Research & ideas','Publications','Information','Project index','Miniatures','Name wheel','Symbols','Public sampler','Site information','Menu','I’m TheArchitectMax.'],
+  nl:['Portfolio','Onderzoek & ideeën','Publicaties','Informatie','Projectindex','Miniaturen','Namenwiel','Symbolen','Openbare sampler','Site-informatie','Menu','Ik ben TheArchitectMax.'],
+  de:['Portfolio','Forschung & Ideen','Publikationen','Informationen','Projektverzeichnis','Miniaturen','Namensrad','Symbole','Öffentlicher Sampler','Website-Informationen','Menü','Ich bin TheArchitectMax.'],
+  fr:['Portfolio','Recherche et idées','Publications','Informations','Index des projets','Miniatures','Roue des noms','Symboles','Sampler public','À propos du site','Menu','Je suis TheArchitectMax.'],
+  es:['Portafolio','Investigación e ideas','Publicaciones','Información','Índice de proyectos','Miniaturas','Rueda de nombres','Símbolos','Sampler público','Información del sitio','Menú','Soy TheArchitectMax.'],
+  it:['Portfolio','Ricerca e idee','Pubblicazioni','Informazioni','Indice dei progetti','Miniature','Ruota dei nomi','Simboli','Campionatore pubblico','Informazioni sul sito','Menu','Sono TheArchitectMax.']
+ }[language];
+ const [, , , ,index,miniatures,wheel,symbols,sampler,info,buttonName,spoken]=labels;
+ const portal=document.querySelector('.portal-button');
+ const urlFor=path=>{
+   const url=new URL(path+'index.html',home);
+   if(['de','fr','es','it'].includes(language))url.searchParams.set('lang',language);
+   return url;
+ };
+ const base=new URL(home);
+ const isProject=hash=>/^#(?:projects$|tree-query$|field-|group-)/.test(hash);
+ for(const a of document.querySelectorAll('a[href$="index.html"],a[href*="#field-"],a[href*="#group-"],a[href$="#projects"]')){
+   if(a.matches('.brand,[hreflang]') || a.closest('.lang,.map-short,.directory'))continue;
+   const dest=new URL(a.href);
+   if(dest.origin!==base.origin||dest.pathname!==base.pathname)continue;
+   if(isProject(dest.hash)||/^(Projects|Projecten|Project index|Projectindex)$/i.test(a.textContent.trim())){
+     const url=urlFor('project-index/');url.hash=dest.hash;a.href=url.href;
    }
  }
- for(const node of branches){
-   const key=node.querySelector('button'),children=node.querySelector('.route-list');
-   key.addEventListener('click',()=>{
-     const show=children.hidden;
-     children.hidden=!show;
-     key.setAttribute('aria-expanded',String(show));
-     if(show)node.scrollIntoView({block:'nearest'});
-   });
+ if(portal||document.querySelector('main.atrium')){
+   function forward(){
+     const hash=location.hash;
+     const legacy={'#kiddie-corner':'miniatures/','#billie-sampler':'miniatures/','#marginalia':'marginalia/',
+       '#observatory':'observatory/','#compare':'compare/','#results':'assurance/results/'};
+     const path=portal&&isProject(hash)?'project-index/':legacy[hash];
+     if(!path)return;
+     if(hash==='#observatory'){
+       location.replace('https://thearchitectmax-observatory.vicodinzanax.chatgpt.site/'+language+'/');
+       return;
+     }
+     const dest=urlFor(path);
+     dest.search=location.search;
+     if(isProject(hash))dest.hash=hash;
+     if(hash==='#billie-sampler')dest.hash='billie';
+     location.replace(dest.href);
+   }
+   forward();on(window,'hashchange',forward);
  }
- sync();
- on(small,'change',sync);
- menu.addEventListener('toggle',()=>{
-   if(!menu.open){sync();menu.querySelector('.directory').scrollTop=0;}
+ if(portal){
+   const descriptions={de:'Projekte, Forschung und Publikationen von TheArchitectMax.',fr:'Projets, recherches et publications de TheArchitectMax.',es:'Proyectos, investigaciones y publicaciones de TheArchitectMax.',it:'Progetti, ricerche e pubblicazioni di TheArchitectMax.'};
+   if(descriptions[language])document.querySelector('meta[name=description]').content=descriptions[language];
+ }
+ const title=node=>{node.translate=false;node.textContent=miniatures;};
+ document.querySelectorAll('[data-miniature]').forEach(title);
+ if(document.querySelector('main.kc-page'))document.title=miniatures+' · TheArchitectMax';
+ if(!document.querySelector('[data-site-menu]')){
+   const css=document.createElement('link');
+   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=71f28af8e9',appURL).href;
+   document.head.append(css);
+ }
+ const groups=new Map();
+ for(const group of directory.querySelectorAll('.route-group')){
+   const anchor=group.querySelector('.route-top a');
+   groups.set(Number(anchor.id.slice(8)),[anchor,Array.from(group.querySelectorAll('.route-list a'))]);
+ }
+ if(groups.size!==12)return;
+ const link=(path,text,external=false)=>{
+   const a=document.createElement('a');a.href=urlFor(path).href;a.translate=false;a.textContent=text;
+   if(external)a.rel='external';
+   return a;
+ };
+ const mainIndex=groups.get(1);
+ mainIndex[0]=link('project-index/',index);
+ mainIndex[1].push(link('collection/wheel/',wheel,true));
+ const journal=groups.get(7)[1];
+ const music=journal.find(a=>a.href.includes('/music/'));
+ if(music){journal.splice(journal.indexOf(music),1);groups.set(15,[music,[]]);}
+ groups.set(13,[link('miniatures/',miniatures),[link('symbols/','Paloma · '+symbols),link('sampler/','Billie · '+sampler,true)]]);
+ groups.set(14,[link('marginalia/','Marginalia'),[]]);
+ const more=Array.from(directory.querySelectorAll('.map-end a'));
+ const rights=Array.from(document.querySelectorAll('.footline nav a')).filter(a=>/\/(privacy|copyright)\/index.html/.test(a.pathname));
+ if(more.length)groups.set(16,[more[0].cloneNode(false),[more[0],...rights,...more.slice(1)]]);
+ const grid=document.createElement('div');grid.className='wrap section-grid';
+ const collapse=()=>{
+   for(const toggle of grid.querySelectorAll('button[aria-expanded=true]')){
+     toggle.setAttribute('aria-expanded','false');
+     toggle.parentElement.nextElementSibling.hidden=true;
+   }
+ };
+ const order=[[1,2,3,13],[4,5,6,9],[7,14,8,15],[10,11,12,16]];
+ order.forEach((ids,column)=>{
+   const block=document.createElement('section'), heading=document.createElement('h2');
+   heading.translate=false;heading.textContent=labels[column];block.append(heading);
+   for(const id of ids){
+     if(!groups.has(id))continue;
+     const [a,children]=groups.get(id);
+     const row=document.createElement('div');row.className='section-row';
+     a.id='section-'+id;
+     if(id===16){a.textContent=info;a.translate=false;}
+     if(a.pathname===location.pathname&&a.origin===location.origin)a.setAttribute('aria-current','page');
+     else a.removeAttribute('aria-current');
+     row.append(a);block.append(row);
+     if(!children.length)continue;
+     const toggle=document.createElement('button'),list=document.createElement('div');
+     list.id='routes-'+id;list.hidden=true;list.className='section-links';
+     list.append(...children);block.append(list);
+     toggle.type='button';toggle.setAttribute('aria-controls',list.id);
+     toggle.setAttribute('aria-labelledby',a.id);toggle.setAttribute('aria-expanded','false');
+     toggle.addEventListener('click',()=>{
+       const show=list.hidden;
+       collapse();list.hidden=!show;toggle.setAttribute('aria-expanded',String(show));
+       if(show)list.scrollIntoView({block:'nearest'});
+     });
+     row.append(toggle);
+   }
+   grid.append(block);
  });
+ directory.className='directory section-map';directory.id='sections';
+ directory.replaceChildren(grid);
+ document.querySelector('header .map-short')?.remove();
+ menu.addEventListener('toggle',()=>{
+   if(!menu.open){collapse();directory.scrollTop=0;}
+   if(portal){
+     portal.setAttribute('aria-expanded',String(menu.open));
+     if(!menu.open){
+       if(location.hash==='#menu')updateURL(history.state,'',location.pathname+location.search);
+       portal.focus({preventScroll:true});
+     }
+   }
+ });
+ if(portal){
+   portal.querySelector('span').textContent=buttonName;
+   document.querySelector('.portal-spoken').textContent=spoken;
+   portal.hidden=false;
+   const open=()=>{menu.open=true;menu.querySelector('summary').focus({preventScroll:true});};
+   portal.addEventListener('click',open);
+   if(location.hash==='#menu')open();
+ }
 })();
 
 /* Four pretranslated, same-origin reading editions. The two HTML originals remain usable without scripting. */
@@ -218,7 +263,7 @@
       if(!n.parentElement.closest('script,style,svg,.lang,[translate=no],code,pre,textarea,#bitcoin-address,figcaption cite,.sources a[rel],.volume h3')&&n.data.trim())queue.push(n);
    }
    for(const node of queue){
-      if(node.parentElement.closest('.map-short,.map31,.footline nav,.folio31 .kicker,.folio31 a') && table.has('nav/'+clean(node.data))){
+      if(node.parentElement.closest('.map-short,.map31,.section-map,.footline nav,.folio31 .kicker,.folio31 a') && table.has('nav/'+clean(node.data))){
         node.data=table.get('nav/'+clean(node.data));
       }else if(node.parentElement.classList.contains('issue') && /^Journal [0-9]{1,3}$/.test(node.data)){
         node.data=get('Journal')+node.data.slice(7);
@@ -275,6 +320,7 @@
    sel.value=current;
    sel.addEventListener('change',()=>{
      const dest=to(Object.hasOwn(choices,sel.value)?sel.value:'');
+     if(document.querySelector('.portal-home .allmenu[open]'))dest.hash='menu';
      if(sel.value==='nl')dest.pathname=new URL(nav.querySelector('[hreflang="nl"]').href).pathname;
      if(!follow(dest))location.assign(dest);
    });
@@ -291,11 +337,11 @@
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'bridge1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'entrance1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
- if(['compare','contribution','interviews','journal','index.html','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
- if(document.querySelector('main .project-stage') || ['index.html','collection','portfolio','interviews','assurance','search','applications','about','kiddie-corner'].includes(path[0]))dictionaries.push(read('portfolio'));
+ if(['compare','contribution','interviews','journal','index.html','project-index','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
+ if(document.querySelector('main .project-stage') || ['index.html','project-index','collection','portfolio','interviews','assurance','search','applications','about','miniatures'].includes(path[0]))dictionaries.push(read('portfolio'));
  if(document.querySelector('main [data-mg-copy]'))dictionaries.push(read('marginalia'));
  if(document.querySelector('[data-results-copy]'))dictionaries.push(read('results'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
@@ -615,12 +661,12 @@
  }
  const close=(exception)=>drops.forEach(d=>{if(d!==exception)d.open=false;});
  drops.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)close(d);}));
- on(document,'click',e=>{if(!e.target.closest('header details'))close();});
- on(document,'focusin',e=>{if(!e.target.closest('header details'))close();});
+ on(document,'click',e=>{if(!e.target.closest('header details,.portal-home header,.portal-button'))close();});
+ on(document,'focusin',e=>{if(!e.target.closest('header details,.portal-home header,.portal-button'))close();});
  on(document,'keydown',e=>{
    if(e.key==='Escape'){
      const d=drops.find(d=>d.open);
-     if(d){close();$('summary',d).focus();}
+     if(d&&!document.querySelector('.media-popup:not([hidden])')){close();(document.querySelector('.portal-button')||$('summary',d)).focus();}
    }
  });
  const gallery=$('#gallery');
