@@ -141,7 +141,7 @@
  if(document.querySelector('main.kc-page'))document.title=miniatures+' · TheArchitectMax';
  if(!document.querySelector('[data-site-menu]')){
    const css=document.createElement('link');
-   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=1c6780d3ad',appURL).href;
+   css.rel='stylesheet';css.dataset.siteMenu='';css.href=new URL('site-menu.css?v=71f28af8e9',appURL).href;
    document.head.append(css);
  }
  const groups=new Map();

@@ -6,7 +6,7 @@ body.portal-home {
 .portal-home .skip,.portal-home footer,
 .portal-home:has(.portal-button:not([hidden])) header#top:not(:has(.allmenu[open])) {display:none}
 .portal-home header#top:has(.allmenu[open]) {position:fixed;inset:0 0 auto;z-index:90}
-.portal-home:has(.allmenu[open]) .portal-stage {visibility:hidden}
+.portal-home:has(.allmenu[open]) .portal-stage :is(h1,.portal-button) {visibility:hidden}
 .portal-home .portal-stage {
   isolation:isolate;position:relative;
   min-height:100vh;min-height:100svh;display:grid;place-items:center;

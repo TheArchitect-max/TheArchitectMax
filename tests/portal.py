@@ -8,7 +8,15 @@ TITLES = dict(en='Miniatures', nl='Miniaturen', de='Miniaturen',
 
 async def check_portal(page, prefix, suffix, lang, width):
     await page.set_viewport_size(dict(width=width, height=800))
-    await page.goto(prefix + 'index.html' + suffix)
+    # A language switch from the directory preserves its open state. The
+    # entrance narration must still initialize behind the open directory.
+    await page.goto(prefix + 'index.html' + suffix + '#menu')
+    await page.evaluate('async () => {await window.readingReady}')
+    await page.locator('.section-map').wait_for(state='visible')
+    assert await page.locator('.media-speech .media-key').is_visible()
+    assert await page.locator('.lp-a').evaluate("e=>e.value.startsWith('builtin:')")
+    await page.locator('.allmenu summary').click()
+    await page.locator('.portal-button').wait_for(state='visible')
     await page.evaluate('async () => {await window.readingReady}')
     button = page.locator('.portal-button')
     nav = page.locator('.section-map')
