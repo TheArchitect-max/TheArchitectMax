@@ -6,7 +6,7 @@ on:
       - 'en/**'
       - 'nl/**'
       - 'assets/**'
-      - 'tests/publication.py'
+      - 'tests/**'
       - '.github/workflows/publication-checks.yml'
   workflow_dispatch:
     inputs:
@@ -41,8 +41,7 @@ jobs:
             assets
             en
             nl
-            media/brand
-            media/projects
+            media
             tests
             .github
       - name: Set up Python

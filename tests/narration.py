@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from portal import check_portal
+from zoom import WATCH, measure, report_zoom
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / 'assets' / 'neural'
@@ -93,11 +94,14 @@ async def check_narration(browser, base, lang, smoke=False):
                         ('observatory/index.html', 'sampler/index.html'))
     ctx = await browser.new_context(service_workers='block')
     await ctx.add_init_script('(' + PROBE + ')()')
+    await ctx.add_init_script('(' + WATCH + ')()')
     count = 0
+    records = {}
 
     async def verify(part):
         nonlocal count
         page = await ctx.new_page()
+        session = await ctx.new_cdp_session(page)
         try:
             for path in part:
                 result = await page.goto(prefix + path + suffix, wait_until='domcontentloaded')
@@ -109,6 +113,9 @@ async def check_narration(browser, base, lang, smoke=False):
                 assert data.get('voice') == voice, ('built-in voice', path)
                 assert data['parts'] and all(s in entries for s in data['parts']), ('pronunciation', path)
                 count += len(data['parts'])
+                records[path] = await measure(page, session)
+                if records[path] and any(entry[-1] for entry in records[path]):
+                    print('ZOOM_CHECK', lang, path, next(r[-1][:2] for r in records[path] if r[-1]), flush=True)
         finally:
             await page.close()
 
@@ -131,6 +138,7 @@ async def check_narration(browser, base, lang, smoke=False):
         await page.close()
         page = await ctx.new_page()
         await page.goto(prefix + 'sampler/index.html' + suffix)
+        records['sampler/index.html'] = await measure(page, await ctx.new_cdp_session(page))
         await page.locator('#readIntro').click()
         for _ in range(150):
             clip = await page.evaluate('() => window.testClip?.currentTime > 0 && window.testClip.src')
@@ -141,7 +149,10 @@ async def check_narration(browser, base, lang, smoke=False):
         await page.close()
         workers = 1 if smoke else 3
         await asyncio.gather(*(verify(routes[i::workers]) for i in range(workers)))
-        return dict(status='PASS', lang=lang, pages=len(routes) + 1,
+        output = ROOT / 'publication-checks'
+        output.mkdir(exist_ok=True)
+        zoom = report_zoom(records, lang, routes + ['sampler/index.html'], output)
+        return dict(status='FAIL' if zoom['failures'] else 'PASS', zoom=zoom, lang=lang, pages=len(routes) + 1,
                     fragments=count, wheel_frames=frames)
     finally:
         await ctx.close()
