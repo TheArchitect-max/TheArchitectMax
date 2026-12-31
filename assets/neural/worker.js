@@ -88,7 +88,7 @@ function pcm(chunks,volume) {
 }
 const scalar = n => new ort.Tensor('int64',BigInt64Array.of(BigInt(n)),[1]);
 // The original lexicon remains available even if an update cannot load.
-const revisions={"en": "314df7dc0c0c", "nl": "3c9eeed4729a"};
+const revisions={"en": "f920ba8f0123", "nl": "7e354d36ebe9"};
 async function pronunciation(v,text) {
   if (Object.hasOwn(v.lexicon,text)) return v.lexicon[text];
   if (!v.additional) {

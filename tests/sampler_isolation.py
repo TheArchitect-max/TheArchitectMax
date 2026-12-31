@@ -97,7 +97,7 @@ async def check_sampler(browser, base, lang):
     language = 'nl' if lang == 'nl' else 'en'
     path = f'{language}/sampler/index.html' + ('' if lang == language else '?lang=' + lang)
     root = base.rstrip('/') + '/'
-    files = [path, 'assets/sampler/instrument.js', 'assets/sampler/instrument.css',
+    files = [path, 'assets/sampler-reader.js', 'assets/sampler/instrument.js', 'assets/sampler/instrument.css',
              'media/projects/billie.webp', 'media/brand/logo.png', 'media/brand/touch.png']
     permitted = {urljoin(root, f).split('?')[0] for f in files}
     caught, projects = [], []
