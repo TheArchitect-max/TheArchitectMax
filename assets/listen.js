@@ -579,15 +579,19 @@ const listenNow=()=>{
   const audio = recording && cuesValid ? new Audio() : null;
   // Only the static Pages build includes the separate local worker and voices.
   const sourceURL = readerURL;
-  const localModule = !window.readingCode && sourceURL && /^https?:/.test(sourceURL) &&
+  const localModule = sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=041c413b35ea',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=a42fb1c88ac4',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';
-  const alternative = builtin && builtin + (nl ? ':deep' : ':warm');
-  const internal = key => !!builtin && (key === builtin || key === alternative);
-  const builtinLabel = t('British · Deep', 'Nederlands · Warm');
+  const narrator = {
+    'de-DE': 'Deutsch · Thorsten', 'fr-FR': 'Français · SIWIS',
+    'es-ES': 'Español · SHARVARD', 'it-IT': 'Italiano · Paola'
+  }[lang];
+  const alternative = builtin && !narrator ? builtin + (nl ? ':deep' : ':warm') : '';
+  const internal = key => !!builtin && (key === builtin || (!!alternative && key === alternative));
+  const builtinLabel = narrator || t('British · Deep', 'Nederlands · Warm');
   const alternativeLabel = t('British · Warm','Nederlands · Laag');
   const browser = t('Local voice', 'Lokale stem');
   const original = player.hasAttribute('data-synthetic') ? t('Synthetic recording','Synthetische opname') : t('Recording','Opname');
@@ -680,7 +684,7 @@ const listenNow=()=>{
     if (!voiceLevel) retuneDevice();
   },retuneDevice);
   applyVoiceLevel();
-  if (builtin) {
+  if (alternative) {
     const samples = document.createElement('p');
     samples.className = 'lp-note';
     samples.append(t('Compare the narrators · ', 'Vergelijk de vertellers · '));
@@ -826,6 +830,7 @@ const listenNow=()=>{
     const previous = find(requested);
     missingAnswer = !previous && sameLanguage(requested);
     // Only the confirmed, same-language, local inventory is eligible here.
+    if (narrator && builtin && !a) a = builtin;
     const options = voices.filter(v => v !== q && george(v));
     a ||= options.find(v => /\bmicrosoft\b/i.test(v.name)) || options[0];
     if (!a && previous && previous !== q) a = previous;
@@ -850,9 +855,9 @@ const listenNow=()=>{
         field.add(new Option(v.name+' ('+v.lang+')',matched(v)));
       }
       if (builtin) {
-        const name = role === 'q' ? t('British · Interviewer','Nederlands · Interviewer') : builtinLabel;
+        const name = role === 'q' && !narrator ? t('British · Interviewer','Nederlands · Interviewer') : builtinLabel;
         field.add(new Option(name,builtin));
-        if (role === 'a') field.add(new Option(alternativeLabel,alternative));
+        if (role === 'a' && alternative) field.add(new Option(alternativeLabel,alternative));
       }
       if (!field.options.length) field.add(new Option(t('No local voice','Geen lokale stem'),''));
       const choice = chosen[role];
@@ -1090,7 +1095,8 @@ const listenNow=()=>{
       start = i + 1;
     }
     emit(text.slice(start));
-    return parts;
+    // French typography can leave a closing guillemet on its own after a question.
+    return parts.length > 1 ? parts.filter(piece => !/^»\.?$/u.test(piece)) : parts;
   }
   // The model, engine and pronunciation data load only for built-in playback.
   function beginContext() {

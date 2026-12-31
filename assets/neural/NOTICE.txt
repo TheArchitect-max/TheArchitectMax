@@ -75,10 +75,44 @@ CC BY 4.0
 https://www.openslr.org/94/
 
 
+German, French, Spanish and Italian / Duits, Frans, Spaans en Italiaans
+
+Piper voices, medium quality, 22,050 Hz. Source snapshot
+https://huggingface.co/rhasspy/piper-voices/tree/8d2c956a41f53fda9e69322732b123196795ab29
+
+German / de_DE-thorsten-medium-MODEL_CARD.txt
+Thorsten Müller, Thorsten Voice, CC0. The base is the Flemish rdh
+model, also trained on CC0 material.
+https://github.com/thorstenMueller/Thorsten-Voice
+
+French / fr_FR-siwis-medium-MODEL_CARD.txt
+Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner and Alexandros
+Lazaridis (2017). The SIWIS French Speech Synthesis Database, 2016.
+University of Edinburgh. CC BY 4.0.
+https://doi.org/10.7488/ds/1705
+
+Spanish / es_ES-sharvard-medium-MODEL_CARD.txt
+Martin Cooke, Maria Luisa Garcia Lecumberri and Vincent Aubanel (2013).
+Sharvard. LISTA Consortium. Edinburgh DataShare also credits Catherine
+Mayo. CC BY 3.0. The two speaker profiles read different interview roles.
+https://doi.org/10.7488/ds/133
+https://creativecommons.org/licenses/by/3.0/
+
+Italian / it_IT-paola-medium-MODEL_CARD.txt
+Paola, OHF Voice datasets, CC0.
+https://github.com/OHF-Voice/voice-datasets
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The French, Spanish and Italian models use the same English Hi-Fi TTS
+base described above. All four models have been quantized and divided
+into parts for this site. The short introductions for the public sampler
+are rendered from the site's own text with the corresponding models.
+No training recordings are distributed here.
+
 Dataset licences / Licenties van de datasets
 
-The three cited datasets use Creative Commons Attribution 4.0
-International (CC BY 4.0). The complete licence is in CC-BY-4.0.txt.
+The CC BY 4.0 datasets are identified above. The complete Creative
+Commons Attribution 4.0 International licence is in CC-BY-4.0.txt.
 https://creativecommons.org/licenses/by/4.0/
 https://creativecommons.org/licenses/by/4.0/legalcode.txt
 
