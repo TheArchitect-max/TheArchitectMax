@@ -517,7 +517,7 @@ const listenNow=()=>{
     } else restore(false);
     return {box, mix};
   }
-  const music = installMusic();
+  const music = mast ? installMusic() : null;
   const lang = ({fr:'fr-FR',de:'de-DE',es:'es-ES',it:'it-IT'})[window.readingCode] || t('en-GB', 'nl-NL');
   const journal = player.dataset.kind === 'journal';
   const synth = 'SpeechSynthesisUtterance' in window && window.speechSynthesis;
@@ -581,7 +581,7 @@ const listenNow=()=>{
   const sourceURL = readerURL;
   const localModule = !window.readingCode && sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=61bae2518848',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=041c413b35ea',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';
@@ -650,7 +650,8 @@ const listenNow=()=>{
   if(reader)reader.key.onclick=()=>el('toggle').click();
   const voiceKey = 'TAM.listen.v1.volume';
   const defaultVoice = .14;
-  let voiceLevel = storedLevel(voiceKey,defaultVoice);
+  const readVolume = () => reader ? storedLevel(voiceKey,defaultVoice) : defaultVoice;
+  let voiceLevel = readVolume();
   let voiceGain;
   function applyVoiceLevel() {
     showVoice?.(Math.round(100*voiceLevel));
@@ -1370,6 +1371,7 @@ const listenNow=()=>{
       return;
     }
     refreshVoices();
+    if (voices.length && el('status').textContent === noVoice) status(selectionNotice());
     render();
   });
   on(document,'listen:stop',() => stop());
@@ -1390,7 +1392,7 @@ const listenNow=()=>{
   site?.signal.addEventListener('abort',disposeReader,{once:true});
   on(window,'pageshow',evt => {
     if (!evt.persisted) return;
-    voiceLevel = storedLevel(voiceKey,defaultVoice);
+    voiceLevel = readVolume();
     applyVoiceLevel();
     initialise();
   });

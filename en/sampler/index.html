@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090705">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Load your own sounds onto eight pads and export one bar as a stereo WAV file. The full Billie studio, including multitrack export, remains private.">
 <title>Billie · Public sampler · TheArchitectMax</title>
 <link rel="icon" href="../../media/brand/touch.png">
@@ -20,7 +20,7 @@
 </div></header>
 <main class="wrap">
 <section class="hero">
-<div><div class="kicker" data-t="tag">Public sampler</div><h1>Billie</h1><p data-t="intro">Load your own sounds onto eight pads and export one bar as a stereo WAV file.</p><p data-billie-scope data-t="scope">The full Billie studio, including multitrack export, remains private.</p></div>
+<div><div class="kicker" data-t="tag">Public sampler</div><h1>Billie</h1><p data-say data-t="intro">Load your own sounds onto eight pads and export one bar as a stereo WAV file.</p><p data-say data-billie-scope data-t="scope">The full Billie studio, including multitrack export, remains private.</p><button class="text" type="button" id="readIntro" hidden></button> <span role="status" id="readNotice"></span></div>
 <img src="../../media/projects/billie.webp" alt="">
 </section>
 <noscript>Billie requires JavaScript. Enable JavaScript to play samples on this device.</noscript>
@@ -79,4 +79,5 @@
 <footer><span>© TheArchitectMax</span><a class="offline-copy" href="../../assets/sampler/Billie.html" download="Billie_Public_Sampler.html" data-t="offline">Save for offline use</a><a id="back" data-t="back" href="../index.html"></a><a id="corner" lang="en" translate="no" href="../kiddie-corner/index.html">Kiddie Corner</a><a id="paloma" href="../symbols/index.html">Paloma ↗︎</a></footer>
 </main>
 <script src="../../assets/sampler/instrument.js?v=8a89411006"></script>
+<script src="../../assets/sampler-reader.js?v=248d70d827"></script>
 </body></html>

@@ -490,3 +490,12 @@ header .media-popup .tam-music .tam-music-volume{width:auto;flex:1 1 calc(100% -
 @media (forced-colors:active){
  header .media-level input[type=range]{appearance:auto;background:none}
 }
+
+/* Standalone tools keep the play control in their introduction. */
+[data-inline-reader] {margin-block-start:.7rem;overflow-wrap:anywhere}
+[data-inline-reader] .lp-row {gap:.2rem .65rem}
+[data-inline-reader] .lp-kind {display:none}
+[data-inline-reader] .lp-options {display:flex;flex-wrap:wrap}
+[data-inline-reader] .lp-options label, [data-inline-reader] select {max-width:100%}
+[data-inline-reader] .lp-status:empty {display:none}
+[data-inline-reader] .lp-note {color:var(--lp-muted);font:inherit}
