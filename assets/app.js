@@ -204,6 +204,9 @@ function projectArt(id){
    if(external)a.rel='external';
    return a;
  };
+ const study=link('tabulae/','TABULAE');
+ if(study.pathname===location.pathname)study.setAttribute('aria-current','page');
+ groups.get(4)[1].splice(1,0,study);
  const mainIndex=groups.get(1);
  mainIndex[0]=link('project-index/',index);
  groups.set(17,[link('collection/wheel/',wheel,true),[]]);
@@ -386,11 +389,12 @@ function projectArt(id){
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'entrance1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='tabulae'?'3112tb1':file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'entrance1':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','project-index','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
  if(document.querySelector('main .project-stage') || ['index.html','project-index','collection','portfolio','interviews','assurance','search','applications','about','miniatures'].includes(path[0]))dictionaries.push(read('portfolio'));
+ if(document.querySelector('main [data-tabulae]'))dictionaries.push(read('tabulae'));
  if(document.querySelector('main [data-mg-copy]'))dictionaries.push(read('marginalia'));
  if(document.querySelector('[data-results-copy]'))dictionaries.push(read('results'));
  window.readingReady=Promise.all(dictionaries).then(data=>start(data.flat())).catch(()=>{
@@ -997,7 +1001,12 @@ function projectArt(id){
    function search(){
      const words=norm(projectQuery(input.value)).split(/\s+/).filter(Boolean);
      const count=tree.reduce((n,branch)=>n+visit(branch,words),0);
-     summary.hidden=!words.length;summary.querySelector('b').textContent=count;
+     const study=document.querySelector('main a.tb-entry');
+     if(study){
+       const key=norm(study.textContent+' John Dee Edward Kelley 1583');
+       study.hidden=!words.every(w=>hasTerm(key,w));
+     }
+     summary.hidden=!words.length||(!count&&study&&!study.hidden);summary.querySelector('b').textContent=count;
      summary.lastElementChild.hidden=count>0;
      clear.disabled=!input.value;
    }
