@@ -844,8 +844,8 @@ body .inline-player .tam-music-panel,body .inline-player .tam-music-notice:not(:
 @media screen{
  html{scroll-padding-top:100px}
  header#top{position:sticky;top:0;z-index:75;background:#080704fa}
- html body header#top .bar .allmenu>summary{display:flex;align-items:center;justify-content:center;min-height:44px;gap:.65rem;background:linear-gradient(112deg,#e1c892,#c7a466);border:1px solid #e6ca95;color:#170f06;font-size:.95rem;font-weight:650;padding:.55rem 1.2rem;border-radius:3px;letter-spacing:.02em;cursor:pointer;text-decoration:none}
- html body header#top .bar .allmenu>summary:hover,html body header#top .bar .allmenu[open]>summary{background:#f3dfb2}
+ html body header#top .bar .allmenu>summary{display:flex;align-items:center;justify-content:center;min-height:44px;gap:.65rem;background:transparent;border:1px solid #947747;color:#e4cc9a;font-size:.95rem;font-weight:650;padding:.55rem 1.2rem;border-radius:3px;letter-spacing:.02em;cursor:pointer;text-decoration:none}
+ html body header#top .bar .allmenu>summary:hover,html body header#top .bar .allmenu[open]>summary{background:#241c10;border-color:#e4cc9a;color:#f4e3bf}
  html body header#top .bar .allmenu>summary:before{display:none}
  html body header#top .bar .allmenu>summary span{display:inline}
  header#top .bar .directory{padding:1.55rem 0 2.5rem;overflow-y:auto;max-height:calc(100vh - 100%);max-height:calc(100dvh - 100%)}
