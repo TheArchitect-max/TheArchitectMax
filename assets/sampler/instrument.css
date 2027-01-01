@@ -22,6 +22,10 @@ header{border-bottom:1px solid var(--line);background:#070604}
 .brand img{width:1.68em;height:auto}
 nav{gap:1.55rem;font-size:.88rem}
 nav a{min-height:42px}
+#download,.offline-copy{min-height:44px;min-width:44px;justify-content:center;border:1px solid #634a30;border-radius:5px;padding:.45rem .8rem;background:#17120e}
+#download:hover,.offline-copy:hover{border-color:var(--gold);text-decoration:none}
+#download:active,.offline-copy:active{background:#302418}
+#download svg{pointer-events:none}
 nav select{padding:.35rem .5rem;font-weight:450}
 .hero{position:relative;isolation:isolate;padding:1.65rem 0 1.7rem;overflow:hidden}
 .hero div{width:61%}
@@ -112,7 +116,7 @@ footer span{margin-right:auto}
 @media(max-width:355px){.brand{font-size:1.06rem}.top nav{gap:.18rem}nav select{width:6.25rem;padding-inline:.15rem}.pad canvas{height:20px}.hero p{font-size:.81rem}.swing{gap:.26rem}.desk{--pad:8px}.tempo input{width:4rem}.swing input{width:48px}.actions,.transport{gap:.32rem}}
 @media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}.step.playing{border-color:Highlight}}
 .offline-copy{display:none}
-@media(max-width:600px){.offline-copy{display:inline-flex;order:-1;flex:0 0 100%;min-height:44px;padding:0 12px;border:1px solid var(--line);justify-content:center;border-radius:4px}footer{gap:.65rem 1rem}}
+@media(max-width:600px){.offline-copy{display:inline-flex;order:-1;flex:0 0 100%}footer{gap:.65rem 1rem}}
 @media(prefers-reduced-motion:reduce){.pad.hit,.pad:active:enabled{transform:none}}
 
 .hero .kicker{width:100%;line-height:1.55;overflow-wrap:anywhere}

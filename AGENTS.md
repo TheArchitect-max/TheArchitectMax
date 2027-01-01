@@ -29,10 +29,12 @@ Every existing project profile has a `#recorded-results` section, linked from it
 
 The publication-checks workflow validates only this static website using temporary test servers. It is not an application runtime and does not execute or qualify the underlying research projects. Its Chromium views emulate desktop and mobile layouts; they are not physical-device tests. Maintain six-language equivalence and verify deployed content before closing publication.
 
-## Kiddie Corner and the public sampler
+## Miniatures and the public sampler
 
-Kiddie Corner belongs to this static website. The public Billie sampler is a standalone tool. Its source, tests, downloads and release process must work with a checkout of this website alone. Keep the existing public name, the distinction from the full studio and the six translated scope statements. Do not fetch, bundle or publish private files, sample projects or credentials. Never write back to another product or make another product wait for a website check.
+Miniatures belongs to this static website. The public Billie sampler is a standalone tool. Its source, tests, downloads and release process must work with a checkout of this website alone. Keep the existing public name, the distinction from the full studio and the six translated scope statements. Do not fetch, bundle or publish private files, sample projects or credentials. Never write back to another product or make another product wait for a website check.
 
 Keep the browser and offline sampler on the same public script. Preserve the public project format and its dedicated file picker. An invalid import must leave the active project intact. Do not access shared browser storage, install background workers or synchronise projects with any other tool. Test with disposable files. Do not open a user's recovery data.
 
 Run the sampler checks in the website publication suite. They cover only public assets and have no authority over the studio's release. Do not import a private repository, run its tests or require access to another workspace to validate this website.
+
+Keep the native download links in the header and mobile footer synchronized. When the offline HTML changes, update both URLs in both page templates with the first ten hexadecimal digits of its SHA-256 digest in the query string. Preserve the suggested filename. Test each visible link with real browser input in all six languages. Verify the saved bytes against the public artifact and launch the actual download offline. A successful page load or a matching link alone does not establish a successful download.

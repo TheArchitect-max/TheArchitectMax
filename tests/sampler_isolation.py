@@ -91,12 +91,45 @@ async def exercise(page, lang, labels):
     return saved
 
 
+async def download_copy(page, selector, gesture, href, label, expected, destination):
+    link = page.locator(selector)
+    await expect(link).to_be_visible()
+    await expect(link).to_have_accessible_name(label)
+    await expect(link).to_have_attribute('download', DOWNLOAD)
+    await expect(link).to_have_attribute('target', '_blank')
+    await expect(link).to_have_attribute('rel', 'noopener')
+    require(await link.evaluate('el => el.href') == href, 'Unexpected offline URL')
+    box = await link.bounding_box()
+    require(box and min(box['width'], box['height']) >= 44, 'Small download target')
+    original = page.url
+    async with page.expect_download(timeout=30000) as waiting:
+        if gesture == 'tap':
+            await link.tap()
+        elif gesture == 'enter':
+            await link.press('Enter')
+        else:
+            await link.click()
+    item = await waiting.value
+    try:
+        require(item.suggested_filename == DOWNLOAD and item.url == href, 'Unexpected download')
+        await item.save_as(destination)
+        require(not await item.failure() and destination.read_bytes() == expected,
+                'Saved sampler differs from the published HTML')
+        require(page.url == original and len(page.context.pages) == 1, 'Download left the sampler')
+    finally:
+        await item.delete()
+
+
 async def check_sampler(browser, base, lang):
-    js, html = distribution()
+    js, _ = distribution()
+    expected = (ASSETS / 'Billie.html').read_bytes()
+    digest = hashlib.sha256(expected).hexdigest()
     labels = json.loads(re.search(r'const locales = (.*?\n});', js, re.S)[1])[lang]
     language = 'nl' if lang == 'nl' else 'en'
     path = f'{language}/sampler/index.html' + ('' if lang == language else '?lang=' + lang)
     root = base.rstrip('/') + '/'
+    artifact = urljoin(root, 'assets/sampler/Billie.html')
+    href = artifact + '?v=' + digest[:10]
     files = [path, 'assets/sampler-reader.js', 'assets/sampler/instrument.js', 'assets/sampler/instrument.css',
              'media/projects/billie.webp', 'media/brand/logo.png', 'media/brand/touch.png']
     permitted = {urljoin(root, f).split('?')[0] for f in files}
@@ -104,21 +137,25 @@ async def check_sampler(browser, base, lang):
 
     async def restrict(route):
         url = route.request.url.split('?')[0]
-        if url in allowed and route.request.method == 'GET':
+        is_download = not standalone and route.request.url == href
+        if (url in allowed or is_download) and route.request.method == 'GET':
             await route.continue_()
         else:
             caught.append('unexpected request')
             await route.abort()
 
     with tempfile.TemporaryDirectory() as tmp:
-        # The offline copy must work in an otherwise empty directory.
+        # Use the actual browser download. Never seed the offline test with a fixture.
         offline = Path(tmp) / DOWNLOAD
-        offline.write_text(html, encoding='utf-8')
-        for standalone in (False, True):
+        inputs = []
+        for mode in ('desktop', 'mobile', 'offline'):
+            standalone, mobile = mode == 'offline', mode == 'mobile'
             target = offline.as_uri() if standalone else urljoin(root, path)
             allowed = {target} if standalone else permitted
             ctx = await browser.new_context(offline=standalone, service_workers='block',
-                                            locale='en-US', accept_downloads=True)
+                                            locale='en-US', accept_downloads=True,
+                                            viewport={'width': 390 if mobile else 1440, 'height': 900},
+                                            is_mobile=mobile, has_touch=mobile)
             try:
                 await ctx.route('**/*', restrict)
                 page = await ctx.new_page()
@@ -130,10 +167,17 @@ async def check_sampler(browser, base, lang):
                     await page.locator('#lang').select_option(lang)
                     await expect(page.locator('a[href],script[src],link[rel=stylesheet]')).to_have_count(0)
                 else:
-                    await expect(page.locator('#download')).to_have_attribute('download', DOWNLOAD)
-                    href = await page.locator('#download').get_attribute('href')
-                    require(urljoin(target, href) == urljoin(root, 'assets/sampler/Billie.html'), 'Download path')
-                projects.append(await exercise(page, lang, labels))
+                    await expect(page.locator('#lang')).to_have_value(lang)
+                    actions = [('#download', 'tap'), ('.offline-copy', 'tap')] if mobile else [
+                        ('#download', 'click'), ('#download', 'enter')]
+                    for selector, gesture in actions:
+                        # Keep just one verified file for startup in a fresh, offline context.
+                        if offline.exists():
+                            offline.unlink()
+                        await download_copy(page, selector, gesture, href, labels['offline'], expected, offline)
+                        inputs.append([mode, selector, gesture])
+                if not mobile:
+                    projects.append(await exercise(page, lang, labels))
                 require(not await ctx.cookies(), 'Unexpected cookie')
                 require(await page.evaluate("""async () =>
                     !localStorage.length && !sessionStorage.length &&
@@ -142,4 +186,5 @@ async def check_sampler(browser, base, lang):
             finally:
                 await ctx.close()
     require(not caught and projects[0] == projects[1], 'Unexpected request, error or offline project drift')
-    return dict(lang=lang, status='PASS', project_sha256=hashlib.sha256(projects[0]).hexdigest())
+    return dict(lang=lang, status='PASS', downloads=inputs, html_sha256=digest,
+                project_sha256=hashlib.sha256(projects[0]).hexdigest())
