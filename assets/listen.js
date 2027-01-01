@@ -581,7 +581,7 @@ const listenNow=()=>{
   const sourceURL = readerURL;
   const localModule = sourceURL && /^https?:/.test(sourceURL) &&
     new URL(sourceURL).origin === location.origin
-    ? new URL('neural/synth.js?v=f76a04ca1664',sourceURL).href : null;
+    ? new URL('neural/synth.js?v=9fd4316f003d',sourceURL).href : null;
   const Context = window.AudioContext || window.webkitAudioContext;
   const builtin = localModule && Context && window.Worker && window.WebAssembly &&
     window.DecompressionStream ? 'builtin:'+lang : '';

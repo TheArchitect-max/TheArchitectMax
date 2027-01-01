@@ -52,13 +52,13 @@ async def check_portal(page, prefix, suffix, lang, width):
     await nav.locator('#section-1').click()
     await page.wait_for_url(prefix + 'project-index/index.html' + suffix)
     await page.evaluate('async () => {await window.readingReady}')
-    assert await page.locator('.project-tree .leaf').count() == 180
+    assert await page.locator('.project-tree .leaf').count() == 194
     cover = page.locator('#projects .section-art img')
     await cover.evaluate('img=>img.decode()')
     assert await cover.is_visible()
     assert await page.locator('.names-wheel-entry a').evaluate('a=>a.href') == urljoin(
         prefix, 'collection/wheel/index.html' + suffix)
-    for name in ('Iona', 'Chiara', 'Edith', 'Imogen', 'Linnea', 'Tessa'):
+    for name in ('Iona', 'Chiara', 'Edith', 'Imogen', 'Linnea', 'Tessa', 'Bianca', 'Camille', 'Elsie', 'Esther', 'Frances', 'Jasmine', 'Judith', 'Margaret', 'Naomi', 'Nell', 'Olga', 'Renata', 'Ruth', 'Willa'):
         await page.locator('#tree-query').fill(name)
         leaf = page.locator('.project-tree .leaf:visible')
         assert await leaf.count() == 1, (name, lang, width)

@@ -37,6 +37,16 @@ PORTFOLIO_SIGNATURES = {
     'it': '4a4783c9cd2cd876',
 }
 
+STUDY_TITLES = ('Elsie.', 'Margaret.', 'Ruth.', 'Nell.', 'Esther.', 'Camille.', 'Jasmine.', 'Frances.', 'Olga.', 'Naomi.', 'Judith.', 'Willa.', 'Bianca.', 'Renata.')
+STUDY_SIGNATURES = {
+    "en": "4ebcacab8bc31e3b",
+    "nl": "65752d53e184227e",
+    "de": "ff1e46dee5c7d25a",
+    "fr": "164ab27f0ff46ec1",
+    "es": "326e3ae99fce1152",
+    "it": "2e61a6edc3b10c1a"
+}
+
 # Use the production sentence boundaries. Preserve the browser's real layout,
 # translation, audio context, WebAssembly engine, worker and audio playback.
 SOURCE = (ROOT / 'assets/listen.js').read_text(encoding='utf-8')
@@ -91,6 +101,8 @@ def pronunciations(lang):
     assert hashlib.sha256(sample).hexdigest()[:16] == TITLE_SIGNATURES[lang], lang
     portfolio = b''.join(base64.b64decode(v) for title in PORTFOLIO_TITLES for v in entries[title])
     assert hashlib.sha256(portfolio).hexdigest()[:16] == PORTFOLIO_SIGNATURES[lang], lang
+    studies = b''.join(base64.b64decode(v) for title in STUDY_TITLES for v in entries[title])
+    assert hashlib.sha256(studies).hexdigest()[:16] == STUDY_SIGNATURES[lang], lang
     return entries.keys()
 
 
@@ -138,6 +150,23 @@ async def check_narration(browser, base, lang, smoke=False):
                 assert data['parts'] and all(s in entries for s in data['parts']), ('pronunciation', path)
                 count += len(data['parts'])
                 records[path] = await measure(page, session)
+                if path in ('search/index.html', 'assurance/source-review/index.html'):
+                    # Check the displayed set before pagination can hide a result.
+                    field = page.locator('main input[type=search]').first
+                    for title in STUDY_TITLES:
+                        name = title[:-1]
+                        await field.fill(name)
+                        rows = page.locator('main [data-entry]:visible')
+                        if path == 'search/index.html':
+                            expected = {prefix + part + '/index.html' + suffix for part in (
+                                'collection/' + name.lower(), 'interviews/' + name.lower(),
+                                'collection/' + name.lower() + '/display', 'collection/' + name.lower() + '/factsheet')}
+                            actual = await rows.evaluate_all('rows => rows.map(a => a.href)')
+                            assert len(actual) == 4 and set(actual) == expected, (lang, path, name, actual)
+                        else:
+                            assert await rows.count() == 1, (lang, path, name)
+                            assert await rows.first.get_attribute('id') == 'record-' + name.lower()
+                    await field.fill('')
                 if records[path] and any(entry[-1] for entry in records[path]):
                     print('ZOOM_CHECK', lang, path, next(r[-1][:2] for r in records[path] if r[-1]), flush=True)
         finally:
