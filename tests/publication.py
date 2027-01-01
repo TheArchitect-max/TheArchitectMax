@@ -13,6 +13,20 @@ WORKS=json.loads((ROOT/'assets/editions/en.json').read_text())['works']
 LABELS={'tab':['Results','Resultaten','Ergebnisse','Résultats','Resultados','Risultati'], 'title':['Results and evidence','Resultaten en bewijs','Ergebnisse und Nachweise','Résultats et preuves','Resultados y pruebas','Risultati e prove']}
 LANGS=['en','nl','de','fr','es','it']
 TRANSLATIONS={lang:dict(json.loads((ROOT/f'assets/languages/{lang}-results.json').read_text())) for lang in LANGS[2:]}
+def check_project_sequence():
+    """Follow the directory order once, including the wrap in both directions."""
+    for root in ('en', 'nl'):
+        directory = (ROOT / root / 'project-index/index.html').read_text()
+        order = re.findall(r'href="[.][.]/collection/([^/]+)/index.html" class="leaf"', directory)
+        assert len(order) == len(WORKS) and set(order) == set(WORKS), root
+        for i, slug in enumerate(order):
+            expected = [order[i - 1], order[(i + 1) % len(order)]]
+            for template in ('collection/{}', 'collection/{}/display', 'collection/{}/factsheet', 'interviews/{}'):
+                page = ROOT / root / template.format(slug) / 'index.html'
+                nav = page.read_text().split('class="browse-next">', 1)[1].split('</nav>', 1)[0]
+                assert re.findall('collection/([^/]+)/index.html', nav) == expected, page
+
+check_project_sequence()
 EXPECTED_SUMMARIES={}
 for slug in WORKS:
     for lang in LANGS:
@@ -76,6 +90,9 @@ async def check_page(page,base,slug,view,lang,width):
     assert state['tabs'][-1]['text']==LABELS['tab'][LANGS.index(lang)],('result tab translation',state['tabs'][-1]['text'])
     assert '#recorded-results' in state['tabs'][-1]['href'],'result route'
     if lang not in ['en','nl']: assert 'lang='+lang in state['tabs'][-1]['href'],'language persistence'
+    if lang not in ('en', 'nl') and view in ('profile', 'interview'):
+        labels = await page.locator('main .result-date, main .intro .note').all_text_contents()
+        assert all('Publication review' not in s and 'An editorial Q&A developed with AI assistance' not in s for s in labels), ('untranslated review label', slug, lang)
     for img in state['imgs']:assert img['ok'],('image',img['src'])
     if slug=='iona':
         assert state['gapLinks'],'missing bounded-pilot entry'
