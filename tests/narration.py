@@ -150,6 +150,23 @@ async def check_narration(browser, base, lang, smoke=False):
                 assert data['parts'] and all(s in entries for s in data['parts']), ('pronunciation', path)
                 count += len(data['parts'])
                 records[path] = await measure(page, session)
+                if path in ('search/index.html', 'assurance/source-review/index.html'):
+                    # Check the displayed set before pagination can hide a result.
+                    field = page.locator('main input[type=search]').first
+                    for title in STUDY_TITLES:
+                        name = title[:-1]
+                        await field.fill(name)
+                        rows = page.locator('main [data-entry]:visible')
+                        if path == 'search/index.html':
+                            expected = {prefix + part + '/index.html' + suffix for part in (
+                                'collection/' + name.lower(), 'interviews/' + name.lower(),
+                                'collection/' + name.lower() + '/display', 'collection/' + name.lower() + '/factsheet')}
+                            actual = await rows.evaluate_all('rows => rows.map(a => a.href)')
+                            assert len(actual) == 4 and set(actual) == expected, (lang, path, name, actual)
+                        else:
+                            assert await rows.count() == 1, (lang, path, name)
+                            assert await rows.first.get_attribute('id') == 'record-' + name.lower()
+                    await field.fill('')
                 if records[path] and any(entry[-1] for entry in records[path]):
                     print('ZOOM_CHECK', lang, path, next(r[-1][:2] for r in records[path] if r[-1]), flush=True)
         finally:

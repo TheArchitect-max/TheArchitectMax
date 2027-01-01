@@ -790,15 +790,17 @@ function projectArt(id){
       while(text.nextNode())words.push(text.currentNode.data);
       return {node,label:norm(words.join(' '))};
     });
-    // Project links identify exact records. Match case studies by their linked projects.
-    const reviews=!!box.querySelector('.review-list'), studies=!!box.querySelector('.combo-list');
+    // Match a full project name by its destination, even when it is also a
+    // common word in the visitor's language, as in Italian “nell’esempio”.
     const byProject=new Map();
-    if(reviews||studies)for(const item of all){
-      const ids=reviews?[item.node.id.replace(/^record-/,'')]:
-        $$('a[href]',item.node).map(a=>new URL(a.href).pathname.match(/\/collection\/([a-z0-9-]+)\/index[.]html$/)?.[1]).filter(Boolean);
-      for(const id of ids){
-        if(!byProject.has(id))byProject.set(id,new Set());
-        byProject.get(id).add(item);
+    for(const item of all){
+      const target=item.node, id=target.id.match(/^(?:record|identity)-([a-z]+)$/)?.[1];
+      const links=target.matches('a[href]')?[target]:$$('a[href]',target);
+      const ids=id?[id]:links.map(a=>a.pathname.match(/\/(?:collection|interviews)\/([a-z]+)\/(?:(?:display|factsheet)\/)?index[.]html$/)?.[1]);
+      for(const slug of ids){
+        if(!projectNames.has(slug))continue;
+        if(!byProject.has(slug))byProject.set(slug,new Set());
+        byProject.get(slug).add(item);
       }
     }
     const exhibit=$('select.ex-filter',box);
@@ -816,7 +818,7 @@ function projectArt(id){
     function show(move=false,followBook=false){
       const terms=norm(projectQuery(field?.value||'')).split(/\s+/), group=menu?.value;
       const issueQuery=box.querySelector('.essays') && /^(?:(?:journal|diario)\s+)?[0-9]{1,3}$/.test(terms.join(' '));
-      const exact=terms.length===1 && ((reviews&&location.hash==='#records')||(studies&&location.hash==='#study-links')) && byProject.get(terms[0]);
+      const exact=terms.length===1 && byProject.get(terms[0]);
       const view=exhibit?.value;
       const matches=all.filter(x=>(!view||(view==='tests'?x.node.dataset.exTest==='true':x.node.dataset.exKind===view))&&(!group||(x.node.dataset.fields ? x.node.dataset.fields.split(" ").includes(group) : x.node.dataset.group===group))&&(exact?exact.has(x):issueQuery?Number(x.node.dataset.number)===Number(terms.at(-1)):terms.every(w=>hasTerm(x.label,w))));
       const n=matches.length,total=Math.ceil(n/max);
@@ -1030,7 +1032,11 @@ function projectArt(id){
    const tree=select(document,'.sector').map(n=>entry(n));
    function visit(branch,words){
      const n=branch.node;
-     const count=branch.items?branch.items.reduce((c,sub)=>c+visit(sub,words),0):Number(words.every(w=>hasTerm(branch.key,w)));
+     const count=branch.items?branch.items.reduce((c,sub)=>c+visit(sub,words),0):Number(
+       words.length===1&&projectNames.has(words[0])
+         ? n.pathname.endsWith('/collection/'+words[0]+'/index.html')
+         : words.every(w=>hasTerm(branch.key,w))
+     );
      n.hidden=!count;
      if(branch.items){
        if(n.open!==Boolean(words.length&&count))n.open=Boolean(words.length&&count);
@@ -1044,7 +1050,7 @@ function projectArt(id){
      const study=document.querySelector('main a.tb-entry');
      if(study){
        const key=norm(study.textContent+' John Dee Edward Kelley 1583');
-       study.hidden=!words.every(w=>hasTerm(key,w));
+       study.hidden=(words.length===1&&projectNames.has(words[0]))||!words.every(w=>hasTerm(key,w));
      }
      summary.hidden=!words.length||(!count&&study&&!study.hidden);summary.querySelector('b').textContent=count;
      summary.lastElementChild.hidden=count>0;
