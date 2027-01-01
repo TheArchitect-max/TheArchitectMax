@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from portal import check_portal
+from wheel_navigation import check_wheel
 from zoom import WATCH, measure, report_zoom
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -188,6 +189,7 @@ async def check_narration(browser, base, lang, smoke=False):
                 break
             await page.wait_for_timeout(150)
         assert frames, ('no speech signal', lang)
+        wheel = await check_wheel(page, prefix, suffix, lang)
         await page.close()
         page = await ctx.new_page()
         await page.goto(prefix + 'sampler/index.html' + suffix)
@@ -206,6 +208,6 @@ async def check_narration(browser, base, lang, smoke=False):
         output.mkdir(exist_ok=True)
         zoom = report_zoom(records, lang, routes + ['sampler/index.html'], output)
         return dict(status='FAIL' if zoom['failures'] else 'PASS', zoom=zoom, lang=lang, pages=len(routes) + 1,
-                    fragments=count, wheel_frames=frames, illustrated_pages=art_pages)
+                    fragments=count, wheel_frames=frames, wheel=wheel, illustrated_pages=art_pages)
     finally:
         await ctx.close()
