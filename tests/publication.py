@@ -76,6 +76,9 @@ async def check_page(page,base,slug,view,lang,width):
     assert state['tabs'][-1]['text']==LABELS['tab'][LANGS.index(lang)],('result tab translation',state['tabs'][-1]['text'])
     assert '#recorded-results' in state['tabs'][-1]['href'],'result route'
     if lang not in ['en','nl']: assert 'lang='+lang in state['tabs'][-1]['href'],'language persistence'
+    if lang not in ('en', 'nl') and view in ('profile', 'interview'):
+        labels = await page.locator('main .result-date, main .intro .note').all_text_contents()
+        assert all('Publication review' not in s and 'An editorial Q&A developed with AI assistance' not in s for s in labels), ('untranslated review label', slug, lang)
     for img in state['imgs']:assert img['ok'],('image',img['src'])
     if slug=='iona':
         assert state['gapLinks'],'missing bounded-pilot entry'
