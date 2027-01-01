@@ -426,7 +426,7 @@ function projectArt(id){
  else if(path[0]==='interviews'&&path.length>2)bundle='talk'+(1+[...'ceims'].filter(x=>path[1][0]>=x).length);
  else if(path[0]==='collection'&&path.length>=3)bundle='work';
  else if(['journal','search','interviews','collection'].includes(path[0]))bundle='browse';
- const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='tabulae'?'20270101tb2':file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'portfolio180a':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
+ const read=file=>fetch(new URL(opt+'-'+file+'.json?edition='+(file==='tabulae'?'20270101tb2':file==='results'?'palomadividers':file==='marginalia'?'2812mg1':file==='portfolio'?'review180b':file==='common'||file==='paths'?'2712r31':file==='more'?'2712r30':'2612r21'),base),{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'default'}).then(r=>{if(!r.ok)throw Error('Missing reading edition');return r.json()});
  const dictionaries=bundle==='paths'?[read('common'),read('update'),read(bundle)]:[read('common'),read(bundle),read('update')];
  if(['observatory','contribution','search'].includes(path[0]))dictionaries.push(read('research'));
  if(['compare','contribution','interviews','journal','index.html','project-index','search'].includes(path[0]) && path.length<=2)dictionaries.push(read('editorial'));
@@ -456,7 +456,7 @@ function projectArt(id){
  const query=new URLSearchParams(location.search);
  const lang=query.get('lang'), code=['de','fr','it','es'].includes(lang)?lang:document.documentElement.lang.slice(0,2);
  if(!['nl','en','de','fr','es','it'].includes(code))return;
- const load=fetch(new URL('editions/'+code+'.json?v=portfolio180a',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
+ const load=fetch(new URL('editions/'+code+'.json?v=review180b',entry),{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('edition');return r.json()}).catch(()=>null);
  window.readingReady=Promise.all([window.readingReady,load]).then(([,data])=>{
   if(!data||document.documentElement.lang.slice(0,2)!==code||data.lang!==code)return;
   const {ui:t,works}=data;
