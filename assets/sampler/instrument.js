@@ -424,13 +424,14 @@ const locales = {
 };
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
-const fileMode = !$('download');
+const languageTag = code => code==='en' ? 'en-US' : code;
 const clamp = (x,min,max) => Math.min(max,Math.max(min,x));
 const num = n => String(n+1).padStart(2,'0');
 const hasLang = lang => Object.prototype.hasOwnProperty.call(locales,lang);
-let lang = new URLSearchParams(location.search).get('lang');
-if (!hasLang(lang)) lang=fileMode ? navigator.language.slice(0,2) : document.documentElement.lang;
-if (!hasLang(lang)) lang='en';
+// The English entry and every standalone copy start in US English.
+const entryLanguage = document.documentElement.lang==='nl' ? 'nl' : 'en';
+const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+let lang = requested==='en-us' ? 'en' : hasLang(requested) ? requested : entryLanguage;
 let words=locales[lang], message='ready';
 function status(key){message=key;$('status').textContent=words[key];}
 function label(node,str){node.title=str;node.setAttribute('aria-label',str);}
@@ -442,7 +443,7 @@ const exists=()=>pads.some(Boolean);
 const press=(node,on)=>node.setAttribute('aria-pressed',String(!!on));
 const listen=(id,event,fn)=>$(id).addEventListener(event,fn);
 function localize(){
- words=locales[lang];$('lang').value=lang;document.documentElement.lang=lang;
+ words=locales[lang];$('lang').value=lang;document.documentElement.lang=languageTag(lang);
  document.title='Billie · '+words.tag+' · TheArchitectMax';
  document.querySelector('meta[name=description]').content=words.intro+' '+words.scope;
  all('[data-t]').forEach(n=>n.textContent=words[n.dataset.t]);
@@ -452,7 +453,7 @@ function localize(){
   const base='../../'+(lang==='nl'?'nl':'en')+'/', tail=['en','nl'].includes(lang)?'':'?lang='+lang;
   if($('corner')){
    $('corner').href=base+'miniatures/index.html'+tail;
-   $('corner').lang=lang;
+   $('corner').lang=languageTag(lang);
    $('corner').textContent=({en:'Miniatures',nl:'Miniaturen',fr:'Miniatures',de:'Miniaturen',es:'Miniaturas',it:'Miniature'})[lang];
   }
   for(const [id,path] of Object.entries({home:'',back:'project-index/',profile:'collection/billie/',paloma:'symbols/'}))$(id).href=base+path+'index.html'+tail;
@@ -529,7 +530,7 @@ function draw(c,p,mini=false){
  }
  if(!mini){g.fillStyle='#ffe0a6';g.fillRect(x0,0,2,h);g.fillRect(x1-2,0,2,h);}
 }
-function time(n){return (n/rate).toLocaleString(lang,{minimumFractionDigits:3,maximumFractionDigits:3})+' s';}
+function time(n){return (n/rate).toLocaleString(languageTag(lang),{minimumFractionDigits:3,maximumFractionDigits:3})+' s';}
 function selection(){
  const p=pads[selected];
  for(const prop of edits){

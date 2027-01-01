@@ -55,8 +55,18 @@ async def save(page):
     return project
 
 
-async def exercise(page, lang, labels):
+async def check_language(page, lang):
+    tag = 'en-US' if lang == 'en' else lang
+    await expect(page.locator('html')).to_have_attribute('lang', tag)
     await expect(page.locator('#lang')).to_have_value(lang)
+    first = page.locator('#lang option').first
+    await expect(first).to_have_attribute('value', 'en')
+    await expect(first).to_have_attribute('lang', 'en-US')
+    await expect(first).to_have_text('English (US)')
+
+
+async def exercise(page, lang, labels):
+    await check_language(page, lang)
     await expect(page.locator('[data-billie-scope]')).to_be_visible()
     await expect(page.locator('[data-billie-scope]')).to_have_text(labels['scope'])
     await expect(page.locator('#session')).to_have_attribute('accept', '.billie')
@@ -69,6 +79,8 @@ async def exercise(page, lang, labels):
     audio = silence()
     await page.locator('#files').set_input_files(dict(name='silence.wav', mimeType='audio/wav', buffer=audio))
     await page.locator('#steps .step').first.click()
+    if lang == 'en':
+        await expect(page.locator('#duration')).to_have_text('0.250 s')
     saved = await save(page)
     end = 8 + int.from_bytes(saved[4:8], 'big')
     require(saved[:4] == b'BILL' and saved[end:] == audio, 'Unexpected project payload')
@@ -153,7 +165,8 @@ async def check_sampler(browser, base, lang):
             target = offline.as_uri() if standalone else urljoin(root, path)
             allowed = {target} if standalone else permitted
             ctx = await browser.new_context(offline=standalone, service_workers='block',
-                                            locale='en-US', accept_downloads=True,
+                                            locale='nl-NL' if lang == 'en' else 'fr-FR',
+                                            accept_downloads=True,
                                             viewport={'width': 390 if mobile else 1440, 'height': 900},
                                             is_mobile=mobile, has_touch=mobile)
             try:
@@ -164,10 +177,12 @@ async def check_sampler(browser, base, lang):
                 page.on('dialog', lambda d: d.accept())
                 await page.goto(target)
                 if standalone:
+                    await check_language(page, 'en')
+                    await expect(page.locator('[data-t="tag"]')).to_have_text('Public sampler')
                     await page.locator('#lang').select_option(lang)
                     await expect(page.locator('a[href],script[src],link[rel=stylesheet]')).to_have_count(0)
                 else:
-                    await expect(page.locator('#lang')).to_have_value(lang)
+                    await check_language(page, lang)
                     actions = [('#download', 'tap'), ('.offline-copy', 'tap')] if mobile else [
                         ('#download', 'click'), ('#download', 'enter')]
                     for selector, gesture in actions:
@@ -186,5 +201,5 @@ async def check_sampler(browser, base, lang):
             finally:
                 await ctx.close()
     require(not caught and projects[0] == projects[1], 'Unexpected request, error or offline project drift')
-    return dict(lang=lang, status='PASS', downloads=inputs, html_sha256=digest,
+    return dict(lang=lang, status='PASS', offline_default='en-US', downloads=inputs, html_sha256=digest,
                 project_sha256=hashlib.sha256(projects[0]).hexdigest())
