@@ -103,7 +103,7 @@ function pcm(chunks,volume) {
 }
 const scalar = n => new ort.Tensor('int64',BigInt64Array.of(BigInt(n)),[1]);
 // The original lexicon remains available even if an update cannot load.
-const revisions={"en":"699580c306b6","nl":"c4e658b3d824","de":"ce53b9c2169c","fr":"9c6e5e8a5bc4","es":"b3e2a7553f86","it":"cfd0ab141324"};
+const revisions={"en":"c5ca32fd9bf2","nl":"da1fc867cece","de":"a5285ded6430","fr":"41aa3d73c82f","es":"c12b5b010c3c","it":"eb9eda11b1db"};
 async function pronunciation(v,text) {
   if (Object.hasOwn(v.lexicon,text)) return v.lexicon[text];
   if (!Object.hasOwn(revisions,v.code)) throw Error('Unknown passage');

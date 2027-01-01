@@ -52,14 +52,18 @@ async def check_portal(page, prefix, suffix, lang, width):
     await nav.locator('#section-1').click()
     await page.wait_for_url(prefix + 'project-index/index.html' + suffix)
     await page.evaluate('async () => {await window.readingReady}')
-    assert await page.locator('.project-tree .leaf').count() == 175
+    assert await page.locator('.project-tree .leaf').count() == 180
     cover = page.locator('#projects .section-art img')
     await cover.evaluate('img=>img.decode()')
     assert await cover.is_visible()
     assert await page.locator('.names-wheel-entry a').evaluate('a=>a.href') == urljoin(
         prefix, 'collection/wheel/index.html' + suffix)
-    await page.locator('#tree-query').fill('Iona')
-    assert await page.locator('.project-tree .leaf:visible').count() == 1
+    for name in ('Iona', 'Chiara', 'Edith', 'Imogen', 'Linnea', 'Tessa'):
+        await page.locator('#tree-query').fill(name)
+        leaf = page.locator('.project-tree .leaf:visible')
+        assert await leaf.count() == 1, (name, lang, width)
+        assert await leaf.evaluate('a=>a.href') == urljoin(
+            prefix, 'collection/' + name.lower() + '/index.html' + suffix)
     await page.locator('#tree-clear').click()
     await page.locator('.allmenu summary').click()
     await page.locator('#section-13').click()
