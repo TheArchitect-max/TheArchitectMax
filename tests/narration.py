@@ -37,6 +37,16 @@ PORTFOLIO_SIGNATURES = {
     'it': '4a4783c9cd2cd876',
 }
 
+STUDY_TITLES = ('Elsie.', 'Margaret.', 'Ruth.', 'Nell.', 'Esther.', 'Camille.', 'Jasmine.', 'Frances.', 'Olga.', 'Naomi.', 'Judith.', 'Willa.', 'Bianca.', 'Renata.')
+STUDY_SIGNATURES = {
+    "en": "4ebcacab8bc31e3b",
+    "nl": "65752d53e184227e",
+    "de": "ff1e46dee5c7d25a",
+    "fr": "164ab27f0ff46ec1",
+    "es": "326e3ae99fce1152",
+    "it": "2e61a6edc3b10c1a"
+}
+
 # Use the production sentence boundaries. Preserve the browser's real layout,
 # translation, audio context, WebAssembly engine, worker and audio playback.
 SOURCE = (ROOT / 'assets/listen.js').read_text(encoding='utf-8')
@@ -91,6 +101,8 @@ def pronunciations(lang):
     assert hashlib.sha256(sample).hexdigest()[:16] == TITLE_SIGNATURES[lang], lang
     portfolio = b''.join(base64.b64decode(v) for title in PORTFOLIO_TITLES for v in entries[title])
     assert hashlib.sha256(portfolio).hexdigest()[:16] == PORTFOLIO_SIGNATURES[lang], lang
+    studies = b''.join(base64.b64decode(v) for title in STUDY_TITLES for v in entries[title])
+    assert hashlib.sha256(studies).hexdigest()[:16] == STUDY_SIGNATURES[lang], lang
     return entries.keys()
 
 
