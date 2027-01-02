@@ -110,7 +110,7 @@ async def check_page(page,base,slug,view,lang,width):
             target=page.locator('#recorded-results a[hreflang]')
             assert await target.get_attribute('hreflang')==lang,('Observatory language',lang)
             assert await target.get_attribute('href')==f'https://thearchitectmax-observatory.vicodinzanax.chatgpt.site/{lang}/#verify',('Observatory route',lang)
-            assert all(value in state['result'] for value in ('R64','756','R65','795','R66','808','R67','819','R68','842','R69','866')),('release history',lang)
+            assert all(value in state['result'] for value in ('R64','756','R65','795','R66','808','R67','819','R68','842','R69','866','R70','903')),('release history',lang)
     elif view=='display':
         choices=page.locator('.ex-control');assert await choices.count()==2,'scene choices'
         for i in [0,1]:
@@ -147,11 +147,11 @@ async def check_directory(browser,base,lang):
         assert await page.locator('[data-result-row][data-status="recorded"], [data-result-row][data-status="historical"]').count()==PUBLISHED_COUNT,'published directory coverage'
         assert str(PUBLISHED_COUNT) in await page.locator('[data-result-count]').inner_text(),'published filter count'
         await page.locator('.result-controls select').select_option('')
-        for query in ('Phoebe','Observatory','R68','R69'):
+        for query in ('Phoebe','Observatory','R68','R69','R70'):
             await page.locator('.result-controls input').fill(query)
             row=page.locator('[data-result-row="phoebe"]')
             assert await row.is_visible(),('Phoebe directory search',lang,width,query)
-            assert 'Observatory R69' in await row.inner_text(),('Phoebe release',lang)
+            assert 'Observatory R70' in await row.inner_text(),('Phoebe release',lang)
             assert await row.locator('time').inner_text()=='2027-01-02',('Phoebe date',lang)
         await page.locator('.result-controls input').fill('BIND AI')
         assert await page.locator('[data-result-row]:visible').count()==1,'alias search'
