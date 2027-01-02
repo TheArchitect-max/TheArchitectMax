@@ -106,6 +106,11 @@ async def check_page(page,base,slug,view,lang,width):
         assert len(state['result'])>100,'empty record'
         assert state['summaries']==EXPECTED_SUMMARIES[(slug,lang)],('result text/translation differs from approved source',slug,lang)
         assert not state['resultClipped'],'result content exceeds its card'
+        if slug=='phoebe':
+            target=page.locator('#recorded-results a[hreflang]')
+            assert await target.get_attribute('hreflang')==lang,('Observatory language',lang)
+            assert await target.get_attribute('href')==f'https://thearchitectmax-observatory.vicodinzanax.chatgpt.site/{lang}/#verify',('Observatory route',lang)
+            assert all(value in state['result'] for value in ('R64','756','R65','795','R66','808','R67','819')),('release history',lang)
     elif view=='display':
         choices=page.locator('.ex-control');assert await choices.count()==2,'scene choices'
         for i in [0,1]:
@@ -142,6 +147,12 @@ async def check_directory(browser,base,lang):
         assert await page.locator('[data-result-row][data-status="recorded"], [data-result-row][data-status="historical"]').count()==PUBLISHED_COUNT,'published directory coverage'
         assert str(PUBLISHED_COUNT) in await page.locator('[data-result-count]').inner_text(),'published filter count'
         await page.locator('.result-controls select').select_option('')
+        for query in ('Phoebe','Observatory'):
+            await page.locator('.result-controls input').fill(query)
+            row=page.locator('[data-result-row="phoebe"]')
+            assert await row.is_visible(),('Phoebe directory search',lang,width,query)
+            assert 'Observatory R67' in await row.inner_text(),('Phoebe release',lang)
+            assert await row.locator('time').inner_text()=='2027-01-02',('Phoebe date',lang)
         await page.locator('.result-controls input').fill('BIND AI')
         assert await page.locator('[data-result-row]:visible').count()==1,'alias search'
         assert await page.locator('[data-result-row="iona"]').is_visible(),'alias maps to Iona'
@@ -157,9 +168,13 @@ async def check_directory(browser,base,lang):
         await page.evaluate('async()=>{await window.readingReady}')
         assert await page.locator('[data-result-row="iona"]').is_visible(),'direct paginated anchor'
         await page.locator('[data-result-row="iona"] .result-open').click()
+        # A same-document visit fetches HTML before it swaps the translation
+        # promise. Wait for the new route before awaiting that page's edition.
+        await page.wait_for_url('**/collection/iona/index.html*#recorded-results',timeout=15000)
+        await page.locator('#result-heading').wait_for(state='visible')
         await page.evaluate('async()=>{await window.readingReady}')
         assert '#recorded-results' in page.url,'result navigation'
-        assert await page.locator('#result-heading').inner_text()==LABELS['title'][LANGS.index(lang)]
+        assert await page.locator('#result-heading').inner_text()==LABELS['title'][LANGS.index(lang)],('directory result title',lang,width)
         if lang not in ['en','nl']: assert 'lang='+lang in page.url,'directory language persistence'
         # A tall mobile card can exceed the viewport. Expand only capture height
         # so the browser paints the whole card; preserve the tested layout width.
