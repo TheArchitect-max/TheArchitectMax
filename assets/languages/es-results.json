@@ -1840,12 +1840,12 @@
     "Las dos ejecuciones usan la misma batería. Son modelos numéricos acotados, sin confirmación empírica de una teoría física."
   ],
   [
-    "The retained audit passed 756 existing automated tests in each of two runs. Additional internal checks identified six unresolved defects.",
-    "La auditoría conservada superó 756 pruebas automatizadas existentes en cada una de dos ejecuciones. Las comprobaciones internas adicionales identificaron seis defectos sin resolver."
+    "Phoebe is the project behind scientific literature monitoring in Observatory. On December 29, 2026, 756 tests passed in each of two R64 runs. Additional checks revealed six problems, including outdated articles that still counted after a correction.",
+    "Phoebe es el proyecto de seguimiento de la literatura científica de Observatory. El 29 de diciembre de 2026, en R64 se superaron 756 pruebas en cada una de dos ejecuciones. Otras comprobaciones revelaron seis problemas. Por ejemplo, algunos artículos seguían contando por error después de una corrección."
   ],
   [
-    "The passing test suite does not close the audit findings. Corrections, browser checks, user comprehension and commercial demand remain unverified.",
-    "Superar el conjunto de pruebas no resuelve los hallazgos de la auditoría. Siguen sin verificarse las correcciones, las comprobaciones del navegador, la comprensión de los usuarios y la demanda comercial."
+    "These counts cover Observatory as a whole. We still need to check whether researchers understand the results and can trace topics to their sources. Physical phone tests and evidence of market demand are also missing.",
+    "Las cifras abarcan todo Observatory. Falta comprobar si los investigadores entienden los resultados y pueden rastrear los temas hasta sus fuentes. También faltan pruebas en teléfonos físicos y datos sobre la demanda comercial."
   ],
   [
     "Retained results record agreement on 169 synthetic reference cases, with 11 passing tests and four deliberately incorrect rules detected.",
@@ -2093,5 +2093,8 @@
   ],
   ["On 21 December, the initial search test scored 61 of 100 and a later set scored 55 of 60. On 30 December, a separate test of the offline edition found a requested symbol in the first five results for 68 of 100 queries. The target was 80.","El 21 de diciembre, la primera prueba de búsqueda obtuvo 61 aciertos de 100 y otra posterior, 55 de 60. El 30 de diciembre, en una prueba distinta de la versión sin conexión, 68 de 100 consultas mostraron un símbolo buscado entre los cinco primeros resultados. El objetivo era 80."],
   ["I reviewed the saved test results. After removing 22 repeated queries, 46 of the remaining 78 gave an accepted result in the first five.","Revisé los resultados guardados. Tras excluir 22 consultas repetidas, 46 de las 78 restantes dieron una respuesta aceptada entre los cinco primeros resultados."],
-  ["On 31 December I checked the public library in six languages, including symbol search, copying, decorative dividers and text inspection. The earlier scores above refer to separate offline tests. The browser checks used simulated screen sizes. I have yet to test with readers.","El 31 de diciembre comprobé en seis idiomas la búsqueda, la copia, los separadores decorativos y el examen de texto en la biblioteca pública. Las puntuaciones anteriores corresponden a pruebas separadas sin conexión. Simulé los tamaños de pantalla. Quedan pendientes las pruebas con lectores."]
+  ["On 31 December I checked the public library in six languages, including symbol search, copying, decorative dividers and text inspection. The earlier scores above refer to separate offline tests. The browser checks used simulated screen sizes. I have yet to test with readers.","El 31 de diciembre comprobé en seis idiomas la búsqueda, la copia, los separadores decorativos y el examen de texto en la biblioteca pública. Las puntuaciones anteriores corresponden a pruebas separadas sin conexión. Simulé los tamaños de pantalla. Quedan pendientes las pruebas con lectores."],
+  ["Regression tests for all six problems have passed since R65. Two runs passed 795 tests each in R65 and 808 each in R66. We repeated the R67 tests twice. All 819 passed in each run, including 11 checks for the new sky video.", "Desde R65 se superan las pruebas de regresión de los seis problemas. En dos ejecuciones por versión se superaron 795 pruebas cada vez en R65 y 808 en R66. Repetimos dos veces las pruebas de R67. En ambas ocasiones se superaron las 819, incluidas 11 sobre el nuevo vídeo del cielo estrellado."],
+  ["View the release history in Observatory", "Ver el historial de versiones en Observatory"],
+  ["Review dates vary by project", "La fecha de revisión varía según el proyecto"]
 ]
