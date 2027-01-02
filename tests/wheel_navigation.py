@@ -43,6 +43,45 @@ async def check_wheel(page, prefix, suffix, lang):
         return errors;
     }""", expected)
     assert not failures, (lang, failures[:5])
+    # Test the whole public mapping, including languages whose profiles use
+    # the shared English path and a language parameter.
+    from wheel_fields import build, OUTPUT
+    groups = build()
+    assert groups == json.loads(OUTPUT.read_text(encoding='utf-8'))
+    assert set(groups['projects']) == set(works)
+    await query.fill('')
+    await page.locator('#clear').click()
+    failures = await page.evaluate("""({groups, lang, works}) => {
+        const get = id => document.getElementById(id);
+        const errors = [];
+        const hits = [...document.querySelectorAll('#wheel .hit')];
+        if (hits.length !== Object.keys(works).length) return ['thread-count'];
+        for (const hit of hits) {
+            hit.dispatchEvent(new MouseEvent('click', {bubbles:true, detail:1}));
+            const link = get('open').href;
+            const slug = new URL(link).pathname.split('/').at(-2);
+            const work = works[slug];
+            const pair = groups.labels[lang][groups.projects[slug]];
+            const label = document.querySelector('.name-node.selected');
+            const spoke = document.querySelector('.spoke.selected');
+            if (!work || !pair || get('panel').hidden || get('name').textContent !== work.name ||
+                get('topic').textContent !== work.title || get('dept').textContent !== pair[0] ||
+                get('area').textContent !== pair[1] || link !== work.href ||
+                !get('photo').src.endsWith('/media/projects/'+slug+'.webp') ||
+                spoke?.dataset.ordinal !== hit.dataset.ordinal ||
+                label?.dataset.ordinal !== hit.dataset.ordinal || label?.dataset.name !== work.name)
+                errors.push(hit.dataset.ordinal);
+        }
+        return errors;
+    }""", {'groups': groups, 'lang': lang, 'works': expected})
+    assert not failures, (lang, 'cards', failures[:3])
+    await page.locator('.name-node[data-name="Allegra"] .name').click()
+    assert await page.locator('#name').text_content() == 'Allegra'
+    await page.locator('#photo').evaluate('image => image.decode()')
+    await page.locator('#close').click()
+    assert await page.locator('#panel').is_hidden()
+    await query.fill(groups['labels'][lang][groups['projects']['allegra']][1])
+    assert await page.locator('#nameList a[href*="/allegra/"]:not([hidden])').count() == 1
     await query.fill('le')
     first = await choice.inner_text()
     await query.press('ArrowDown')
@@ -68,4 +107,4 @@ async def check_wheel(page, prefix, suffix, lang):
     assert await page.locator('#zoomLevel').inner_text() == '150%'
     assert await page.locator('#allNames').evaluate('el => el.open')
     assert await page.evaluate("document.documentElement.lang.slice(0,2)") == other
-    return {'status': 'PASS', 'names': len(works), 'titles': len(works), 'language_switch': other}
+    return {'status': 'PASS', 'names': len(works), 'titles': len(works), 'cards': len(works), 'language_switch': other}
